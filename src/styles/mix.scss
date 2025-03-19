@@ -1,0 +1,982 @@
+$colorBlue: #407df2;
+$colorBlueHover: #15397c;
+
+@mixin flex {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flexCol {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex-direction: column;
+}
+
+@mixin overflowText {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@mixin click {
+  &:active {
+    transform: scale(0.96);
+  }
+}
+
+// UI
+@mixin TitleComponentUI {
+  .title-component-ui {
+    color: #000000;
+    font-weight: 700;
+    font-size: 40px;
+  }
+}
+
+@mixin ButtonComponentUI {
+  .button-component-ui {
+    background: #407df2;
+    border-radius: 8px;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 2px solid #407df23d;
+    transition: 100ms ease;
+    cursor: pointer;
+    user-select: none;
+    p {
+      color: #ffffff;
+      font-weight: 500;
+      font-size: 16px;
+      text-decoration: none;
+    }
+    img {
+      min-width: 20px;
+      width: 20px;
+      height: 20px;
+      min-height: 20px;
+    }
+    @include click();
+    &:hover {
+      background-color: $colorBlueHover;
+    }
+  }
+}
+
+@mixin ShowMoreButtonComponentUI {
+  .show-more-button-ui {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 4px 0;
+    cursor: pointer;
+    transition: 100ms ease;
+    user-select: none;
+    border-bottom: 1px solid #407df2;
+    p {
+      color: #407df2;
+      font-weight: 500;
+      font-size: 16px;
+    }
+    img {
+      min-width: 24px;
+      width: 24px;
+      height: 24px;
+      min-height: 24px;
+    }
+    @include click();
+    &:hover {
+      p {
+        color: $colorBlueHover;
+      }
+    }
+  }
+  .for-more-button-ui {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    background-color: transparent;
+    cursor: pointer;
+    @include click();
+    p {
+      color: #407df2;
+      font-weight: 500;
+      font-size: 16px;
+      transition: 200ms ease;
+      text-align: left;
+    }
+    .wrap {
+      transition: 200ms ease;
+      min-width: 48px;
+      width: 48px;
+      height: 48px;
+      min-height: 48px;
+      @include flex();
+      overflow: hidden;
+      border-radius: 100px;
+      border: 2px solid #407df21f;
+      padding: 12px;
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: scale-down;
+      }
+    }
+    &:hover {
+      p {
+        color: #15397c;
+      }
+      .wrap {
+        border: 1px solid $colorBlueHover;
+      }
+    }
+  }
+}
+
+@mixin AnnouncementCardUI {
+  .announcement-card {
+    will-change: contents;
+    width: 100%;
+    height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-radius: 8px;
+    padding: 24px;
+    background: #ffffff;
+    border: 2px solid transparent;
+    transition: 200ms ease;
+    .image-announcement {
+      @include flex();
+      overflow: hidden;
+      border-radius: 8px;
+      min-width: 240px;
+      width: 240px;
+      height: 212px;
+      min-height: 212px;
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+    .right {
+      min-height: 212px;
+      height: 212px;
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-direction: column;
+      .top-desc {
+        @include flexCol();
+        width: 100%;
+        min-height: 130px;
+        gap: 8px;
+        .top-viewed {
+          width: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          .left-view {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 4px;
+            p {
+              color: #00000099;
+              font-weight: 400;
+              font-size: 12px;
+              text-align: left;
+              letter-spacing: -0.1px;
+            }
+            img {
+              min-width: 20px;
+              width: 20px;
+              height: 20px;
+              min-height: 20px;
+            }
+          }
+          .time {
+            color: #00000099;
+            font-weight: 400;
+            font-size: 12px;
+            text-align: end;
+            letter-spacing: -0.1px;
+          }
+        }
+        h2 {
+          transition: 300ms ease;
+          color: #000000;
+          font-weight: 600;
+          font-size: 18px;
+          text-align: left;
+          letter-spacing: -0.1px;
+          line-height: 24px;
+          @include overflowText();
+          -webkit-line-clamp: 2;
+          line-clamp: 2;
+        }
+        p {
+          transition: 300ms ease;
+          color: #000000cc;
+          font-weight: 400;
+          font-size: 16px;
+          text-align: left;
+          line-height: 24px;
+          @include overflowText();
+          -webkit-line-clamp: 2;
+          line-clamp: 2;
+        }
+      }
+    }
+    &:hover {
+      transform: scale(1.02);
+      border: 2px solid #97bbff9f;
+      .right .top-desc h2 {
+        color: $colorBlue;
+      }
+      .right .top-desc p {
+        color: $colorBlue;
+      }
+    }
+  }
+}
+
+@mixin NewCardUI {
+  .news-card {
+    will-change: contents;
+    width: 100%;
+    height: auto;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    flex-direction: column;
+    gap: 16px;
+    padding-bottom: 24px;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    transition: 200ms ease;
+    .image-new {
+      @include flex();
+      overflow: hidden;
+      border-radius: 8px 8px 0 0;
+      width: 100%;
+      height: 200px;
+      min-height: 200px;
+      img {
+        border-radius: 8px 8px 0 0;
+        width: 100%;
+        height: 100%;
+        object-fit: fill;
+      }
+    }
+    .bottom {
+      height: auto;
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-direction: column;
+      gap: 16px;
+      padding: 0 16px;
+      .top-desc {
+        @include flexCol();
+        width: 100%;
+        min-height: 100px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid #0000001f;
+        gap: 8px;
+        .top-viewed {
+          width: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          .left-view {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 4px;
+            p {
+              color: #00000099;
+              font-weight: 400;
+              font-size: 12px;
+              text-align: left;
+              letter-spacing: -0.1px;
+            }
+            img {
+              min-width: 20px;
+              width: 20px;
+              height: 20px;
+              min-height: 20px;
+            }
+          }
+          .time {
+            color: #00000099;
+            font-weight: 400;
+            font-size: 12px;
+            text-align: end;
+            letter-spacing: -0.1px;
+          }
+        }
+        h2 {
+          color: #000000;
+          font-weight: 600;
+          font-size: 16px;
+          text-align: left;
+          letter-spacing: -0.1px;
+          line-height: 24px;
+          @include overflowText();
+          -webkit-line-clamp: 2;
+          line-clamp: 2;
+        }
+      }
+    }
+    &:hover {
+      transform: scale(1.02);
+      border: 2px solid #97bbff9f;
+      .top-desc h2 {
+        color: $colorBlue;
+      }
+    }
+  }
+}
+
+@mixin TestBankCardUI {
+  .testbankcard-ui {
+    will-change: contents;
+    width: 100%;
+    padding: 16px;
+    border-radius: 12px;
+    transition: 200ms ease;
+    background: #f9f9f9;
+    border: 1px solid #0000000a;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-direction: column;
+    gap: 16px;
+    .image-content {
+      width: 100%;
+      height: 220px;
+      min-height: 220px;
+      @include flex();
+      overflow: hidden;
+      border-radius: 12px;
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: fill;
+        border-radius: 12px;
+      }
+    }
+    .description {
+      width: 100%;
+      height: 132px;
+      min-height: 132px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-direction: column;
+      .top-title {
+        width: 100%;
+        @include flexCol();
+        gap: 8px;
+        p {
+          color: #00000099;
+          font-weight: 400;
+          font-size: 12px;
+          text-align: left;
+          letter-spacing: -0.1px;
+        }
+        h2 {
+          @include overflowText();
+          -webkit-line-clamp: 2;
+          line-clamp: 2;
+          color: #000000;
+          font-weight: 500;
+          font-size: 16px;
+          text-align: left;
+          line-height: 24px;
+          letter-spacing: -0.1px;
+        }
+      }
+      .buttons {
+        width: 100%;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 12px;
+      }
+    }
+    &:hover {
+      transform: scale(1.01);
+      border: 1px solid #558cf1b4;
+    }
+  }
+}
+
+@mixin BreadcrumbUI {
+  .breadcrumb-wrapper {
+    width: 100%;
+    padding: 0 100px;
+    margin-top: 28px;
+    margin-bottom: 28px;
+    .breadcrumb {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 8px;
+      .breadcrumb-home-title {
+        color: #407df2;
+        font-weight: 400;
+        font-size: 14px;
+        text-align: left;
+        letter-spacing: -0.1px;
+        margin: 0;
+        cursor: pointer;
+        &:hover {
+          color: $colorBlueHover;
+        }
+      }
+      .right-icon-breadcrumb {
+        color: #00000099;
+        font-size: 14px;
+      }
+      .current-page-breadcrumb {
+        color: #00000099;
+        font-weight: 400;
+        font-size: 14px;
+        text-align: left;
+        letter-spacing: -0.1px;
+      }
+    }
+  }
+}
+
+@mixin GetDownButtonUI {
+  .get-down-button {
+    max-width: 48px;
+    width: 100%;
+    will-change: contents;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+    user-select: none;
+    cursor: pointer;
+    transition: 300ms ease;
+    .down-button {
+      cursor: pointer;
+      background: #ffffff1f;
+      border-radius: 12px;
+      min-width: 48px;
+      outline: none;
+      border: none;
+      width: 48px;
+      height: 48px;
+      min-height: 48px;
+      padding: 12px;
+      @include flex();
+      overflow: hidden;
+      .icon-overlay {
+        border-radius: 12px;
+        border: 2px solid white;
+        min-width: 24px;
+        width: 24px;
+        height: 24px;
+        min-height: 24px;
+        @include flex();
+        padding: 6px;
+        overflow: hidden;
+        .down {
+          font-size: 24px;
+          color: white;
+        }
+      }
+    }
+    .bottom-title-btn {
+      color: #ffffff;
+      font-weight: 400;
+      font-size: 12px;
+      text-align: center;
+      width: 100%;
+      @include flex();
+    }
+    &:hover {
+      transform: translateY(5px);
+    }
+    &:active {
+      transform: translateY(8px);
+    }
+  }
+}
+
+@mixin ShowMorePagination {
+  .ShowMorePagination-wrapper {
+    margin-top: 48px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    .button {
+      padding: 12px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 2px solid #06215166;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 100ms ease;
+      color: #062151;
+      font-weight: 500;
+      font-size: 16px;
+      @include click();
+      &:hover {
+        border: 2px solid $colorBlue;
+      }
+    }
+  }
+}
+
+@mixin ExamCountUI {
+  .section-exam-count-information {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0px;
+    .profiles-for-info {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 0;
+      img {
+        border-radius: 100px;
+        position: relative;
+        &:nth-child(2) {
+          right: 10px;
+        }
+        &:nth-child(3) {
+          right: 20px;
+        }
+      }
+    }
+    .info {
+      color: #ffffff;
+      font-weight: 500;
+      font-size: 13px;
+      text-wrap: nowrap;
+      text-align: left;
+      letter-spacing: -0.3px;
+    }
+  }
+}
+
+@mixin TestTimeCounterUI {
+  .test-time-counter-ui {
+    @include flex();
+    padding: 17px 45px;
+    border-radius: 12px;
+    border: 2px solid #407df2;
+    transition: 100ms ease;
+    position: relative;
+
+    &::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background-color: white;
+      position: absolute;
+      border-radius: 50%;
+      top: 50%;
+      right: 7%;
+      transform: translate(-50%, -120%) rotate(0deg);
+      transform-origin: center 130%;
+      animation: spinDot 2s linear infinite;
+    }
+
+    .time-title {
+      width: 100%;
+      text-align: center;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 18px;
+      line-height: normal;
+      letter-spacing: -0.1px;
+    }
+
+    &.time-is-started {
+      animation: borderAnim 1.5s alternate-reverse infinite;
+
+      @keyframes borderAnim {
+        0% {
+          border: 2px solid #e30dff2d;
+        }
+        50% {
+          border: 2px solid rgba(124, 104, 238, 0.397);
+        }
+        100% {
+          border: 2px solid #407df2;
+        }
+      }
+    }
+    @keyframes spinDot {
+      0% {
+        transform: translate(-50%, -120%) rotate(0deg);
+      }
+      100% {
+        transform: translate(-50%, -120%) rotate(360deg);
+      }
+    }
+  }
+}
+
+@mixin ImageCardUI {
+  .image-card-ui,
+  .video-card-ui {
+    width: 100%;
+    cursor: pointer;
+    user-select: none;
+    height: auto;
+    @include flexCol();
+    transition: 200ms ease;
+    gap: 12px;
+    .image-content-card,
+    .video-content-card {
+      width: 100%;
+      min-height: 216px;
+      height: 216px;
+      @include flex();
+      overflow: hidden;
+      border-radius: 12px;
+      position: relative;
+      .length-mini-card {
+        padding: 8px 12px;
+        top: 16px;
+        left: 16px;
+        position: absolute;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: rgba(255, 255, 255, 0.356);
+        backdrop-filter: blur(5px);
+        -webkit-backdrop-filter: blur(5px);
+        border-radius: 100px;
+        .icon {
+          min-height: 16px;
+          width: 16px;
+          height: 16px;
+          min-width: 16px;
+        }
+        span {
+          color: #000000;
+          font-weight: 400;
+          font-size: 12px;
+          text-align: left;
+        }
+      }
+      img {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        border-radius: 12px;
+        object-fit: cover;
+      }
+      .play-circle {
+        position: absolute;
+        z-index: 10;
+        color: white;
+        font-size: 60px;
+      }
+      video {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 12px;
+      }
+      &::after {
+        content: '';
+        position: absolute;
+        z-index: 1;
+        background: rgba(245, 245, 245, 0.068);
+        border: 1px solid #0000000a;
+        width: 100%;
+        height: 100%;
+        border-radius: 12px;
+      }
+    }
+    .text {
+      transition: 200ms ease;
+      width: 100%;
+      height: auto;
+      @include flexCol();
+      padding: 16px 16px;
+      background: #f5f5f5;
+      border-radius: 12px;
+      border: 1px solid #0000000a;
+      gap: 6px;
+      span {
+        color: #00000099;
+        font-weight: 400;
+        font-size: 13px;
+        transition: 200ms ease;
+        text-align: left;
+        @include overflowText();
+        -webkit-line-clamp: 1;
+        line-clamp: 1;
+      }
+      h2 {
+        color: #000000;
+        font-weight: 500;
+        font-size: 15px;
+        text-align: left;
+        transition: 200ms ease;
+        max-width: 260px;
+        width: 100%;
+        @include overflowText();
+        -webkit-line-clamp: 1;
+        line-clamp: 1;
+      }
+    }
+    &:hover {
+      .text {
+        background-color: $colorBlue;
+        * {
+          color: white;
+        }
+      }
+    }
+    @include click();
+  }
+}
+
+@mixin ModalComponentUI {
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000000;
+    width: 100%;
+    min-height: 100vh;
+    background-color: rgba(124, 104, 238, 0.144);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+    @include flex();
+    transition: 200ms ease;
+    opacity: 0;
+    pointer-events: none;
+    .modal {
+      height: auto;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 20px 20px 20px 20px;
+      @include flexCol();
+      transition: 400ms ease;
+      max-width: 424px;
+      width: 100%;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0);
+      .close {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        .close-icon {
+          font-size: 18px;
+          color: black;
+          cursor: pointer;
+          transition: 100ms ease;
+          &:hover {
+            color: rgb(189, 36, 36);
+          }
+        }
+      }
+      .content {
+        width: 100%;
+        @include flexCol();
+        gap: 12px;
+        p {
+          color: #00000099;
+          font-weight: 400;
+          font-size: 14px;
+          text-align: left;
+        }
+        h2 {
+          color: #000000;
+          font-weight: 600;
+          font-size: 16px;
+          text-align: left;
+          line-height: 28px;
+        }
+        p {
+          color: #000000cc;
+          font-weight: 400;
+          font-size: 14px;
+          text-align: left;
+          line-height: 24px;
+        }
+      }
+      &.active {
+        transform: scale(1);
+        pointer-events: all;
+        opacity: 1;
+      }
+    }
+    &.active {
+      pointer-events: all;
+      opacity: 1;
+    }
+  }
+}
+
+@mixin DelayedModalUI {
+  .delayed-modal {
+    position: fixed;
+    z-index: 100000;
+    bottom: 8px;
+    right: 24px;
+    width: auto;
+    height: auto;
+    background: #ffffff;
+    box-shadow: 0px 0px 5px 0px rgba(10, 10, 10, 0.096);
+    border-radius: 16px;
+    padding: 20px 20px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(60rem);
+    transition: 2s ease;
+    @include flexCol();
+    .close-area {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      .close-icon-mini {
+        font-size: 24px;
+        color: #000000cc;
+        cursor: pointer;
+        transition: 100ms ease;
+        @include click();
+        &:hover {
+          color: red;
+        }
+      }
+    }
+    .content-modal {
+      width: 100%;
+      height: auto;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      flex-direction: column;
+      gap: 28px;
+      .top-title-modal {
+        width: 100%;
+        max-width: 327px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        flex-direction: column;
+        gap: 8px;
+        h2 {
+          color: #000000;
+          font-weight: 600;
+          font-size: 20px;
+          text-align: center;
+          width: 100%;
+        }
+        p {
+          color: #000000;
+          font-weight: 400;
+          font-size: 14px;
+          line-height: 22px;
+          text-align: center;
+          width: 100%;
+        }
+      }
+      .rate {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        .star-icon {
+          min-width: 40px;
+          height: 40px;
+          min-height: 40px;
+          width: 40px;
+          position: relative;
+          cursor: pointer;
+          @include flex();
+          overflow: hidden;
+          @include click();
+          img {
+            width: 100%;
+            height: 100%;
+            object-fit: scale-down;
+            transition: 200ms ease;
+          }
+        }
+      }
+      textarea {
+        width: 100%;
+        height: 120px;
+        background: #f5f5f5;
+        border-radius: 12px;
+        border: 2px solid #0000000a;
+        padding: 16px 16px;
+        cursor: pointer;
+        transition: 200ms ease;
+        color: #000000;
+        font-weight: 400;
+        resize: none;
+        font-size: 15px;
+        font-family: 'Inter', sans-serif;
+        &:focus {
+          border: 2px solid $colorBlue;
+          cursor: auto;
+        }
+      }
+      .submit-btn {
+        width: 100%;
+        border-radius: 12px;
+        padding: 11.5px 11.5px;
+        @include flex();
+        text-align: center;
+        background-color: #407df2;
+        color: #ffffff;
+        font-weight: 500;
+        border: 2px solid transparent;
+        font-size: 16px;
+        text-align: center;
+        cursor: pointer;
+        transition: 150ms ease;
+        &:hover {
+          border: 2px solid $colorBlue;
+          background-color: $colorBlueHover;
+        }
+        @include click();
+      }
+    }
+    &.active {
+      opacity: 1;
+      pointer-events: all;
+      transform: translateY(0);
+    }
+  }
+}

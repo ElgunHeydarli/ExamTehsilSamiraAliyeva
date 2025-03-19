@@ -1,0 +1,78 @@
+import React from 'react'
+import "../styles/global.scss"
+import { MdClose } from "react-icons/md";
+
+export interface Rate {
+  id: number;
+  rate: number;
+  icon: string;
+  iconFill: string;
+}
+
+export const RateData: Rate[] = [
+  { id: 1, icon: "/starempty.svg", iconFill: "/starfill.svg", rate: 1 },
+  { id: 2, icon: "/starempty.svg", iconFill: "/starfill.svg", rate: 2 },
+  { id: 3, icon: "/starempty.svg", iconFill: "/starfill.svg", rate: 3 },
+  { id: 4, icon: "/starempty.svg", iconFill: "/starfill.svg", rate: 4 },
+  { id: 5, icon: "/starempty.svg", iconFill: "/starfill.svg", rate: 5 },
+];
+
+const DelayedModal: React.FC = () => {
+  const [showDelayedModal, setShowDelayedModal] = React.useState<boolean>(false);
+  const [selectedRate, setSelectedRate] = React.useState<number | null>(null);
+  const [hoveredRate, setHoveredRate] = React.useState<number | null>(null);
+
+
+  React.useEffect(() => {
+    const delayedVal = sessionStorage.getItem("delayed");
+
+    if (!delayedVal) {
+      const timeout = setTimeout(() => {
+        setShowDelayedModal(true);
+        sessionStorage.setItem("delayed", "true");
+      }, 100000)
+
+      return () => clearTimeout(timeout);
+    }
+  }, []);
+
+
+  const handleRateClick = (rate: number) => {
+    setSelectedRate(rate);
+  };
+
+  return (
+    <section className={`delayed-modal ${showDelayedModal ? "active" : ""}`}>
+      <div className="close-area">
+        <MdClose className='close-icon-mini' onClick={() => setShowDelayedModal(false)} />
+      </div>
+      <form acceptCharset='UTF-8' className="content-modal">
+        <div className="top-title-modal">
+          <h2>Saytı bəyənirsiniz?</h2>
+          <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
+        </div>
+        <div className="rate">
+          {RateData.map((rate) => (
+            <div
+              key={rate.id}
+              className="star-icon"
+              onMouseEnter={() => setHoveredRate(rate.id)}
+              onMouseLeave={() => setHoveredRate(null)}
+              onClick={() => handleRateClick(rate.id)}
+              style={{ cursor: "pointer" }}
+            >
+              <img
+                src={rate.id <= Math.max(hoveredRate ?? 0, selectedRate ?? 0) ? rate.iconFill : rate.icon}
+                alt="star"
+              />
+            </div>
+          ))}
+        </div>
+        <textarea name="record" placeholder='Qeyd'></textarea>
+        <button type='submit' className='submit-btn'>Göndər</button>
+      </form>
+    </section>
+  );
+};
+
+export default DelayedModal;

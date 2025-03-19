@@ -1,0 +1,173 @@
+import React from "react";
+import App from "../App";
+import Breadcrumb from "../ui/Breadcrumb";
+import TestBanks from "../pages/testbanks/TestBanks";
+import TestBanksInner from "../pages/testbanksinner/TestBanksInner";
+import About from "../pages/about/About";
+import ExamsPage from "../pages/exams/ExamsPage";
+import ExamsInner from "../pages/examsinner/ExamsInner";
+import ExamCategoryInner from "../pages/examcategoryinner/ExamCategoryInner";
+import StartTestPage from "../pages/start_test/StartTestPage";
+import TestInner from "../pages/start_test/testinner/TestInner";
+import Answers from "../pages/start_test/testinner/Answers";
+import ShowQuestions from "../pages/start_test/testinner/ShowQuestions";
+import Gallery from "../pages/gallery/Gallery";
+import GalleryInner from "../pages/galleryinner/GalleryInner";
+import VideoInner from "../pages/galleryinner/VideoInner";
+import Announcements from "../pages/announcements/Announcements";
+import AnnounceInner from "../pages/announcementsInner/AnnounceInner";
+import News from "../pages/news/News";
+import NewsInner from "../pages/news/NewsInner";
+import Services from "../pages/services/Services";
+import InnerService from "../pages/servicesinner/InnerService";
+import Dashboard from "../components/auth/dashboard/Dashboard";
+import Privacy from "../pages/privacy_rules/Privacy";
+
+export interface AppRoutes {
+    id: number;
+    component: React.ReactNode;
+    route: string;
+    title?: string;
+}
+
+const WithBreadcrumb = (title: string, Component: React.FC) => (
+    <>
+        <Breadcrumb currentPage={title} />
+        <Component />
+    </>
+);
+
+export const AppRoutes: AppRoutes[] = [
+    {
+        id: 1,
+        route: "/",
+        title: "Home",
+        component: <App />
+    },
+    {
+        id: 2,
+        route: "/derslikler-ve-test-banklari",
+        title: "Dərsliklər və test bankları",
+        component: WithBreadcrumb("Dərsliklər və test bankları", TestBanks)
+    },
+    {
+        id: 3,
+        route: "/derslikler-ve-test-banklari/:lang/:slug",
+        title: "Dərsliklər və test bankları",
+        component: WithBreadcrumb("Dərsliklər və test bankları", TestBanksInner)
+    },
+    {
+        id: 4,
+        route: "/haqqimda-ve-bioqrafiya",
+        title: "Haqqımda və bioqrafiya",
+        component: WithBreadcrumb("Haqqımda və bioqrafiya", About)
+    },
+    {
+        id: 5,
+        route: "/imtahanlar",
+        title: "İmtahanlar",
+        component: WithBreadcrumb("İmtahanlar", ExamsPage)
+    },
+    {
+        id: 6,
+        route: "/imtahanlar/:lang/:slug",
+        title: "İmtahanlar Daxili",
+        component: WithBreadcrumb("İmtahan adı", ExamsInner)
+    },
+    {
+        id: 7,
+        route: "/imtahanlar/kateqoriyalar/:lang/:slug",
+        title: "İmtahan Kateqoriya Daxili",
+        component: WithBreadcrumb("İmtahan kateqoriya adı", ExamCategoryInner)
+    },
+    {
+        id: 8,
+        route: "/teste-basla",
+        title: "Testə Başla",
+        component: WithBreadcrumb("Test imtahanı", StartTestPage)
+    },
+    {
+        id: 9,
+        route: "/suallar",
+        title: "Suallar",
+        component: WithBreadcrumb("Suallar", TestInner)
+    },
+    {
+        id: 10,
+        route: "/suallar/neticeler",
+        title: "Nəticələr",
+        component: WithBreadcrumb("İmtahan nəticələri", Answers)
+    },
+    {
+        id: 11,
+        route: "/suallar/suallara-bax",
+        title: "Suallara bax",
+        component: WithBreadcrumb("Suallara baxış", ShowQuestions)
+    },
+    {
+        id: 12,
+        route: "/qalereya",
+        title: "Qalereya",
+        component: WithBreadcrumb("Qalereya", Gallery)
+    },
+    {
+        id: 12,
+        route: "/qalereya/sekiller/:lang/:slug",
+        title: "Qalereya",
+        component: WithBreadcrumb("Qalereya / Şəkillər", GalleryInner)
+    },
+    {
+        id: 13,
+        route: "/qalereya/videolar/:lang/:slug",
+        title: "Qalereya",
+        component: WithBreadcrumb("Qalereya / Videolar", VideoInner)
+    },
+    {
+        id: 14,
+        route: "/elanlar",
+        title: "Elanlar",
+        component: WithBreadcrumb("Elanlar", Announcements)
+    },
+    {
+        id: 15,
+        route: "/elanlar/:lang/:slug",
+        title: "Elanlar",
+        component: WithBreadcrumb("Elanlar", AnnounceInner)
+    },
+    {
+        id: 16,
+        route: "/xeberler",
+        title: "Xəbərlər və yeniliklər",
+        component: WithBreadcrumb("Xəbərlər və yeniliklər", News)
+    },
+    {
+        id: 17,
+        route: "/xeberler/:lang/:slug",
+        title: "Xəbərlər və yeniliklər",
+        component: WithBreadcrumb("Xəbərlər və yeniliklər", NewsInner)
+    },
+    {
+        id: 18,
+        route: "/xidmetler",
+        title: "Xidmətlər",
+        component: WithBreadcrumb("Xidmətlər", Services)
+    },
+    {
+        id: 19,
+        route: "/xidmetler/:lang/:slug",
+        title: "Xidmətlər daxili",
+        component: WithBreadcrumb("Xidmətlər", InnerService)
+    },
+    {
+        id: 20,
+        route: "/kabinet/*",
+        title: "Kabinet",
+        component: WithBreadcrumb("Kabinet", Dashboard)
+    },
+    {
+        id: 21,
+        route: "/qaydalar-ve-sertler",
+        title: "Qaydalar və şərtlər",
+        component: WithBreadcrumb("Qaydalar və şərtlər", Privacy)
+    },
+]
