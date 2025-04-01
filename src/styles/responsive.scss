@@ -143,6 +143,36 @@ $paragraph: 14px;
 }
 
 @media only screen and (max-width: 1100px) {
+  .test-banks-inner-wrapper {
+    padding: 0 24px;
+  }
+  .login,
+  .register {
+    flex-direction: column;
+    width: 100% !important;
+    height: auto !important;
+    min-height: unset !important;
+    max-width: 100% !important;
+    align-items: center !important;
+  }
+  .login .left,
+  .register .left {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 24px 24px !important;
+    height: auto !important;
+  }
+  .login .right,
+  .register .right {
+    display: none !important;
+  }
+  .login .right,
+  .register .right {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 24px 24px !important;
+    height: auto !important;
+  }
   .exam-category-inner-page-wrapper .exam-category-inner-page .subscribtion-content .wrapper-cards .cards-package {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -258,6 +288,13 @@ $paragraph: 14px;
 }
 
 @media only screen and (max-width: 968px) {
+  .test-banks-inner-wrapper .test-banks-inner .hero-inner-wrap .hero-inner {
+    flex-direction: column;
+  }
+  .test-banks-inner-wrapper .test-banks-inner .hero-inner-wrap .hero-inner .left-carousel {
+    max-width: 100%;
+    width: 100%;
+  }
   :root .announcement-card .image-announcement {
     width: 100%;
   }
@@ -873,6 +910,34 @@ $paragraph: 14px;
 }
 
 @media only screen and (max-width: 768px) {
+  .test-banks-inner-wrapper .test-banks-inner .share-area .content-inner {
+    flex-direction: column;
+    gap: 24px;
+    align-items: flex-start;
+    margin-top: 24px;
+  }
+  .test-banks-inner-wrapper .test-banks-inner .share-area .content-inner .copy-url p {
+    max-width: 140px;
+    width: 100%;
+  }
+  .test-banks-inner-wrapper .test-banks-inner .about-for-book {
+    padding: 24px;
+  }
+  .test-banks-inner-wrapper .test-banks-inner .hero-inner-wrap .hero-inner .left-carousel .carousel {
+    height: auto !important;
+  }
+  .login .left .form-container .title-content h1,
+  .register .left .form-container .title-content h1 {
+    font-size: 24px !important;
+  }
+  .login .left .form-container .title-content p,
+  .register .left .form-container .title-content p {
+    font-size: 14px !important;
+  }
+  .login .left .form-container .content .input-container .check-area p,
+  .register .left .form-container .content .input-container .check-area p {
+    font-size: 13px !important;
+  }
   .exam-category-inner-page-wrapper .exam-category-inner-page .subscribtion-content .wrapper-cards .cards-package {
     grid-template-columns: repeat(1, 1fr);
     height: auto;
@@ -893,19 +958,53 @@ $paragraph: 14px;
     padding: 8px 16px;
     font-size: 13px;
   }
-  .exam-category-inner-page-wrapper .exam-category-inner-page .subscribtion-content .wrapper-cards .cards-package .package-card .content-card .toping .price-and-time h3 {
+  .exam-category-inner-page-wrapper
+    .exam-category-inner-page
+    .subscribtion-content
+    .wrapper-cards
+    .cards-package
+    .package-card
+    .content-card
+    .toping
+    .price-and-time
+    h3 {
     font-size: 21px;
   }
-  .exam-category-inner-page-wrapper .exam-category-inner-page .subscribtion-content .wrapper-cards .cards-package .package-card .content-card .toping .content-pack .content-grid .requirements p {
+  .exam-category-inner-page-wrapper
+    .exam-category-inner-page
+    .subscribtion-content
+    .wrapper-cards
+    .cards-package
+    .package-card
+    .content-card
+    .toping
+    .content-pack
+    .content-grid
+    .requirements
+    p {
     font-size: 12px;
     line-height: normal;
   }
-  .exam-category-inner-page-wrapper .exam-category-inner-page .subscribtion-content .wrapper-cards .cards-package .package-card:hover .content-card .button-bottom .subscribe-button {
+  .exam-category-inner-page-wrapper
+    .exam-category-inner-page
+    .subscribtion-content
+    .wrapper-cards
+    .cards-package
+    .package-card:hover
+    .content-card
+    .button-bottom
+    .subscribe-button {
     p {
       font-size: 14px;
     }
   }
-  .exam-category-inner-page-wrapper .exam-category-inner-page .subscribtion-content .wrapper-cards .cards-package .package-card .content-card {
+  .exam-category-inner-page-wrapper
+    .exam-category-inner-page
+    .subscribtion-content
+    .wrapper-cards
+    .cards-package
+    .package-card
+    .content-card {
     height: auto;
     gap: 80px;
   }
@@ -947,6 +1046,37 @@ $paragraph: 14px;
 }
 
 @media only screen and (max-width: 568px) {
+  .test-banks-inner-wrapper .test-banks-inner .hero-inner-wrap .hero-inner .left-carousel .carousel {
+  }
+  .test-banks-inner-wrapper .test-banks-inner .hero-inner-wrap .hero-inner .left-carousel {
+    flex-direction: column-reverse;
+    gap: 24px;
+    height: auto;
+  }
+  .test-banks-inner-wrapper .test-banks-inner .hero-inner-wrap .hero-inner .left-carousel .mini-images {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 100%;
+    gap: 6px;
+    height: auto;
+  }
+  .test-banks-inner-wrapper .test-banks-inner .hero-inner-wrap {
+    padding: 24px;
+    max-width: 100%;
+    width: 100%;
+    border-radius: 0;
+  }
+  .test-banks-inner-wrapper {
+    padding: 0;
+  }
+  .test-banks-inner-wrapper .test-banks-inner .hero-inner-wrap .hero-inner {
+    align-items: center;
+    justify-content: center;
+  }
+  .test-banks-inner-wrapper .test-banks-inner .hero-inner-wrap .hero-inner .left-carousel {
+    align-items: center;
+    justify-content: center;
+  }
   .show-questions-wrapper .show-questions .questions-container {
     padding: 28px 12px;
   }
@@ -1323,5 +1453,16 @@ $paragraph: 14px;
   }
   .home .home-cards-wrapper .home-cards .card-item .partners {
     grid-template-columns: repeat(1, 1fr);
+  }
+}
+
+@media only screen and (max-width: 500px) {
+  .test-banks-inner-wrapper .test-banks-inner .hero-inner-wrap .hero-inner .left-carousel .mini-images {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media only screen and (max-width: 450px) {
+  .test-banks-inner-wrapper .test-banks-inner .hero-inner-wrap .hero-inner .left-carousel .mini-images {
+    display: none;
   }
 }

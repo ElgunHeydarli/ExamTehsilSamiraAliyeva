@@ -1,14 +1,17 @@
 import React from 'react'
 import "../../styles/components/footer.scss"
 import { Menu, NavbarSocial, useNavbar } from '../../hooks/useNavbar'
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
 const Footer: React.FC = () => {
 
+    const location = useLocation();
     const { Navbar, NavbarSocial } = useNavbar();
 
+    const showFooter = location.pathname !== "/daxil-ol" && location.pathname !== "/qeydiyyat";
+
     return (
-        <footer className='footer-wrapper'>
+        <footer className='footer-wrapper' style={{ display: !showFooter ? "none" : "flex" }}>
             <div className="footer">
                 <div className="top-links">
                     <div className="links">

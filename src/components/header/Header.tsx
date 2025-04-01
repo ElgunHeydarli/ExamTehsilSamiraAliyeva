@@ -6,12 +6,14 @@ import "../../styles/components/header.scss"
 import { useDispatch, useSelector } from 'react-redux'
 import { Menu, NavbarCategories, useNavbar } from '../../hooks/useNavbar'
 import { FaArrowRightLong } from "react-icons/fa6";
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { setFalse } from '../../store/headerMenuSlice'
 import { useMobile } from '../../hooks/useMobile'
 import { IoSearch, IoClose } from "react-icons/io5";
 
 const Header: React.FC = () => {
+
+    const location = useLocation();
 
     const dispatch = useDispatch();
     const toggle = useSelector((state: any) => state.headerToggle.toggle);
@@ -49,8 +51,10 @@ const Header: React.FC = () => {
         return () => document.removeEventListener("mousedown", outsideClickSearchModal);
     }, []);
 
+    const showFooter = location.pathname !== "/daxil-ol" && location.pathname !== "/qeydiyyat";
+
     return (
-        <header className='header-wrapper'>
+        <header className='header-wrapper' style={{ display: !showFooter ? "none" : "flex" }}>
             <div className="header">
                 <Left buttonRef={buttonRef} />
                 <Logo />
