@@ -1,5 +1,4 @@
 import React from "react";
-import App from "../App";
 import Breadcrumb from "../ui/Breadcrumb";
 import TestBanks from "../pages/testbanks/TestBanks";
 import TestBanksInner from "../pages/testbanksinner/TestBanksInner";
@@ -22,6 +21,7 @@ import Services from "../pages/services/Services";
 import InnerService from "../pages/servicesinner/InnerService";
 import Dashboard from "../components/auth/dashboard/Dashboard";
 import Privacy from "../pages/privacy_rules/Privacy";
+import Home from "../pages/home/Home";
 
 export interface AppRoutes {
     id: number;
@@ -42,7 +42,7 @@ export const AppRoutes: AppRoutes[] = [
         id: 1,
         route: "/",
         title: "Home",
-        component: <App />
+        component: <Home />
     },
     {
         id: 2,

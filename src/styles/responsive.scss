@@ -143,6 +143,12 @@ $paragraph: 14px;
 }
 
 @media only screen and (max-width: 1100px) {
+  .exam-category-inner-page-wrapper .exam-category-inner-page .subscribtion-content .wrapper-cards .cards-package {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .exam-category-inner-page-wrapper .exam-category-inner-page .subscribtion-content .wrapper-cards .cards-package .package-card {
+    padding: 16px;
+  }
   .dashboard-page-wrapper .dashboard .right-content .my-subscribtions .subs-grid .sub-item {
     flex-direction: column;
     padding: 12px;
@@ -280,7 +286,8 @@ $paragraph: 14px;
     grid-template-columns: repeat(2, 1fr);
     gap: 28px;
   }
-  .dashboard-page-wrapper .dashboard .right-content .my-notifications .top-component .right-buttons .delete-all p, .dashboard-page-wrapper .dashboard .right-content .my-notifications .top-component .right-buttons .read-all p {
+  .dashboard-page-wrapper .dashboard .right-content .my-notifications .top-component .right-buttons .delete-all p,
+  .dashboard-page-wrapper .dashboard .right-content .my-notifications .top-component .right-buttons .read-all p {
     font-size: 14px;
   }
   .dashboard-page-wrapper .dashboard .right-content .my-notifications .top-component {
@@ -292,7 +299,8 @@ $paragraph: 14px;
     flex-direction: column;
     align-items: flex-start;
   }
-  .dashboard-page-wrapper .dashboard .right-content .my-notifications .top-component .right-buttons .delete-all, .dashboard-page-wrapper .dashboard .right-content .my-notifications .top-component .right-buttons .read-all {
+  .dashboard-page-wrapper .dashboard .right-content .my-notifications .top-component .right-buttons .delete-all,
+  .dashboard-page-wrapper .dashboard .right-content .my-notifications .top-component .right-buttons .read-all {
     width: 100%;
     align-items: flex-start;
     justify-content: flex-end;
@@ -316,13 +324,16 @@ $paragraph: 14px;
   .dashboard-page-wrapper .dashboard .left-aside .nav-content {
     gap: 8px;
   }
-  .dashboard-page-wrapper .dashboard .left-aside .nav-content .link-nav, .dashboard-page-wrapper .dashboard .left-aside .nav-content .exit-button {
+  .dashboard-page-wrapper .dashboard .left-aside .nav-content .link-nav,
+  .dashboard-page-wrapper .dashboard .left-aside .nav-content .exit-button {
     padding: 8px;
   }
-  .dashboard-page-wrapper .dashboard .left-aside .nav-content .link-nav p, .dashboard-page-wrapper .dashboard .left-aside .nav-content .exit-button p {
+  .dashboard-page-wrapper .dashboard .left-aside .nav-content .link-nav p,
+  .dashboard-page-wrapper .dashboard .left-aside .nav-content .exit-button p {
     font-size: 14px;
   }
-  .dashboard-page-wrapper .dashboard .left-aside .nav-content .link-nav img, .dashboard-page-wrapper .dashboard .left-aside .nav-content .exit-button img {
+  .dashboard-page-wrapper .dashboard .left-aside .nav-content .link-nav img,
+  .dashboard-page-wrapper .dashboard .left-aside .nav-content .exit-button img {
     min-width: 16px;
     width: 16px;
     height: 16px;
@@ -348,7 +359,14 @@ $paragraph: 14px;
   .show-questions-wrapper .show-questions .questions-container .question-item .options-questions .item-option {
     padding: 12px;
   }
-  .show-questions-wrapper .show-questions .questions-container .question-item .options-questions .item-option .left-texts .count-with-letter {
+  .show-questions-wrapper
+    .show-questions
+    .questions-container
+    .question-item
+    .options-questions
+    .item-option
+    .left-texts
+    .count-with-letter {
     font-size: 16px;
   }
   .show-questions-wrapper .show-questions .questions-container .question-item .options-questions .item-option .radio-option {
@@ -855,6 +873,42 @@ $paragraph: 14px;
 }
 
 @media only screen and (max-width: 768px) {
+  .exam-category-inner-page-wrapper .exam-category-inner-page .subscribtion-content .wrapper-cards .cards-package {
+    grid-template-columns: repeat(1, 1fr);
+    height: auto;
+  }
+  .exam-category-inner-page-wrapper .exam-category-inner-page .subscribtion-content .wrapper-cards .cards-package .package-card {
+    height: auto;
+  }
+  .exam-category-inner-page-wrapper .exam-category-inner-page .subscribtion-content .top-title-subscribe h5 {
+    font-size: 18px;
+    line-height: normal;
+  }
+  .exam-category-inner-page-wrapper .exam-category-inner-page .subscribtion-content .top-title-subscribe p {
+    max-width: 350px;
+    font-size: 14px;
+    line-height: 24px;
+  }
+  .exam-category-inner-page-wrapper .exam-category-inner-page .subscribtion-content .wrapper-cards .select-months .months .month {
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+  .exam-category-inner-page-wrapper .exam-category-inner-page .subscribtion-content .wrapper-cards .cards-package .package-card .content-card .toping .price-and-time h3 {
+    font-size: 21px;
+  }
+  .exam-category-inner-page-wrapper .exam-category-inner-page .subscribtion-content .wrapper-cards .cards-package .package-card .content-card .toping .content-pack .content-grid .requirements p {
+    font-size: 12px;
+    line-height: normal;
+  }
+  .exam-category-inner-page-wrapper .exam-category-inner-page .subscribtion-content .wrapper-cards .cards-package .package-card:hover .content-card .button-bottom .subscribe-button {
+    p {
+      font-size: 14px;
+    }
+  }
+  .exam-category-inner-page-wrapper .exam-category-inner-page .subscribtion-content .wrapper-cards .cards-package .package-card .content-card {
+    height: auto;
+    gap: 80px;
+  }
   .dashboard-page-wrapper .dashboard .right-content .my-subscribtions .subs-grid .sub-item .left-description .name {
     font-size: 14px;
     line-height: 24px;
@@ -904,7 +958,7 @@ $paragraph: 14px;
   }
   .test-inner-wrapper .test-inner .hero-test-inner .left-content-inner .data-main-title {
     width: 100%;
-    text-align: center; 
+    text-align: center;
     font-size: $title;
     line-height: 36px;
   }
