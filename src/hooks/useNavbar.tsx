@@ -24,7 +24,6 @@ export type Menu = {
     to: string;
 }
 
-
 export interface NavbarMenu {
     id: number;
     categories: NavbarCategories[];

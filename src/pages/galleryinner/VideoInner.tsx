@@ -1,30 +1,53 @@
 import React from 'react'
 import "../../styles/page/gallery.scss"
 import { useNavigate, useParams } from 'react-router-dom'
-import { LangType } from '../testbanksinner/TestBanksInner'
 import { useSelector } from 'react-redux'
-import { GalleryVideoData, GalleryVideoInner } from '../../ui/VideoCard'
 import { BsPlayCircleFill } from 'react-icons/bs'
+import { useApi } from '../../api/useApi'
+import { GalleryImagesInterface, GalleryImagesMedia } from '../../api/types/gallery'
+import Loader from '../../ui/Loader'
 
 const VideoInner: React.FC = () => {
 
-    const { lang, slug } = useParams<{ lang: LangType, slug: string }>()
+    const { slug } = useParams<{ slug: string }>()
+
+    const { instance } = useApi();
 
     const navigate = useNavigate();
 
-    const newLang = useSelector((state: any) => state.selectedLanguage.selectedLanguage);
+    const selectedLang = useSelector((state: any) => state.selectedLanguage.selectedLanguage);
 
-    const finded = GalleryVideoData?.find(
-        (item: { slug: { az: string; en: string; ru: string } }) => {
-            return item.slug[lang as keyof typeof item.slug] === slug
-        }
-    );
+    const [data, setData] = React.useState<GalleryImagesInterface | null>(null);
+    const [loading, setLoading] = React.useState(true);
 
     React.useEffect(() => {
-        if (finded) {
-            navigate(`/qalereya/videolar/${newLang}/${finded?.slug[newLang as keyof typeof finded.slug]}`, { replace: true });
+        const fetchInner = async () => {
+            try {
+                setLoading(true);
+                const res = await instance.get(`gallery-videos/${slug}`);
+                if (res.data) {
+                    setData(res.data?.data);
+                } else {
+                    console.log(res.status)
+                }
+            } catch (err) {
+                console.log("Error:", err);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        if (slug) {
+            fetchInner();
         }
-    }, [finded, newLang, navigate]);
+    }, [slug]);
+
+    React.useEffect(() => {
+        if (data) {
+            const newSlug = data.slug[selectedLang as keyof typeof data.slug];
+            navigate(`/qalereya/videolar/${selectedLang}/${newSlug}`, { replace: true });
+        }
+    }, [selectedLang, data]);
 
     const videoRef = React.useRef<{ [key: number]: HTMLVideoElement | null }>({});
 
@@ -40,22 +63,23 @@ const VideoInner: React.FC = () => {
         }
     }
 
+    if (loading) return <Loader />
 
     return (
         <main className='gallery-inner-page-wrapper'>
             <div className="gallery-inner-page">
                 <article className="title-main">
-                    <h1>{finded?.title}</h1>
+                    <h1>{data?.title}</h1>
                 </article>
                 <div className="inner-videos">
-                    {finded?.innerVideos?.map((v: GalleryVideoInner) => (
+                    {data?.media?.map((v: GalleryImagesMedia) => (
                         <div key={v?.id} className='video'>
                             <BsPlayCircleFill onClick={() => handlePlay(v?.id)} className='play-circle' style={{ display: play === v?.id ? "none" : "" }} />
                             <video
                                 controls={play === v?.id}
                                 muted
                                 ref={(el: any) => (videoRef.current[v.id] = el)}
-                                src={v?.video}
+                                src={v?.image}
                                 onPause={() => setPlay(null)}
                             ></video>
                         </div>

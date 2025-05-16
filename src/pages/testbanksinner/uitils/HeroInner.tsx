@@ -1,43 +1,47 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { ImagesTests, SpecTests, TestBankCardInterface } from '../../../ui/TestBankCard';
 import { Swiper, SwiperSlide } from "swiper/react"
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import "swiper/css"
+import { LessonsAllInterface, LessonsAttributes, LessonsMedia } from '../../../api/types/lessons_all';
+import { useSelector } from 'react-redux';
 
 type Props = {
-  finded: TestBankCardInterface;
+  finded: LessonsAllInterface;
 }
 
 const HeroInner: React.FC<Props> = ({ finded }) => {
 
   const [activeImage, setActiveImage] = React.useState<number>(0);
-  const swiperRef = React.useRef<any>(null);
+
+  const [swiperInstance, setSwiperInstance] = React.useState<any>(null);
 
   const handleSlideChange = (activeIndex: number) => {
     setActiveImage(activeIndex);
-    swiperRef.current?.swiper.slideTo(activeIndex);
+    swiperInstance?.slideTo(activeIndex);
   }
 
-  const handlePrev = () => swiperRef?.current.slidePrev();
-  const handleNext = () => swiperRef?.current.slideNext();
+  const handlePrev = () => swiperInstance?.slidePrev();
+  const handleNext = () => swiperInstance?.slideNext();
 
-
+  // use whatsapp number 
+  const wpNumber = useSelector((state: any) => state.wpNumberState.wpNumber);
 
   return (
     <section className='hero-inner-wrap'>
       <div className="hero-inner">
         <div className="left-carousel">
           <section className="mini-images">
-            {finded?.images && finded?.images?.length > 0 && finded?.images?.map((img: ImagesTests, index: number) => (
-              <div
-                onClick={() => handleSlideChange(index)}
-                key={img?.id}
-                className={`image-container ${activeImage === index ? "active" : ""}`}
-              >
-                <img src={img?.image} alt={img?.image} title={finded?.title} />
-              </div>
-            ))}
+            {finded?.media && finded?.media?.length > 0 &&
+              finded?.media?.map((img: LessonsMedia, index: number) => (
+                <div
+                  onClick={() => handleSlideChange(index)}
+                  key={img?.id}
+                  className={`image-container ${activeImage === index ? "active" : ""}`}
+                >
+                  <img src={img?.image} alt={img?.image} title={finded?.title} />
+                </div>
+              ))}
           </section>
           <section className="carousel">
             <div className="custom-buttons">
@@ -49,12 +53,11 @@ const HeroInner: React.FC<Props> = ({ finded }) => {
               </button>
             </div>
             <Swiper
-              ref={swiperRef}
-              onSwiper={(swiper) => swiperRef.current = swiper}
+              onSwiper={setSwiperInstance}
               onSlideChange={(swiper) => setActiveImage(swiper.activeIndex)}
               spaceBetween={12}
               slidesPerView={1}>
-              {finded?.images && finded?.images?.length > 0 && finded?.images?.map((img: ImagesTests) => (
+              {finded?.media && finded?.media?.length > 0 && finded?.media?.map((img: LessonsMedia) => (
                 <SwiperSlide key={img?.id}>
                   <img src={img?.image} alt={img?.image} title={finded?.title} />
                 </SwiperSlide>
@@ -65,21 +68,21 @@ const HeroInner: React.FC<Props> = ({ finded }) => {
         <div className="right-content">
           <h1>{finded?.title}</h1>
           <div className="specifications">
-            {finded?.specifications && finded?.specifications?.length > 0 ? finded?.specifications?.map((s: SpecTests) => (
+            {finded?.attributes && finded?.attributes?.length > 0 ? finded?.attributes?.map((s: LessonsAttributes) => (
               <div key={s?.id} className='item-specification'>
-                <h3 className='property'>{s?.property}</h3>
+                <h3 className='property'>{s?.key}</h3>
                 <p className="value-text">{s?.value}</p>
               </div>
             )) : null}
           </div>
-          {finded?.isStock ? (
+          {/* {finded?.isStock ? (
             <div className='stock'>
               <img src="/bitcoin-icons_check-filled.svg" alt="success" />
               <p>Stokda var</p>
             </div>
-          ) : null}
+          ) : null} */}
           <div className="get-contact-button">
-            <Link to="" className='link'>
+            <Link to={`tel:${wpNumber}`} className='link'>
               <img src="/wpp.svg" alt="Whatsapp" title='Get Whatsapp' />
               <p>Müraciət et</p>
             </Link>

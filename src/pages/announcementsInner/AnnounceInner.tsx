@@ -1,36 +1,61 @@
 import React from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { LangType } from '../testbanksinner/TestBanksInner';
-import { AnnouncementInterface, AnnouncementsData } from '../../ui/AnnouncementCard';
 import { useSelector } from 'react-redux';
-import HeroAnnouncement from './uitils/HeroAnnouncement';
 import ContentInner from './uitils/ContentInner';
+import { AnnouncementsInterface } from '../../api/types/announcements';
+import Loader from '../../ui/Loader';
+import { useApi } from '../../api/useApi';
+import HeroAnnouncement from './uitils/HeroAnnouncement';
 
 const AnnounceInner: React.FC = () => {
 
-    const { lang, slug } = useParams<{ lang: LangType, slug: string }>();
+    const { slug } = useParams<{ slug: string }>();
 
-    const nav = useNavigate();
+    const { instance } = useApi();
 
-    const newLang = useSelector((state: any) => state.selectedLanguage.selectedLanguage);
+    const navigate = useNavigate();
 
-    const finded = AnnouncementsData?.find(
-        (data: { slug: { az: string; en: string; ru: string } }) => {
-            return data?.slug[lang as keyof typeof data.slug] === slug;
-        }
-    );
+    const selectedLang = useSelector((state: any) => state.selectedLanguage.selectedLanguage);
+
+    const [data, setData] = React.useState<AnnouncementsInterface | null>(null);
+    const [loading, setLoading] = React.useState(true);
 
     React.useEffect(() => {
-        if (finded) {
-            nav(`/elanlar/${newLang}/${finded?.slug[newLang as keyof typeof finded.slug]}`, { replace: true });
+        const fetchInner = async () => {
+            try {
+                setLoading(true);
+                const res = await instance.get(`advertisements/${slug}`);
+                if (res.data) {
+                    setData(res.data?.data);
+                } else {
+                    console.log(res.status)
+                }
+            } catch (err) {
+                console.log("Error:", err);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        if (slug) {
+            fetchInner();
         }
-    }, [finded, newLang, nav]);
+    }, [slug]);
+
+    React.useEffect(() => {
+        if (data) {
+            const newSlug = data.slug[selectedLang as keyof typeof data.slug];
+            navigate(`/elanlar/${selectedLang}/${newSlug}`, { replace: true });
+        }
+    }, [selectedLang, data]);
+
+    if (loading) return <Loader />
 
     return (
         <main className='announcement-inner-page-wrapper'>
             <div className="announcement-inner-page">
-                <HeroAnnouncement data={finded as AnnouncementInterface | null} /> 
-                <ContentInner data={finded as AnnouncementInterface | null} /> 
+                <HeroAnnouncement data={data as AnnouncementsInterface | null} />
+                <ContentInner data={data as AnnouncementsInterface | null} />
             </div>
         </main>
     )

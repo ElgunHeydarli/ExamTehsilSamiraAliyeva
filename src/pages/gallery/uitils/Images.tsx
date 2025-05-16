@@ -1,22 +1,43 @@
 import React from 'react'
-import ImageCard, { GalleryData, GalleryInterface } from '../../../ui/ImageCard'
+import ImageCard from '../../../ui/ImageCard'
 import ShowMorePagination from '../../../ui/ShowMorePagination'
+import { useGalleryImagesData } from '../../../hooks/requests/useGalleryImagesData'
+import Loader from '../../../ui/Loader'
+import { GalleryImagesInterface } from '../../../api/types/gallery'
 
 const Images: React.FC = () => {
 
-  const [next, setNext] = React.useState<number>(20);
+  const { fetchImages, isInitialLoading, imagesData, isLoadingMore, lastPage } = useGalleryImagesData();
+  const [page, setPage] = React.useState<number>(1);
 
-  const innerImages = GalleryData?.flatMap((g: GalleryInterface) => g?.innerImages);
+  const handleMoreButton = () => {
+    if (page < lastPage) {
+      setPage((prev) => prev + 1);
+    }
+  }
+
+  React.useEffect(() => {
+    fetchImages(page);
+  }, [page]);
+
+  if (isInitialLoading) return <Loader />
 
   return (
     <section className='rendered-container'>
-      <p className='title-for-length'>{GalleryData?.length + innerImages?.length} Şəkil</p>
+      <p className='title-for-length'>Bu səhifədə {imagesData?.length || 0} Şəkil</p>
       <div className="grid-content">
-        {GalleryData?.slice(0, next)?.map((data: GalleryInterface) => (
+        {imagesData?.map((data: GalleryImagesInterface) => (
           <ImageCard data={data} key={data?.id} />
         ))}
       </div>
-      <ShowMorePagination counterValue={12} dataLength={GalleryData?.length} initialValue={20} next={next} setNext={setNext} title='Daha çox' />
+      <ShowMorePagination
+        counterValue={12}
+        dataLength={imagesData?.length}
+        initialValue={20}
+        next={page}
+        setNext={handleMoreButton}
+        title={isLoadingMore ? "Yüklənir" : "Daha çox"}
+      />
     </section>
   )
 }

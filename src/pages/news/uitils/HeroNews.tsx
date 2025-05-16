@@ -2,10 +2,10 @@ import React from 'react'
 import { SwiperSlide, Swiper } from 'swiper/react'
 import { Autoplay, Pagination } from 'swiper/modules';
 import "swiper/css";
-import { NewsInnerImages, NewsInterface } from '../../../ui/NewsCard';
+import { NewsDataInterface, NewsMedia } from '../../../api/types/news';
 
 type Props = {
-    data: NewsInterface | null;
+    data: NewsDataInterface | null;
 }
 
 const HeroNews: React.FC<Props> = ({ data }) => {
@@ -27,7 +27,7 @@ const HeroNews: React.FC<Props> = ({ data }) => {
                 loop
                 speed={2000}
             >
-                {data?.innerImages && data?.innerImages?.map((images: NewsInnerImages) => (
+                {data?.media && data?.media?.map((images: NewsMedia) => (
                     <SwiperSlide key={images?.id}>
                         <img src={images?.image} alt={images?.id?.toString()} />
                     </SwiperSlide>

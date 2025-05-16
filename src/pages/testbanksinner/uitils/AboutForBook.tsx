@@ -1,9 +1,9 @@
 import React from 'react'
-import { TestBankCardInterface } from '../../../ui/TestBankCard'
 import DOMPurify from 'dompurify';
+import { LessonsAllInterface } from '../../../api/types/lessons_all';
 
 type Props = {
-  finded: TestBankCardInterface;
+  finded: LessonsAllInterface;
 }
 
 const AboutForBook: React.FC<Props> = ({ finded }) => {

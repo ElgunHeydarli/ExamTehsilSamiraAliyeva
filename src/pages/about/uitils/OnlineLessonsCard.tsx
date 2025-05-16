@@ -36,7 +36,7 @@ const OnlineLessonsCard: React.FC = () => {
 
             <div className="left-title">
                 <h5>Ödənişsiz onlayn dərslərə qatıl</h5>
-                <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has </p>
+                <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has </p>
             </div>
             <ButtonComponent icon='/doubleright.svg' title='Dərslərə qatıl'
                 style={{

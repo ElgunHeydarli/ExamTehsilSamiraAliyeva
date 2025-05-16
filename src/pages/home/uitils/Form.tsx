@@ -1,7 +1,21 @@
-import React from 'react'
+import React, { ChangeEvent, FormEvent } from 'react'
 import { Link } from 'react-router-dom'
+import { RequestDataUseSendForm, useSendForm } from '../../../hooks/postRequests/useSendForm'
+import Loader from '../../../ui/Loader';
 
 const Form: React.FC = () => {
+
+    const initialData: RequestDataUseSendForm = {
+        email: "",
+        name: "",
+        note: "",
+        phone: "",
+        surname: ""
+    };
+
+    const [data, setData] = React.useState<RequestDataUseSendForm>(initialData);
+    const { handleSubmitForm, loadForm } = useSendForm();
+
     return (
         <section className='form-wrapper'>
             <div className="form">
@@ -22,38 +36,89 @@ const Form: React.FC = () => {
                         </div>
                     </div>
                 </div>
-                <form acceptCharset='UTF-8' className="right">
+                <form
+                    acceptCharset='UTF-8'
+                    className="right"
+                    onSubmit={(e: FormEvent<HTMLFormElement>) => {
+                        e.preventDefault();
+                        handleSubmitForm(data);
+                    }}
+                >
                     <h2>Sualın var? Formu doldur, biz zəng edək!</h2>
                     <div className="inputs">
                         <div className="grid-input">
                             <div className="input-field">
-                                <input type="text" placeholder='Ad' />
+                                <input
+                                    value={data?.name}
+                                    type="text"
+                                    placeholder='Ad'
+                                    name='name'
+                                    required
+                                    onChange={(e) => setData(prev => ({ ...prev, name: e.target.value }))}
+                                />
                             </div>
                             <div className="input-field">
-                                <input type="text" placeholder='Soyad' />
+                                <input
+                                    type="text"
+                                    placeholder='Soyad'
+                                    value={data?.surname}
+                                    required
+                                    name='surname'
+                                    onChange={(e: ChangeEvent<HTMLInputElement>) => setData((prev) => ({ ...prev, surname: e.target.value }))}
+                                />
                             </div>
                         </div>
                         <div className="grid-input">
                             <div className="input-field">
-                                <input type="email" placeholder='Email' required name='email' />
+                                <input
+                                    value={data?.email}
+                                    required
+                                    name='email'
+                                    onChange={(e: ChangeEvent<HTMLInputElement>) => setData((prev) => ({ ...prev, email: e.target.value }))}
+                                    type="email"
+                                    placeholder='Email'
+                                />
                             </div>
                             <div className="input-field">
-                                <select>
+                                {/* <select
+                                    name='phone'
+                                    value={data?.phone}
+                                    required
+                                    onChange={(e: ChangeEvent<HTMLSelectElement>) => setData((prev) => ({ ...prev, phone: e.target.value }))}
+                                >
                                     <option value="050">050</option>
                                     <option value="051">051</option>
                                     <option value="055">055</option>
                                     <option value="070">070</option>
                                     <option value="077">077</option>
                                     <option value="010">010</option>
-                                </select>
-                                <input type="tel" placeholder='000 00 00' />
+                                </select> */}
+                                <input
+                                    value={data?.phone}
+                                    name='phone'
+                                    required
+                                    style={{ paddingLeft: "16px" }}
+                                    type="number"
+                                    placeholder='+ 994 000 00 00'
+                                    onChange={(e: ChangeEvent<HTMLInputElement>) => setData((prev) => ({ ...prev, phone: e.target.value }))}
+                                />
                             </div>
                         </div>
                         <div className="input-normal">
-                            <textarea placeholder='Qeyd'></textarea>
+                            <textarea
+                                placeholder='Sualınızı vəya müraciət səbəbinizi qeyd edin'
+                                value={data?.note}
+                                name='note'
+                                required
+                                onChange={(e: ChangeEvent<HTMLTextAreaElement>) => setData((prev) => ({ ...prev, note: e.target.value }))}
+                            />
                         </div>
                     </div>
-                    <button type='submit'>Göndər</button>
+                    {loadForm ? (
+                        <Loader style={{ backgroundColor: "white", height: "100px", minHeight: "100px" }} />
+                    ) : (
+                        <button disabled={loadForm} type='submit'>Göndər</button>
+                    )}
                 </form>
             </div>
         </section>

@@ -1,9 +1,18 @@
 import React from 'react'
 import TitleComponent from '../../../ui/TitleComponent'
 import ShowMoreButton from '../../../ui/ShowMoreButton'
-import AnnouncementCard, { AnnouncementInterface, AnnouncementsData } from '../../../ui/AnnouncementCard'
+import AnnouncementCard from '../../../ui/AnnouncementCard'
+import useGetRequest from '../../../api/customRequest'
+import { AnnouncementsInterface, AnnouncementsResponseInterface } from '../../../api/types/announcements'
+import Loader from '../../../ui/Loader'
 
 const Announcements: React.FC = () => {
+
+    const { innerData, dataLoading } = useGetRequest<AnnouncementsResponseInterface>('home-advertisements', 'home_announcements_key');
+    const annData = innerData?.data && innerData?.data?.length > 0 ? innerData?.data : [];
+
+    if (dataLoading) return <Loader />
+
     return (
         <section className='announcements-wrapper'>
             <div className="announcements">
@@ -12,7 +21,7 @@ const Announcements: React.FC = () => {
                     <ShowMoreButton title='Hamısına bax' href='/' />
                 </div>
                 <div className="content-contain">
-                    {AnnouncementsData?.slice(0, 2)?.map((data: AnnouncementInterface) => (
+                    {annData?.map((data: AnnouncementsInterface) => (
                         <AnnouncementCard data={data} key={data?.id} />
                     ))}
                 </div>

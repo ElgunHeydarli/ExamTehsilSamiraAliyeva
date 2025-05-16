@@ -1,15 +1,20 @@
 import React from 'react'
 import "../../styles/components/footer.scss"
-import { Menu, NavbarSocial, useNavbar } from '../../hooks/useNavbar'
+import { Menu, useNavbar } from '../../hooks/useNavbar'
 import { Link, useLocation } from 'react-router-dom';
+import useGetRequest from '../../api/customRequest';
+import { SocialLinksInterface, SocialLinksResponse } from '../../api/types/socialLinks';
 
 const Footer: React.FC = () => {
 
+    const { innerData } = useGetRequest<SocialLinksResponse>('social-links', 'social_links_key');
+    const hasData = innerData && innerData?.data && innerData?.data?.length > 0 ? innerData?.data : []; 
+    
     const location = useLocation();
-    const { Navbar, NavbarSocial } = useNavbar();
+    const { Navbar } = useNavbar();
 
     const showFooter = location.pathname !== "/daxil-ol" && location.pathname !== "/qeydiyyat";
-
+    
     return (
         <footer className='footer-wrapper' style={{ display: !showFooter ? "none" : "flex" }}>
             <div className="footer">
@@ -22,8 +27,8 @@ const Footer: React.FC = () => {
                         ))}
                     </div>
                     <div className="socials">
-                        {NavbarSocial?.map((s: NavbarSocial) => (
-                            <Link to={s?.link || ""} key={s?.id} className='social-item'>
+                        {hasData?.map((s: SocialLinksInterface) => (
+                            <Link target='_blank' to={s?.url || ""} key={s?.id} className='social-item'>
                                 <img src={s?.icon} alt={s?.title} title={s?.title} />
                             </Link>
                         ))}

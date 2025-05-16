@@ -9,17 +9,19 @@ type Props = {
     icon?: string;
     pStyle?: React.CSSProperties;
     class_name?: string;
+    target?: React.HTMLAttributeAnchorTarget | undefined;
+    onClickFunc?: (params?: any) => void;
 }
 
-const ButtonComponent: React.FC<Props> = ({ style, isButton = false, href, title, icon, pStyle, class_name }) => {
+const ButtonComponent: React.FC<Props> = ({ style, isButton = false, href, title, icon, pStyle, class_name, target, onClickFunc }) => {
     return (
         isButton ? (
-            <button className={`button-component-ui ${class_name ? class_name : ""}`} style={style} type='button'>
+            <button onClick={onClickFunc && onClickFunc} className={`button-component-ui ${class_name ? class_name : ""}`} style={style} type='button'>
                 <p style={pStyle}>{title}</p>
                 {icon && <img src={icon} />}
             </button>
         ) : (
-            <Link className={`button-component-ui ${class_name ? class_name : ""}`} style={style} to={href ? href : ""}>
+            <Link target={target} className={`button-component-ui ${class_name ? class_name : ""}`} style={style} to={href ? href : ""}>
                 <p style={pStyle}>{title}</p>
                 {icon && <img src={icon} />}
             </Link>

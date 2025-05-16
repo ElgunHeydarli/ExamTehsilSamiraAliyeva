@@ -1,6 +1,7 @@
 import React from 'react'
 import ButtonComponent from './ButtonComponent';
 import { useSelector } from 'react-redux';
+import { LessonsAllInterface } from '../api/types/lessons_all';
 
 export type ImagesTests = {
     id: number;
@@ -3551,10 +3552,11 @@ export const TestsData: TestBankCardInterface[] = [
 ]
 
 type Props = {
-    data: TestBankCardInterface;
+    data: LessonsAllInterface;
+    wpNumber?: string;
 }
 
-const TestBankCard: React.FC<Props> = ({ data }) => {
+const TestBankCard: React.FC<Props> = ({ data, wpNumber }) => {
 
     const lang = useSelector((state: any) => state.selectedLanguage.selectedLanguage);
 
@@ -3565,14 +3567,23 @@ const TestBankCard: React.FC<Props> = ({ data }) => {
             </div>
             <div className="description">
                 <div className="top-title">
-                    <p>{data?.category}</p>
+                    {/* <p>{data?.subtitle}</p> */}
                     <h2>{data?.title}</h2>
                 </div>
                 <div className="buttons">
-                    <ButtonComponent title='İndi al' href='' style={{ width: "100%" }} pStyle={{ fontSize: "13px", color: "white" }} />
-                    <ButtonComponent title='Ətraflı bax'
+                    <ButtonComponent
+                        title='İndi al'
+                        target='_blank'
+                        href={`tel:${wpNumber || ""}`}
+                        style={{ width: "100%" }}
+                        pStyle={{ fontSize: "13px", color: "white" }}
+                    />
+                    <ButtonComponent
+                        title='Ətraflı bax'
                         href={`/derslikler-ve-test-banklari/${lang}/${data?.slug[lang as keyof typeof data.slug]}`}
-                        style={{ backgroundColor: "transparent", border: "2px solid #407DF266", width: "100%" }} pStyle={{ color: "#407DF2", fontSize: "13px" }} />
+                        style={{ backgroundColor: "transparent", border: "2px solid #407DF266", width: "100%" }}
+                        pStyle={{ color: "#407DF2", fontSize: "13px" }}
+                    />
                 </div>
             </div>
         </article>

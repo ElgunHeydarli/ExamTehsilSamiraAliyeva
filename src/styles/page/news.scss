@@ -5,6 +5,8 @@
   padding: 0 100px;
   .news-page {
     width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
     @include flexCol();
     gap: 60px;
     .top-last {
@@ -183,6 +185,11 @@
           }
         }
         @include click();
+        &.copied {
+          background-color: rgba(210, 210, 210, 0.558);   
+          pointer-events: none;
+          cursor: default;
+        }
       }
     }
     .other-news-wrapper {

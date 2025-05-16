@@ -1,41 +1,78 @@
 import React from 'react'
 import "../../styles/page/gallery.scss"
 import { useNavigate, useParams } from 'react-router-dom'
-import { LangType } from '../testbanksinner/TestBanksInner'
-import { GalleryData, InnerImageGallery } from '../../ui/ImageCard'
 import { useSelector } from 'react-redux'
+import { useApi } from '../../api/useApi'
+import { GalleryImagesInterface, GalleryImagesMedia } from '../../api/types/gallery'
+import Loader from '../../ui/Loader'
+import { Fancybox } from "@fancyapps/ui";
+import "@fancyapps/ui/dist/fancybox/fancybox.css";
+
 
 const GalleryInner: React.FC = () => {
+    const { slug } = useParams<{ slug: string }>();
 
-    const { lang, slug } = useParams<{ lang: LangType, slug: string }>()
+    const { instance } = useApi();
 
     const navigate = useNavigate();
 
-    const newLang = useSelector((state: any) => state.selectedLanguage.selectedLanguage);
+    const selectedLang = useSelector((state: any) => state.selectedLanguage.selectedLanguage);
 
-    const finded = GalleryData?.find(
-        (item: { slug: { az: string; en: string; ru: string } }) => {
-            return item.slug[lang as keyof typeof item.slug] === slug
-        }
-    );
+    const [data, setData] = React.useState<GalleryImagesInterface | null>(null);
+    const [loading, setLoading] = React.useState(true);
 
     React.useEffect(() => {
-        if (finded) {
-            navigate(`/qalereya/sekiller/${newLang}/${finded?.slug[newLang as keyof typeof finded.slug]}`, { replace: true });
+        const fetchInner = async () => {
+            try {
+                setLoading(true);
+                const res = await instance.get(`gallery-photos/${slug}`);
+                if (res.data) {
+                    setData(res.data?.data);
+                } else {
+                    console.log(res.status)
+                }
+            } catch (err) {
+                console.log("Error:", err);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        if (slug) {
+            fetchInner();
         }
-    }, [finded, newLang, navigate]);
+    }, [slug]);
+
+    React.useEffect(() => {
+        if (data) {
+            const newSlug = data.slug[selectedLang as keyof typeof data.slug];
+            navigate(`/qalereya/sekiller/${selectedLang}/${newSlug}`, { replace: true });
+        }
+    }, [selectedLang, data]);
+
+    // Fancybox trigger
+    React.useEffect(() => {
+        Fancybox.bind("[data-fancybox='gallery']", {});
+        return () => {
+            Fancybox.destroy();
+        };
+    }, [data]);
+
+    if (loading) return <Loader style={{ height: "100vh" }} />
 
     return (
         <main className='gallery-inner-page-wrapper'>
             <div className="gallery-inner-page">
                 <article className="title-main">
-                    <p>{finded?.created_at}</p>
-                    <h1>{finded?.imageTitle}</h1>
+                    <p>{data?.date}</p>
+                    <h1>{data?.title}</h1>
                 </article>
                 <div className="inner-images">
-                    {finded?.innerImages?.map((img: InnerImageGallery) => (
+                    {data?.media?.map((img: GalleryImagesMedia) => (
                         <div key={img?.id} className='image'>
-                            <img src={img?.imageUrl} alt={img?.imageUrl} />
+                            <a data-fancybox="gallery" href={img?.image}>
+                                <img src={img?.image} alt={`Gallery image ${img.id}`} />
+                            </a>
                         </div>
                     ))}
                 </div>

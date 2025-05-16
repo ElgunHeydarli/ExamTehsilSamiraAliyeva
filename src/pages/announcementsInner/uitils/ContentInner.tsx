@@ -1,29 +1,32 @@
 import React from 'react'
-import { AnnouncementInterface, AnnouncementsData } from '../../../ui/AnnouncementCard'
 import TitleComponent from '../../../ui/TitleComponent';
 import ShareAnnouncement from './ShareAnnouncement';
 import { Link } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { FaArrowRight } from 'react-icons/fa6';
+import { AnnouncementsInterface, AnnouncementsResponseInterface } from '../../../api/types/announcements';
+import useGetRequest from '../../../api/customRequest';
+import Loader from '../../../ui/Loader';
 
 type Props = {
-    data: AnnouncementInterface | null;
+    data: AnnouncementsInterface | null;
 }
 
 const ContentInner: React.FC<Props> = ({ data }) => {
 
     const lang = useSelector((state: any) => state.selectedLanguage.selectedLanguage);
 
-    const lastedData = AnnouncementsData?.filter((item: AnnouncementInterface) => {
-        return item?.id !== data?.id
-    });
+    const { innerData, dataLoading } = useGetRequest<AnnouncementsResponseInterface>(`other-advertisements?item_id=${data?.id || 0}`, 'announcement_other_key');
+    const otherAnnouncements = innerData?.data && innerData?.data?.length > 0 ? innerData?.data : [];
+
+    if (dataLoading) return <Loader />
 
     return (
         <section className='content-section'>
             <div className="left-content">
                 <div className="toptitle">
                     <div className="date">
-                        <span>{data?.created_at}</span>
+                        <span>{data?.date}</span>
                         <div className="viewed">
                             <img src="/viewimg.svg" alt="view-icon" />
                             <p>{data?.view}</p>
@@ -31,24 +34,14 @@ const ContentInner: React.FC<Props> = ({ data }) => {
                     </div>
                     <TitleComponent title={data?.title || ""} customStyle={{ color: "#062151" }} mutation />
                 </div>
-                <div className='description'>
-                    <p>
-                        Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.
-                        Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.
-                        Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.
-                    </p>
-                    <img src="/ann.png" alt="AnnounceInner_image" />
-                    <p>
-                        Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.
-                    </p>
-                </div>
+                <div className='description' dangerouslySetInnerHTML={{ __html: data?.description || "" }} />
                 <ShareAnnouncement />
             </div>
             <div className="right-content">
-                {lastedData?.map((data: AnnouncementInterface) => (
+                {otherAnnouncements?.map((data: AnnouncementsInterface) => (
                     <Link className='item-last' to={`/elanlar/${lang}/${data?.slug[lang as keyof typeof data.slug]}`} key={data?.id}>
                         <div className="top">
-                            <p>{data?.created_at}</p>
+                            <p>{data?.date}</p>
                             <FaArrowRight className='right' />
                         </div>
                         <h4>{data?.title}</h4>

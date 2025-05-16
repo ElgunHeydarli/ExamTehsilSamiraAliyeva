@@ -185,6 +185,11 @@
               }
             }
             @include click();
+            &.copied {
+              background-color: rgba(210, 210, 210, 0.558);
+              pointer-events: none;
+              cursor: default;
+            }
           }
         }
       }

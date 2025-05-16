@@ -6,6 +6,9 @@ $title: 21px;
 $paragraph: 14px;
 
 @media only screen and (max-width: 1260px) {
+  .test-banks-wrapper {
+    padding: 0 24px;
+  }
   .dashboard-page-wrapper {
     padding: 0 $padding;
   }
@@ -143,6 +146,28 @@ $paragraph: 14px;
 }
 
 @media only screen and (max-width: 1100px) {
+  .test-banks-wrapper .test-banks .hero-test-bank-wrapper {
+    padding: 42px 28px;
+  }
+  .test-banks-wrapper .test-banks .banks-grid .grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .test-banks-wrapper .test-banks .hero-test-bank-wrapper .hero-test-bank {
+    flex-direction: column;
+    gap: 48px;
+  }
+  .test-banks-wrapper .test-banks .hero-test-bank-wrapper .hero-test-bank .left .get-down-button {
+    margin-top: 36px;
+  }
+  .test-banks-wrapper .test-banks .hero-test-bank-wrapper .hero-test-bank .left .title-top h1 {
+    font-size: 24px;
+    line-height: normal;
+  }
+  .test-banks-wrapper .test-banks .banks-grid {
+    gap: 12px;
+    margin: 36px auto auto auto;
+  }
   .test-banks-inner-wrapper {
     padding: 0 24px;
   }
@@ -288,6 +313,10 @@ $paragraph: 14px;
 }
 
 @media only screen and (max-width: 968px) {
+  .test-banks-wrapper .test-banks .banks-grid .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
   .test-banks-inner-wrapper .test-banks-inner .hero-inner-wrap .hero-inner {
     flex-direction: column;
   }
@@ -910,6 +939,10 @@ $paragraph: 14px;
 }
 
 @media only screen and (max-width: 768px) {
+  .test-banks-wrapper .test-banks .banks-grid .grid {
+    grid-template-columns: repeat(1, 1fr);
+    gap: 12px;
+  }
   .test-banks-inner-wrapper .test-banks-inner .share-area .content-inner {
     flex-direction: column;
     gap: 24px;

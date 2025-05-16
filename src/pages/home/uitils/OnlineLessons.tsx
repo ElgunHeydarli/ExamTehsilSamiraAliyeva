@@ -1,6 +1,8 @@
 import React from 'react'
 import TitleComponent from '../../../ui/TitleComponent'
 import ButtonComponent from '../../../ui/ButtonComponent';
+import useGetRequest from '../../../api/customRequest';
+import { LessonsDataInterface, LessonsResponseInterface } from '../../../api/types/lessons';
 
 export interface OnlineLessonInterface {
     id: number;
@@ -27,12 +29,16 @@ export const OnlineLessonsData: OnlineLessonInterface[] = [
 ]
 
 const OnlineLessons: React.FC = () => {
+
+    const { innerData } = useGetRequest<LessonsResponseInterface>('free-online-lessons', 'lessons_data_key');
+    const hasData = innerData && innerData?.data && innerData?.data?.length > 0 ? innerData?.data : [];
+
     return (
         <section className='online-lessons-wrapper'>
             <div className="online-lessons">
                 <TitleComponent customStyle={{ width: "100%", textAlign: "center" }} title="Ödənişsiz onlayn dərslər" />
                 <div className="lessons-grid">
-                    {OnlineLessonsData?.map((data: OnlineLessonInterface) => (
+                    {hasData?.map((data: LessonsDataInterface) => (
                         <div key={data?.id} className='lesson-item'>
                             <div className="left">
                                 <div className="icon">
@@ -40,10 +46,17 @@ const OnlineLessons: React.FC = () => {
                                 </div>
                                 <div className="text">
                                     <h2>{data?.title}</h2>
-                                    <p>{data?.description}</p>
+                                    <p>{data?.subtitle}</p>
                                 </div>
                             </div>
-                            <ButtonComponent pStyle={{ fontSize: "13px", textWrap: "nowrap" }} title='Dərslərə qatıl' icon='/btnicon.svg' />
+                            <ButtonComponent
+                                pStyle={{ fontSize: "13px", textWrap: "nowrap" }}
+                                title='Dərslərə qatıl'
+                                icon='/btnicon.svg'
+                                isButton={false}
+                                href={data?.url || ""}
+                                target='_blank'
+                            />
                         </div>
                     ))}
                 </div>

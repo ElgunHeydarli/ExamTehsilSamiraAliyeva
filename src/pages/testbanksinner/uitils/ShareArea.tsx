@@ -1,15 +1,24 @@
 import React from 'react'
-import { ShareInner, TestBankCardInterface } from '../../../ui/TestBankCard'
 import { Link } from 'react-router-dom';
 import { toast } from 'react-toastify';
+import useGetRequest from '../../../api/customRequest';
+import Loader from '../../../ui/Loader';
 
-type Props = {
-    finded: TestBankCardInterface;
+interface ShareLinksLessons {
+    id: number;
+    title: string;
+    url: string;
+    icon: string;
 }
 
-const ShareArea: React.FC<Props> = ({ finded }) => {
+const ShareArea: React.FC = () => {
 
+    const url = `${window.location.origin}${window.location.pathname}`
+
+    const { innerData, dataLoading } = useGetRequest<{ data: ShareLinksLessons[] }>('share-links', 'share_links_data_key');
+    const hasData = innerData && innerData?.data && innerData?.data?.length > 0 ? innerData?.data : [];
     const [copied, setCopied] = React.useState<boolean | undefined>(undefined);
+
     const handleCopy = async (url: string) => {
         try {
             await navigator.clipboard.writeText(url);
@@ -27,14 +36,15 @@ const ShareArea: React.FC<Props> = ({ finded }) => {
         }
     };
 
+    if (dataLoading) return <Loader />
 
     return (
         <section className='share-area'>
             <p>Paylaş:</p>
             <div className="content-inner">
                 <div className="socials">
-                    {finded?.shared?.map((share: ShareInner) => (
-                        <Link target='_blank' to="" className='share-item' key={share?.id}>
+                    {hasData?.map((share: ShareLinksLessons) => (
+                        <Link target='_blank' to={`${share?.url}${url}` || ""} className='share-item' key={share?.id}>
                             <img src={share?.icon} alt={share?.title} title={share?.title + 'da paylaş'} />
                         </Link>
                     ))}

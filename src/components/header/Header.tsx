@@ -4,22 +4,32 @@ import Logo from './uitils/Logo'
 import Right from './uitils/Right'
 import "../../styles/components/header.scss"
 import { useDispatch, useSelector } from 'react-redux'
-import { Menu, NavbarCategories, useNavbar } from '../../hooks/useNavbar'
+import { Menu, useNavbar } from '../../hooks/useNavbar'
 import { FaArrowRightLong } from "react-icons/fa6";
 import { Link, useLocation } from 'react-router-dom'
 import { setFalse } from '../../store/headerMenuSlice'
 import { useMobile } from '../../hooks/useMobile'
 import { IoSearch, IoClose } from "react-icons/io5";
+import useGetRequest from '../../api/customRequest'
+import { HomeCategoriesInterface } from '../../api/types/home_categories'
+import Loader from '../../ui/Loader'
 
 const Header: React.FC = () => {
 
+    // get home categories
+    const { innerData, dataLoading } = useGetRequest<HomeCategoriesInterface[]>('home-categories', 'home_categories_key');
+    const hasCategories = innerData && innerData?.length > 0 ? innerData : [];
+
     const location = useLocation();
 
+    // toggle menu
     const dispatch = useDispatch();
     const toggle = useSelector((state: any) => state.headerToggle.toggle);
 
+    // use navbar hook
     const { Navbar } = useNavbar();
 
+    // outsideClick click and referances
     const menuRef = React.useRef<HTMLDivElement | null>(null);
     const buttonRef = React.useRef<HTMLDivElement | null>(null);
 
@@ -34,9 +44,8 @@ const Header: React.FC = () => {
         return () => document.removeEventListener("mousedown", outsideClick);
     }, []);
 
-    const { mobile } = useMobile();
-
     // mobile search
+    const { mobile } = useMobile();
     const [searchModalMobile, setSearchModalMobile] = React.useState<boolean>(false);
     const divRef = React.useRef<HTMLDivElement | null>(null)
 
@@ -71,22 +80,26 @@ const Header: React.FC = () => {
                 <Right />
                 <div className={`toggle-menu ${toggle ? "active" : ""}`}>
                     <div ref={menuRef} className={`menu ${toggle ? "active" : ""}`}>
-                        <div className="categories">
-                            <p>Kateqoriyalar</p>
-                            <div className="category-items">
-                                {Navbar?.categories?.map((c: NavbarCategories) => (
-                                    <Link to="" onClick={() => dispatch(setFalse())} key={c?.id} className='category-item'>
-                                        <div className="left">
-                                            <div className="icon-wrapper">
-                                                <img src={c?.categoryIcon} alt={c?.categoryName} />
+                        {dataLoading ? (
+                            <Loader />
+                        ) : (
+                            <div className="categories">
+                                <p>Kateqoriyalar</p>
+                                <div className="category-items">
+                                    {hasCategories?.map((c: HomeCategoriesInterface) => (
+                                        <Link to="" onClick={() => dispatch(setFalse())} key={c?.id} className='category-item'>
+                                            <div className="left">
+                                                <div className="icon-wrapper">
+                                                    <img src={c?.icon} alt={c?.title} />
+                                                </div>
+                                                <h2>{c?.title}</h2>
                                             </div>
-                                            <h2>{c?.categoryName}</h2>
-                                        </div>
-                                        <FaArrowRightLong className='right' />
-                                    </Link>
-                                ))}
+                                            <FaArrowRightLong className='right' />
+                                        </Link>
+                                    ))}
+                                </div>
                             </div>
-                        </div>
+                        )}
                         <div className="others">
                             <p>Vacib keçidlər</p>
                             <div className="menu-items">
