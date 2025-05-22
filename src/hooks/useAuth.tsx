@@ -53,7 +53,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const handleLogout = async () => {
         setLoad(true);
         try {
-            const res = await axios.post(`${base}logout`, undefined);
+            const res = await axios.post(`${base}logout`, undefined, {
+                headers: {
+                    "Authorization": `Bearer ${localStorage.getItem("tkn_education")}`,
+                },
+            });
             if (res.data) {
                 showServerSuccessMsg(res.data?.message || "From account successfully logout");
             } else {

@@ -24,6 +24,8 @@ import Privacy from "../pages/privacy_rules/Privacy";
 import Home from "../pages/home/Home";
 import ProtectedRoute from "../components/auth/ProtectedRoute";
 import SubscribtionPage from "../pages/subscribtionpage/SubscribtionPage";
+import SubscribeSuccess from "../pages/subscribtionpage/SubscribeSuccess";
+import SubscribeErr from "../pages/subscribtionpage/SubscribeErr";
 
 export interface AppRoutes {
     id: number;
@@ -181,5 +183,17 @@ export const AppRoutes: AppRoutes[] = [
         route: "/imtahanlar/:lang/:slug/abunelik-paketleri",
         title: "Paketlər",
         component: WithBreadcrumb("Paketlər", SubscribtionPage)
+    },
+    {
+        id: 23,
+        route: "/successfully-order",
+        title: "Ödəniş uğurludur!",
+        component: WithBreadcrumb("Ödəniş uğurludur!", SubscribeSuccess)
+    },
+    {
+        id: 24,
+        route: "/cancel-order",
+        title: "Ödəniş uğursuzdur!",
+        component: WithBreadcrumb("Ödəniş uğursuzdur!", SubscribeErr)
     },
 ]

@@ -40,9 +40,7 @@ export default function useGetRequest<T>
 
     const cachedData = queryClient.getQueryData<T>([key, language]);
 
-    const hasInvalidateQuery = (key: string) => {
-        return queryClient.invalidateQueries({ queryKey: [key] });
-    }
+    const hasInvalidateQuery = (key: string) => queryClient.invalidateQueries({ queryKey: [key] });
 
     return {
         innerData: innerData ?? null,

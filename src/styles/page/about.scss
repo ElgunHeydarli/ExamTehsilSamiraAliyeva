@@ -545,3 +545,114 @@
     }
   }
 }
+
+.subscribtion-success-page,
+.subscribtion-error-page {
+  width: 100%;
+  padding: 28px 120px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-direction: column;
+  img {
+    min-width: 140px;
+    height: 140px;
+    min-height: 140px;
+    height: 140px;
+    animation: successAnim 2s ease forwards normal;
+    @keyframes successAnim {
+      0% {
+        transform: scale(0.1);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+  }
+  .texts {
+    max-width: 500px;
+    width: 100%;
+    @include flexCol();
+    align-items: center;
+    gap: 28px;
+    .top-texts {
+      margin-top: 40px;
+      @include flexCol();
+      align-items: center;
+      gap: 8px;
+      h1 {
+        color: #000000;
+        font-weight: 500;
+        font-size: 24px;
+        line-height: normal;
+        width: 100%;
+        text-align: center;
+      }
+      p {
+        color: #000000cc;
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 21px;
+        text-align: center;
+        max-width: 402px;
+        width: 100%;
+      }
+    }
+    .buttons {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      max-width: calc(225px + 225px + 20px);
+      width: 100%;
+      .get-back-home,
+      .get-sub {
+        width: 100%;
+      }
+      .get-back-home {
+        border: 2px solid #407df266;
+        border-radius: 8px;
+        transition: 200ms ease;
+        flex-direction: row-reverse;
+        background-color: white;
+        p {
+          color: #407df2;
+        }
+        &:hover {
+          border: 2px solid rgb(12, 47, 163);
+        }
+      }
+    }
+  }
+}
+
+.subscribtion-error-page {
+  overflow: hidden !important;
+  animation: shake 0.8s ease-in-out;
+  animation-iteration-count: 1;
+  background-color: transparent;
+  border-radius: 10px;
+  padding: 2rem;
+}
+
+@keyframes shake {
+  0% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-10px);
+  }
+  40% {
+    transform: translateX(10px);
+  }
+  60% {
+    transform: translateX(-10px);
+  }
+  80% {
+    transform: translateX(10px);
+  }
+  100% {
+    transform: translateX(0);
+    background-color: transparent;
+  }
+}

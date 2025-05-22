@@ -38,10 +38,14 @@ const ExamCategories: React.FC<Props> = ({ finded }) => {
                                 ))}
                                 {/* <p>{inner?.name}</p> */}
                             </div>
-                            <ExamCountInformation customStyle={{ color: "#000000CC" }} title={
-                                Number(alt?.subscriptionsCount) === 0 ? `${Number(alt?.subscriptionsCount)} abunəçi` :
-                                    `${Number(alt?.subscriptionsCount)} + abunə`
-                            } />
+                            <ExamCountInformation
+                                customStyle={{ color: "#000000CC" }}
+                                title={
+                                    alt?.subscriptionsCount > 0
+                                        ? `${alt.subscriptionsCount} + abunə`
+                                        : ""
+                                }
+                            />
                         </div>
                         <div className="mini-description">
                             <span className='mini-title'>Qısa məlumat</span>

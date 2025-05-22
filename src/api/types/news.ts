@@ -1,7 +1,7 @@
 import { BaseInterface, DataWithPagination, SeoKeywords, Slug } from './global';
 
 export interface NewsMedia extends BaseInterface {
-    image: string;
+  image: string;
 }
 
 export interface NewsDataInterface {
@@ -21,4 +21,3 @@ export interface NewsDataInterface {
 export interface NewsResponseInterface extends DataWithPagination {
   data: NewsDataInterface[];
 }
-
