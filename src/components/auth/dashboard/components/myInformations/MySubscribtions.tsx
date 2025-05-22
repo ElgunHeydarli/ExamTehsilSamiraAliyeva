@@ -1,6 +1,10 @@
 import React from 'react'
 import TitleComponent from '../../../../../ui/TitleComponent'
 import ButtonComponent from '../../../../../ui/ButtonComponent';
+import { useSubscribtions } from '../../../../../hooks/requests/useSubscribtions';
+import Loader from '../../../../../ui/Loader';
+import { SubscribeInterface } from '../../../../../api/types/subscribtions';
+import NoDataMessage from '../../../../../ui/NoDataMessage';
 
 export interface SubscribtionsInterface {
   id: number;
@@ -43,38 +47,46 @@ export const SubscribtionsData: SubscribtionsInterface[] = [
 ]
 
 const MySubscribtions: React.FC = () => {
+
+  const { SubscribtionsDataLoading, hasSubscribtions } = useSubscribtions();
+
+  if (SubscribtionsDataLoading) return <Loader />
+
   return (
     <div className='my-subscribtions'>
       <TitleComponent title='Abunəliklərim' customStyle={{ fontSize: "20px" }} />
-      <div className="subs-grid">
-        {SubscribtionsData?.map((data: SubscribtionsInterface) => (
-          <div key={data?.id} className='sub-item'>
-            <div className="left-description">
-              <div className="top-title">
-                <div className="package-name">
-                  <img src="/hand.svg" alt="hand" />
-                  <span>{data?.package_name}</span>
+      <div className={`subs-grid ${hasSubscribtions?.length === 0 && "no-data"}`}>
+        {hasSubscribtions?.length > 0 ? (
+          hasSubscribtions?.map((data: SubscribeInterface) => (
+            <div key={data?.id} className='sub-item'>
+              <div className="left-description">
+                <div className="top-title">
+                  <div className="package-name">
+                    <img src="/hand.svg" alt="hand" />
+                    <span>{data?.package_name}</span>
+                  </div>
+                  <p className="date">{data?.date}</p>
                 </div>
-                <p className="date">{data?.start_date} - {data?.end_date}</p>
+                <p className="name">{data?.package_name}</p>
               </div>
-              <p className="name">{data?.name}</p>
+              <div className="right-main">
+                {data?.active ? (
+                  <div className="subscribe-flag">
+                    <img src="/dd.svg" alt="success" />
+                    <p style={{ textWrap: "nowrap" }}>{data?.order_text}</p>
+                  </div>
+                ) : (
+                  <>
+                    <p>Premium { } aylıq paketinizin istifadə müddəti bitdi</p>
+                    <ButtonComponent title='Yenidən abunə ol' pStyle={{ color: "#FFFFFF" }} icon='/righticoning.svg' />
+                  </>
+                )}
+              </div>
             </div>
-            <div className="right-main">
-              {data?.isSubscribe ? (
-                <div className="subscribe-flag">
-                  <img src="/dd.svg" alt="success" />
-                  <p>Premium paketinə {data?.month} aylıq abunə olundu</p>
-                </div>
-              ) : (
-                <>
-                  <p>Premium {data?.month} aylıq paketinizin istifadə müddəti bitdi</p>
-                  <ButtonComponent title='Yenidən abunə ol' pStyle={{ color: "#FFFFFF" }} icon='/righticoning.svg' />
-                </>
-              )}
-            </div>
-          </div>
-        ))
-        }
+          ))
+        ) : (
+          <NoDataMessage message="Hələ ki, aktiv abunəliyiniz yoxdur." />
+        )}
       </div >
     </div >
   )

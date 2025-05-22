@@ -3,8 +3,14 @@ import { FaAnglesRight } from "react-icons/fa6";
 import useGetRequest from '../../../api/customRequest';
 import { HomeCategoriesInterface } from '../../../api/types/home_categories';
 import Loader from '../../../ui/Loader';
+import { useNavigate } from 'react-router-dom';
+import { useSelector } from 'react-redux';
 
 const Hero: React.FC = () => {
+
+    const navigate = useNavigate();
+
+    const lang = useSelector((state: any) => state.selectedLanguage.selectedLanguage) || "az";
 
     const { innerData, dataLoading } = useGetRequest<HomeCategoriesInterface[]>('home-categories', 'home_categories_key');
     const hasCategories = innerData && innerData?.length > 0 ? innerData : [];
@@ -35,7 +41,13 @@ const Hero: React.FC = () => {
                         <Loader />
                     ) : (
                         hasCategories.map((c: HomeCategoriesInterface) => (
-                            <div key={c?.id} className='category-item'>
+                            <div
+                                key={c?.id}
+                                className='category-item'
+                                onClick={() => {
+                                    navigate(`/imtahanlar/${lang}/${c.slug[lang as keyof typeof c.slug]}`);
+                                }}
+                            >
                                 <div className="left">
                                     <div className="icon-wrap">
                                         <img src={c?.icon} alt={c?.title} />

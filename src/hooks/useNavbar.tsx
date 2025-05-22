@@ -1,3 +1,5 @@
+import { useSiteSettings } from "./requests/useSiteSettings";
+
 export interface NavbarSocial {
     id: number;
     icon: string;
@@ -37,6 +39,10 @@ export interface NavbarFlags {
 }
 
 export const useNavbar = () => {
+    const { SiteSettingsData } = useSiteSettings();
+    const hasIcon_first = SiteSettingsData?.data?.header_site_icon1 && SiteSettingsData?.data?.header_site_icon1?.length > 0 ? SiteSettingsData?.data?.header_site_icon1 : "/v.svg";
+    const hasIcon_second = SiteSettingsData?.data?.header_site_icon2 && SiteSettingsData?.data?.header_site_icon2?.length > 0 ? SiteSettingsData?.data?.header_site_icon2 : "/gerb.svg";
+    const hasicon_third = SiteSettingsData?.data?.header_site_icon3 && SiteSettingsData?.data?.header_site_icon3?.length > 0 ? SiteSettingsData?.data?.header_site_icon3 : "/Azerbaijanflag.svg";
 
     const Navbar: NavbarMenu = {
         id: 111,
@@ -243,17 +249,17 @@ export const useNavbar = () => {
     const NavbarFlags: NavbarFlags[] = [
         {
             id: 1,
-            flag: "/v.svg",
+            flag: hasIcon_first,
             title: "Veteran"
         },
         {
             id: 2,
-            flag: "/gerb.svg",
+            flag: hasIcon_second,
             title: "Azərbaycan Milli Gerbi"
         },
         {
             id: 3,
-            flag: "/Azerbaijanflag.svg",
+            flag: hasicon_third,
             title: "Azərbaycan Milli Bayrağı"
         },
     ]

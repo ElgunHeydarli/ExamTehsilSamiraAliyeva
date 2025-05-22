@@ -1,15 +1,29 @@
 import React from 'react'
-import { ExamCategory, ExamInterface } from '../../../config/ExamsTypes'
 import GetDownButton from '../../../ui/GetDownButton';
 import { FaAnglesRight } from 'react-icons/fa6';
+import { ExamCategoriesInterface, ExamSubCategories } from '../../../api/types/exams';
+import DOMPurify from "dompurify";
+import { useSelector } from 'react-redux';
+import { useAuth } from '../../../hooks/useAuth';
+import { useNavigate } from 'react-router-dom';
 
 type Props = {
-    finded: ExamInterface;
+    finded: ExamCategoriesInterface;
 }
 
 const HeroInner: React.FC<Props> = ({ finded }) => {
+
+    const navigate = useNavigate();
+
+    const { isAuth } = useAuth();
+
+    const newLang = useSelector((state: any) => state.selectedLanguage.selectedLanguage) || "";
+
+    // if empty alt categories no show and add dynamic class
+    const hasSubData: ExamSubCategories[] | undefined = finded && finded?.subcategories?.length > 0 ? finded?.subcategories : undefined;
+
     return (
-        <section className='hero-inner-exam'>
+        <section className={`hero-inner-exam ${hasSubData !== undefined && hasSubData?.length > 0 ? "" : "non-subcategories"}`}>
             <svg className='gradient' width="493" height="454" viewBox="0 0 493 454" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M10.8647 379.287C1.21951 502.479 -103.99 535.399 -155.389 536.46L-173.896 544.897L-345.423 460.801C-155.767 179.192 225.151 -383.215 231.572 -379.965C237.994 -376.715 407.975 -265.754 492.163 -210.681C472.948 -187.396 417.135 -134.695 347.605 -110.167C260.693 -79.5077 287.949 88.6582 181.404 140.27C74.8596 191.881 22.9212 225.298 10.8647 379.287Z" fill="url(#paint0_linear_580_7561)" fillOpacity="0.08" stroke="url(#paint1_linear_580_7561)" strokeOpacity="0.2" strokeWidth="0.5" />
                 <defs>
@@ -41,16 +55,33 @@ const HeroInner: React.FC<Props> = ({ finded }) => {
             <div className="left-title-content">
                 <div className="top">
                     <h1>{finded?.title}</h1>
-                    <p>{finded?.description}</p>
+                    <div dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(finded?.description || "") }} />
                 </div>
                 <GetDownButton />
             </div>
             <div className="right-categories-content">
                 <span>Alt kateqoriya</span>
                 <div className="categories">
-                    {finded?.alt_categories?.map((c: ExamCategory) => (
+                    {finded?.subcategories?.map((c: ExamSubCategories) => (
                         <div
-                            key={c?.id} className='category-item'>
+                            key={c?.id}
+                            className='category-item'
+                            onClick={() => {
+                                if (isAuth && c?.hasActiveSubscription) {
+                                    // console.log('bu qeydiyyatdan kecib hem de aktiv abuneliyi var');
+                                    // all access
+                                    navigate(`/imtahanlar/kateqoriyalar/${newLang}/${c?.slug[newLang as keyof typeof c.slug]}`);
+                                } else if (isAuth && !c?.hasActiveSubscription) {
+                                    // console.log('qeydiyyatdan kecib ama aktiv abuneliyi yoxdur');
+                                    // get packets
+                                    navigate('/abunelik-paketleri')
+                                } else {
+                                    // console.log("bas bayra get qeydiyyatdan kec sora gelersen!");
+                                    // qeydiyyat
+                                    navigate('/daxil-ol');
+                                }
+                            }}
+                        >
                             <p>{c?.title}</p>
                             <div className="right-inner-icon-wrapper">
                                 <FaAnglesRight className='right-inner-icon' />

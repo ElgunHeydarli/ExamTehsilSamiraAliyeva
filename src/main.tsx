@@ -13,6 +13,10 @@ import Register from './components/auth/login/Register.tsx';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import './styles/responsive.scss';
 import 'react-toastify/ReactToastify.css';
+import OtpVerification from './components/auth/login/uitils/OtpVerification.tsx';
+import { AuthProvider } from './hooks/useAuth.tsx';
+import ForgotPassword from './components/auth/login/uitils/ForgotPassword.tsx';
+import ChangePassword from './components/auth/login/uitils/ChangePassword.tsx';
 
 const client = new QueryClient({
   defaultOptions: {
@@ -27,17 +31,22 @@ createRoot(document.getElementById('root')!).render(
   <Provider store={store}>
     <QueryClientProvider client={client}>
       <BrowserRouter>
-        <Header />
-        <DelayedModal />
-        <ToastContainer style={{ zIndex: 10000000 }} autoClose={1500} />
-        <Routes>
-          <Route path='/daxil-ol' element={<Login />} />
-          <Route path='/qeydiyyat' element={<Register />} />
-          {DefinedRoutes.map((route) => (
-            <Route path={route.route} key={route.id} element={route.component} />
-          ))}
-        </Routes>
-        <Footer />
+        <AuthProvider>
+          <Header />
+          <DelayedModal />
+          <ToastContainer style={{ zIndex: 10000000 }} autoClose={1500} />
+          <Routes>
+            <Route path='/daxil-ol' element={<Login />} />
+            <Route path='/sifremi-unuttum' element={<ForgotPassword />} />
+            <Route path='/custom-password-reset' element={<ChangePassword />} />
+            <Route path='/qeydiyyat' element={<Register />} />
+            <Route path='/qeydiyyat/otp-verification' element={<OtpVerification />} />
+            {DefinedRoutes.map((route) => (
+              <Route path={route.route} key={route.id} element={route.component} />
+            ))}
+          </Routes>
+          <Footer />
+        </AuthProvider>
       </BrowserRouter>
     </QueryClientProvider>
   </Provider>

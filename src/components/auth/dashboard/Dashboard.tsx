@@ -5,6 +5,7 @@ import MyInformations from './components/myInformations/MyInformations';
 import MySubscribtions from './components/myInformations/MySubscribtions';
 import MyTestResults from './components/myInformations/MyTestResults';
 import MyNotifications from './components/myInformations/MyNotifications';
+import { useAuth } from '../../../hooks/useAuth';
 
 export interface NavDashboardInterface {
     id: number;
@@ -52,6 +53,8 @@ export const NavDashboardLinks: NavDashboardInterface[] = [
 
 const Dashboard: React.FC = () => {
 
+    const { logout, load } = useAuth();
+
     const currentNavItem = NavDashboardLinks.find((n) => n.route === location.pathname);
     const [active, setActive] = React.useState<number>(currentNavItem?.id || 1);
 
@@ -61,8 +64,6 @@ const Dashboard: React.FC = () => {
             setActive(matchedItem.id);
         }
     }, [location]);
-
-
 
     return (
         <main className='dashboard-page-wrapper'>
@@ -86,9 +87,16 @@ const Dashboard: React.FC = () => {
 
                             </NavLink>
                         ))}
-                        <button type='button' className='exit-button'>
-                            <img src="/exit.svg" alt="Exit" />
-                            <p>Çıxış</p>
+                        <button onClick={(e) => {
+                            e.preventDefault();
+                            logout();
+                        }}
+                            disabled={load}
+                            type='submit'
+                            className='exit-button'
+                        >
+                            {!load && <img src="/exit.svg" alt="Exit" />}
+                            <p>{load ? "Zəhmət olmasa gözləyin..." : "Çıxış"}</p>
                         </button>
                     </nav>
                 </div>

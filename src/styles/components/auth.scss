@@ -136,6 +136,7 @@
         background-color: transparent;
         @include flexCol();
         gap: 28px;
+        position: relative;
         .grid-inputs {
           width: 100%;
           display: grid;
@@ -152,7 +153,10 @@
               cursor: pointer;
               right: 16px;
               top: 16px;
-              @include click();
+              transition: none;
+              &:active {
+                transform: scale(0.9);
+              }
             }
             input {
               width: 100%;
@@ -161,7 +165,7 @@
               padding-right: 60px;
               border-radius: 12px;
               background: #ffffff;
-              border: 2px solid #0000000a;
+              border: 3px solid #0000000a;
               transition: 200ms ease;
               cursor: pointer;
               &:focus {
@@ -171,6 +175,123 @@
                 font-weight: 400;
                 font-size: 16px;
                 text-align: left;
+              }
+            }
+            .checkedbtn {
+              border: none;
+              outline: none;
+              cursor: pointer;
+              transition: 100ms ease;
+              background-color: rgb(255, 255, 255);
+              padding: 8px 12px;
+              margin-top: 12px;
+              border-radius: 4px;
+              @include click();
+              border: 1px solid #cecece90;
+              &:hover {
+                background-color: #1472e2;
+                color: white;
+              }
+            }
+            &.actived {
+              input {
+                border: 3px solid rgb(84, 56, 243);
+              }
+            }
+          }
+        }
+
+        .change-modal-overlay {
+          position: fixed;
+          z-index: 10000;
+          inset: 0;
+          width: 100%;
+          min-height: 100vh;
+          background-color: rgba(44, 44, 44, 0.355);
+          @include flex();
+          .change-modal {
+            background-color: white;
+            padding: 24px;
+            border-radius: 12px;
+            @include flexCol();
+            gap: 12px;
+            .close {
+              position: absolute;
+              top: 24px;
+              right: 24px;
+              color: #ffffff;
+              background-color: transparent;
+              border: none;
+              outline: none;
+              cursor: pointer;
+              font-size: 32px;
+              font-weight: bold;
+              &:hover {
+                color: red;
+              }
+            }
+            h3 {
+              color: #000000;
+              font-weight: 600;
+              font-size: 28px;
+              line-height: normal;
+              text-align: start;
+              width: 100%;
+            }
+
+            .input-field {
+              width: 100%;
+              position: relative;
+              img {
+                position: absolute;
+                z-index: 1;
+                cursor: pointer;
+                right: 16px;
+                top: 16px;
+                transition: none;
+                &:active {
+                  transform: scale(0.9);
+                }
+              }
+              input {
+                width: 100%;
+                height: 100%;
+                padding: 16px 16px;
+                padding-right: 60px;
+                border-radius: 12px;
+                background: #ffffff;
+                border: 3px solid #0000000a;
+                transition: 200ms ease;
+                cursor: pointer;
+                &:focus {
+                  cursor: default;
+                  border: 2px solid #407df2;
+                  color: #000000e5;
+                  font-weight: 400;
+                  font-size: 16px;
+                  text-align: left;
+                }
+              }
+              .checkedbtn {
+                border: none;
+                outline: none;
+                cursor: pointer;
+                transition: 100ms ease;
+                background-color: rgb(255, 255, 255);
+                padding: 8px 12px;
+                margin-top: 12px;
+                border-radius: 4px;
+                @include click();
+                border: 1px solid #cecece90;
+                &:hover {
+                  background-color: #1472e2;
+                  color: white;
+                }
+              }
+              &.actived {
+                input {
+                  border: 3px solid rgb(84, 56, 243);
+                }
               }
             }
           }
@@ -371,7 +492,7 @@
                 justify-content: flex-end;
                 gap: 4px;
                 p {
-                  color: #0DB02B;
+                  color: #0db02b;
                   font-weight: 400;
                   font-size: 14px;
                   letter-spacing: -0.3px;
@@ -397,6 +518,11 @@
               border: 2px solid #768eb83b;
             }
           }
+          &.no-data {
+            align-items: center;
+            justify-items: center;
+            margin: 2rem 0;
+          }
         }
       }
       .my-test-results {
@@ -419,7 +545,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: #FFFFFF;
+            background: #ffffff;
             border-radius: 12px;
             .left {
               max-width: 408px;
@@ -438,15 +564,17 @@
                 gap: 12px;
                 .result {
                   text-align: left;
-                  color: #0DB02B;
+                  color: #0db02b;
                   font-weight: 400;
                   font-size: 14px;
                   text-align: left;
                   text-wrap: nowrap;
                   padding-right: 20px;
-                  border-right: 1px solid #0000003D;
+                  border-right: 1px solid #0000003d;
                 }
-                .true, .false, .no_ans {
+                .true,
+                .false,
+                .no_ans {
                   display: flex;
                   text-wrap: nowrap;
                   width: 100%;
@@ -471,19 +599,18 @@
               .desc {
                 width: 100%;
                 text-align: left;
-                color: #000000CC;
+                color: #000000cc;
                 font-weight: 500;
                 font-size: 16px;
                 text-align: left;
                 line-height: 24px;
                 span {
                   padding: 0 4px 0 0;
-                  color: #407DF2;
+                  color: #407df2;
                   font-weight: 500;
                   font-size: 16px;
                   text-align: left;
                 }
-
               }
             }
             img {
@@ -500,10 +627,299 @@
               background-color: #ffffff;
             }
           }
-
-
         }
+      }
+    }
+  }
+}
 
+.login-page-wrapper,
+.register-page-wrapper {
+  width: 100%;
+  min-height: 100vh;
+  background-color: white;
+  background-image: url('/tehsil.jpeg');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  .login-page,
+  .register-page {
+    padding: 20px;
+    max-width: 1320px;
+    min-height: 100vh;
+    margin: 0 auto;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    .login-form,
+    .register-form {
+      padding: 40px;
+      max-width: 688px;
+      width: 100%;
+      height: 984px;
+      background: #ffffff;
+      border-radius: 40px;
+      overflow-y: auto;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      flex-direction: column;
+      .top {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        .get-back {
+          min-width: 48px;
+          width: 48px;
+          height: 48px;
+          min-height: 48px;
+          @include flex();
+          overflow: hidden;
+          border-radius: 100px;
+          background: #ffffff;
+          box-shadow: 0px 0px 6px 0px #0936631a;
+          img {
+            width: 100%;
+            height: 100%;
+            object-fit: scale-down;
+          }
+        }
+      }
+      .form-content {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        flex-direction: column;
+        .form {
+          width: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: flex-start;
+          flex-direction: column;
+          gap: 48px;
+          .top-title {
+            gap: 12px;
+            width: 100%;
+            padding: 0 45px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            flex-direction: column;
+            h1 {
+              color: #000000;
+              font-weight: 600;
+              font-size: 28px;
+              line-height: normal;
+              text-align: center;
+              width: 100%;
+            }
+            p {
+              color: #000000cc;
+              font-weight: 400;
+              font-size: 16px;
+              text-align: center;
+              width: 100%;
+              line-height: 24px;
+            }
+          }
+          .input-container {
+            width: 100%;
+            max-width: 440px;
+            margin: 0 auto;
+            @include flexCol();
+            gap: 28px;
+            .top-inputs {
+              width: 100%;
+              @include flexCol();
+              gap: 16px;
+              .pass-input {
+                position: relative;
+                width: 100%;
+                input {
+                  width: 100%;
+                  padding: 16px 16px;
+                  border-radius: 12px;
+                  background: #f5f5f5;
+                  border: 1px solid #0000000a;
+                  transition: 100ms ease;
+                  cursor: pointer;
+                  font-weight: 400;
+                  font-size: 16px;
+                  color: black;
+                  &::placeholder {
+                    color: #00000099;
+                  }
+                  &:focus {
+                    cursor: default;
+                    border: 1px solid #404040;
+                  }
+                }
+                .eye {
+                  position: absolute;
+                  z-index: 5;
+                  top: 16px;
+                  right: 16px;
+                  font-size: 24px;
+                  color: #121212;
+                  transition: 100ms ease;
+                  cursor: pointer;
+                  @include click();
+                }
+              }
+              .link {
+                width: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: flex-start;
+                .forgot-password {
+                  color: #1472e2;
+                  font-weight: 400;
+                  font-size: 14px;
+                  text-align: left;
+                  &:hover {
+                    text-decoration: underline;
+                    color: mediumslateblue;
+                  }
+                }
+              }
+              .link-register {
+                display: flex;
+                align-items: center;
+                justify-content: flex-start;
+                gap: 12px;
+                input[type='checkbox'] {
+                  min-width: 24px;
+                  width: 24px;
+                  height: 24px;
+                  min-height: 24px;
+                  border: 1.2px solid #00000099;
+                }
+                .text {
+                  color: #00000099;
+                  font-weight: 400;
+                  font-size: 14px;
+                  .rules {
+                    padding: 0 5px;
+                    color: #1472e2;
+                    font-weight: 400;
+                    font-size: 14px;
+                    text-align: left;
+                    &:hover {
+                      text-decoration: underline;
+                      color: mediumslateblue;
+                    }
+                  }
+                }
+              }
+              input[type='number'] {
+                &::-webkit-inner-spin-button {
+                  display: none;
+                }
+              }
+              input {
+                width: 100%;
+                padding: 16px 16px;
+                border-radius: 12px;
+                background: #f5f5f5;
+                border: 1px solid #0000000a;
+                transition: 100ms ease;
+                cursor: pointer;
+                font-weight: 400;
+                font-size: 16px;
+                color: black;
+                &::placeholder {
+                  color: #00000099;
+                }
+                &:focus {
+                  cursor: default;
+                  border: 1px solid #404040;
+                }
+              }
+            }
+            .button-content {
+              width: 100%;
+              @include flex();
+              button {
+                width: 100%;
+                background: #1472e2;
+                border-radius: 12px;
+                border: 1px solid #1472e2;
+                color: #ffffff;
+                font-weight: 500;
+                font-size: 16px;
+                padding: 14px 14px;
+                cursor: pointer;
+                transition: 200ms ease;
+                &:hover {
+                  background-color: #1d4980;
+                }
+                @include click();
+              }
+            }
+            .message-otp {
+              width: 100%;
+              margin-top: 50px;
+              display: flex;
+              align-items: center;
+              justify-content: flex-start;
+              flex-direction: column;
+              .time {
+                color: #1472e2;
+                font-weight: 500;
+                font-size: 16px;
+                text-align: center;
+              }
+              .send-a-code {
+                outline: none;
+                border: none;
+                cursor: pointer;
+                margin-top: 8px;
+                color: #8e8e8e;
+                font-weight: 400;
+                font-size: 14px;
+                text-align: center;
+                background-color: transparent;
+                cursor: default;
+                pointer-events: none;
+                user-select: none;
+                transition: 100ms ease;
+                &:hover {
+                  color: mediumslateblue;
+                }
+                @include click();
+                &.active {
+                  cursor: pointer;
+                  pointer-events: all;
+                }
+              }
+            }
+            .message {
+              margin-top: 100px;
+              width: 100%;
+              display: flex;
+              align-items: center;
+              justify-content: flex-start;
+              flex-direction: column;
+              .title {
+                color: #000000cc;
+                font-weight: 400;
+                font-size: 16px;
+                .link {
+                  color: #1472e2;
+                  font-weight: 400;
+                  font-size: 16px;
+                  padding-left: 8px;
+                  &:hover {
+                    text-decoration: underline;
+                    color: mediumslateblue;
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     }
   }

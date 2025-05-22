@@ -24,7 +24,5 @@ export const useToastMessage = () => {
         }
     }
 
-
     return { showError, showServerErrorMsg, showServerSuccessMsg }
-
 }

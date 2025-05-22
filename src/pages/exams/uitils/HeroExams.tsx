@@ -1,32 +1,42 @@
 import React from 'react'
 import ExamCountInformation from '../../../ui/ExamCountInformation';
+import { ExamBannerInterface } from '../../../api/types/exams';
+import DOMPurify from "dompurify"
+import Loader from '../../../ui/Loader';
 
 export interface UsersContain {
     id: number;
 }
 
-const HeroExams: React.FC = () => {
+interface Props {
+    hasExamBanner: ExamBannerInterface | null;
+}
+
+const HeroExams: React.FC<Props> = ({ hasExamBanner }) => {
+
+    if (!hasExamBanner) return <Loader />
+
     return (
         <section className="hero-exams">
             <div className="left-hero-exams">
                 <div className="top-information">
                     <div className="users">
-                        <ExamCountInformation title='120+ istifadəçi' />
+                        <ExamCountInformation title={`${hasExamBanner?.subscriptionsCount} istifadəçi`} />
                         <div className="right">
                             <div className="icon-profile">
                                 <img src="/category.svg" alt="" />
                             </div>
-                            <p>5 Kateqoriya</p>
+                            <p>{hasExamBanner?.categoryCount} Kateqoriya</p>
                         </div>
                     </div>
                 </div>
                 <div className="title-content">
-                    <h1>İmtahanı seçin-biliyinizi sınayın!</h1>
-                    <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to </p>
+                    <h1>{hasExamBanner?.title}</h1>
+                    <div dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(hasExamBanner?.description) || "" }} />
                 </div>
             </div>
             <div className="right">
-                <img src="/pic.svg" alt="picture" />
+                <img src={hasExamBanner?.image || ""} alt="picture" />
             </div>
         </section>
     )

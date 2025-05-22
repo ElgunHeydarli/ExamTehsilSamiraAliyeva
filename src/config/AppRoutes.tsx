@@ -22,6 +22,8 @@ import InnerService from "../pages/servicesinner/InnerService";
 import Dashboard from "../components/auth/dashboard/Dashboard";
 import Privacy from "../pages/privacy_rules/Privacy";
 import Home from "../pages/home/Home";
+import ProtectedRoute from "../components/auth/ProtectedRoute";
+import SubscribtionPage from "../pages/subscribtionpage/SubscribtionPage";
 
 export interface AppRoutes {
     id: number;
@@ -162,12 +164,22 @@ export const AppRoutes: AppRoutes[] = [
         id: 20,
         route: "/kabinet/*",
         title: "Kabinet",
-        component: WithBreadcrumb("Kabinet", Dashboard)
+        component: (
+            <ProtectedRoute>
+                {WithBreadcrumb("Kabinet", Dashboard)}
+            </ProtectedRoute>
+        )
     },
     {
         id: 21,
         route: "/qaydalar-ve-sertler",
         title: "Qaydalar və şərtlər",
         component: WithBreadcrumb("Qaydalar və şərtlər", Privacy)
+    },
+    {
+        id: 22,
+        route: "/imtahanlar/:lang/:slug/abunelik-paketleri",
+        title: "Paketlər",
+        component: WithBreadcrumb("Paketlər", SubscribtionPage)
     },
 ]

@@ -21,3 +21,4 @@ export interface NewsDataInterface {
 export interface NewsResponseInterface extends DataWithPagination {
   data: NewsDataInterface[];
 }
+

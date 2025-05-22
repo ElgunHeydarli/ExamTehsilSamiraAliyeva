@@ -21,7 +21,9 @@ const Right: React.FC = () => {
         <section className='right-section'>
             <div className="flags-contain">
                 {NavbarFlags?.map((f: NavbarFlags) => (
-                    <img src={f?.flag} alt={f?.title} key={f?.id} />
+                    <div key={f?.id} className="flag-container">
+                        <img src={f?.flag} alt={f?.title} key={f?.id} />
+                    </div>
                 ))}
             </div>
             <select value={lang} className='language-select' onChange={(e: ChangeEvent<HTMLSelectElement>) => dispatch(setSelectedLanguage(e.target.value))}>

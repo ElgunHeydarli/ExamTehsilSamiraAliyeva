@@ -21,3 +21,9 @@ export interface PaginationMeta {
 export interface DataWithPagination {
   meta: PaginationMeta;
 }
+
+export interface BaseSeo {
+  id: number;
+  seo_description: string;
+  seo_keywords: SeoKeywords[];
+}

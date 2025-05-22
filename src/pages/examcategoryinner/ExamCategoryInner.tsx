@@ -1,26 +1,33 @@
 import React, { useMemo } from 'react'
-import { ExamCategory, ExamData, ExamInterface, Slug } from '../../config/ExamsTypes';
 import { useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
 import { LangType } from '../testbanksinner/TestBanksInner';
 import HeroInnerCategory from './uitils/HeroInnerCategory';
 import MainContents from './uitils/MainContents';
+import { useExams } from '../../hooks/requests/useExams';
+import Loader from '../../ui/Loader';
+import { ExamSubCategories } from '../../api/types/exams';
 
 const ExamCategoryInner: React.FC = () => {
-    const { lang, slug } = useParams<{ lang: LangType, slug: string }>()
+    const { lang, slug } = useParams<{ lang: LangType, slug: string }>();
+
+    const { getAltCategories, altCategoryData } = useExams(slug);
+
+    React.useEffect(() => {
+        if (slug) {
+            getAltCategories(slug);
+        }
+    }, [lang, slug]);
 
     const navigate = useNavigate();
 
     const newLang = useSelector((state: any) => state.selectedLanguage.selectedLanguage);
 
-    const dataCategory = ExamData ? ExamData?.flatMap((data: ExamInterface) => data?.alt_categories) : null;
     const finded = useMemo(() => {
-        return dataCategory?.find(
-            (item?: { slug: Slug }) => {
-                return item?.slug[lang as keyof typeof item.slug] === slug;
-            }
-        )
-    }, [lang, slug, dataCategory]);
+        if (altCategoryData && Object.keys(altCategoryData)?.length > 0) {
+            return altCategoryData?.slug[lang as keyof typeof altCategoryData.slug] === slug ? altCategoryData : null;
+        }
+    }, [lang, slug, altCategoryData]);
 
     React.useEffect(() => {
         if (finded) {
@@ -28,13 +35,15 @@ const ExamCategoryInner: React.FC = () => {
         }
     }, [newLang, navigate, finded, slug]);
 
+    if (!altCategoryData) return <Loader />
+
     if (!finded) return null;
 
     return (
         <main className='exam-category-inner-page-wrapper'>
             <div className="exam-category-inner-page">
-                <HeroInnerCategory finded={finded as ExamCategory} />
-                <MainContents finded={finded as ExamCategory} />
+                <HeroInnerCategory finded={finded as ExamSubCategories} />
+                <MainContents finded={finded as ExamSubCategories} />
             </div>
         </main>
     )

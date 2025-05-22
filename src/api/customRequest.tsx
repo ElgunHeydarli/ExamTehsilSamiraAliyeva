@@ -3,8 +3,11 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useApi } from './useApi';
 import { useSelector } from 'react-redux';
 
-export default function useGetRequest<T>(endpoint: string, key: string, options?: { enabled: boolean }) {
+export default function useGetRequest<T>
+    (endpoint: string, key: string, auth?: boolean, options?: { enabled: boolean }) {
+
     const { instance } = useApi();
+    const token = localStorage.getItem("tkn_education");
 
     const language = useSelector((state: any) => state.selectedLanguage.selectedLanguage);
 
@@ -12,9 +15,11 @@ export default function useGetRequest<T>(endpoint: string, key: string, options?
 
     const fetchData = async () => {
         try {
+
             const res = await instance.get(`${endpoint}`, {
                 headers: {
                     "Accept-Language": language,
+                    "Authorization": auth ? `Bearer ${token}` : "",
                 }
             });
             return res.data;
@@ -35,11 +40,16 @@ export default function useGetRequest<T>(endpoint: string, key: string, options?
 
     const cachedData = queryClient.getQueryData<T>([key, language]);
 
+    const hasInvalidateQuery = (key: string) => {
+        return queryClient.invalidateQueries({ queryKey: [key] });
+    }
+
     return {
         innerData: innerData ?? null,
         cachedData: cachedData ?? null,
         dataLoading,
         dataError,
+        hasInvalidateQuery,
     };
 };
 

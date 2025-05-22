@@ -1,6 +1,7 @@
-import React from 'react'
+import React, { ChangeEvent, FormEvent } from 'react'
 import "../styles/global.scss"
 import { MdClose } from "react-icons/md";
+import { DelayedModalData, useSendDelayedModal } from '../hooks/postRequests/useSendDelayedModal';
 
 export interface Rate {
   id: number;
@@ -18,10 +19,12 @@ export const RateData: Rate[] = [
 ];
 
 const DelayedModal: React.FC = () => {
+
+  const { handleSubmit, loadingForm } = useSendDelayedModal();
+
   const [showDelayedModal, setShowDelayedModal] = React.useState<boolean>(false);
   const [selectedRate, setSelectedRate] = React.useState<number | null>(null);
   const [hoveredRate, setHoveredRate] = React.useState<number | null>(null);
-
 
   React.useEffect(() => {
     const delayedVal = sessionStorage.getItem("delayed");
@@ -30,23 +33,35 @@ const DelayedModal: React.FC = () => {
       const timeout = setTimeout(() => {
         setShowDelayedModal(true);
         sessionStorage.setItem("delayed", "true");
-      }, 100000)
+      }, 50000)
 
       return () => clearTimeout(timeout);
     }
   }, []);
 
-
   const handleRateClick = (rate: number) => {
     setSelectedRate(rate);
   };
+
+  // send data
+  const [data, setData] = React.useState<DelayedModalData>({ note: "", rating: "" });
 
   return (
     <section className={`delayed-modal ${showDelayedModal ? "active" : ""}`}>
       <div className="close-area">
         <MdClose className='close-icon-mini' onClick={() => setShowDelayedModal(false)} />
       </div>
-      <form acceptCharset='UTF-8' className="content-modal">
+      <form
+        acceptCharset='UTF-8'
+        className="content-modal"
+        onSubmit={(e: FormEvent<HTMLFormElement>) => {
+          e.preventDefault();
+          handleSubmit(data);
+          setTimeout(() => {
+            setShowDelayedModal(false);
+          }, 3000);
+        }}
+      >
         <div className="top-title-modal">
           <h2>Saytı bəyənirsiniz?</h2>
           <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
@@ -58,18 +73,29 @@ const DelayedModal: React.FC = () => {
               className="star-icon"
               onMouseEnter={() => setHoveredRate(rate.id)}
               onMouseLeave={() => setHoveredRate(null)}
-              onClick={() => handleRateClick(rate.id)}
               style={{ cursor: "pointer" }}
+              onClick={() => {
+                handleRateClick(rate.id);
+                setData((prevData) => ({ ...prevData, rating: String(rate.id) }))
+              }}
             >
-              <img
-                src={rate.id <= Math.max(hoveredRate ?? 0, selectedRate ?? 0) ? rate.iconFill : rate.icon}
-                alt="star"
-              />
+              <img src={rate.id <= Math.max(hoveredRate ?? 0, selectedRate ?? 0) ? rate.iconFill : rate.icon} alt="star" />
             </div>
           ))}
         </div>
-        <textarea name="record" placeholder='Qeyd'></textarea>
-        <button type='submit' className='submit-btn'>Göndər</button>
+        <textarea
+          name="note"
+          placeholder='Qeyd'
+          value={data.note}
+          onChange={(e: ChangeEvent<HTMLTextAreaElement>) => setData((prevData) => ({ ...prevData, note: e.target.value }))}
+        />
+        <button type='submit' className='submit-btn'>
+          {loadingForm ? (
+            "Sorğunuz göndərilir..."
+          ) : (
+            "Göndər"
+          )}
+        </button>
       </form>
     </section>
   );

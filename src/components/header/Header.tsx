@@ -13,14 +13,23 @@ import { IoSearch, IoClose } from "react-icons/io5";
 import useGetRequest from '../../api/customRequest'
 import { HomeCategoriesInterface } from '../../api/types/home_categories'
 import Loader from '../../ui/Loader'
+import { useSiteSettings } from '../../hooks/requests/useSiteSettings'
 
 const Header: React.FC = () => {
+    const lang = useSelector((state: any) => state.selectedLanguage.selectedLanguage) || "az";
+
+    const location = useLocation();
+
+    const { SiteSettingsLoading } = useSiteSettings();
+
+    // if routes this
+    const isOtpRoute = location.pathname === "/qeydiyyat/otp-verification";
+    const isForgotPasswordRoute = location.pathname === "/sifremi-unuttum";
+    const isChangePasswordRoute = location.pathname === "/custom-password-reset";
 
     // get home categories
     const { innerData, dataLoading } = useGetRequest<HomeCategoriesInterface[]>('home-categories', 'home_categories_key');
     const hasCategories = innerData && innerData?.length > 0 ? innerData : [];
-
-    const location = useLocation();
 
     // toggle menu
     const dispatch = useDispatch();
@@ -63,59 +72,68 @@ const Header: React.FC = () => {
     const showFooter = location.pathname !== "/daxil-ol" && location.pathname !== "/qeydiyyat";
 
     return (
-        <header className='header-wrapper' style={{ display: !showFooter ? "none" : "flex" }}>
-            <div className="header">
-                <Left buttonRef={buttonRef} />
-                <Logo />
-                {mobile && (
-                    searchModalMobile ? (
-                        <IoClose onClick={() => setSearchModalMobile(false)} className='search-icon' />
-                    ) : (
-                        <IoSearch onClick={() => setSearchModalMobile((prev) => !prev)} className='search-icon' />
-                    )
-                )}
-                <div ref={divRef} className={`search-wrapper ${searchModalMobile ? "active" : ""}`}>
-                    <input type="text" placeholder='Axtarışe et' />
-                </div>
-                <Right />
-                <div className={`toggle-menu ${toggle ? "active" : ""}`}>
-                    <div ref={menuRef} className={`menu ${toggle ? "active" : ""}`}>
-                        {dataLoading ? (
-                            <Loader />
+        <header className='header-wrapper' style={{ display: !showFooter ? "none" : isOtpRoute || isForgotPasswordRoute || isChangePasswordRoute ? "none" : "flex" }}>
+            {SiteSettingsLoading ? (
+                <Loader style={{ minHeight: "60px" }} />
+            ) : (
+                <div className="header">
+                    <Left buttonRef={buttonRef} />
+                    <Logo />
+                    {mobile && (
+                        searchModalMobile ? (
+                            <IoClose onClick={() => setSearchModalMobile(false)} className='search-icon' />
                         ) : (
-                            <div className="categories">
-                                <p>Kateqoriyalar</p>
-                                <div className="category-items">
-                                    {hasCategories?.map((c: HomeCategoriesInterface) => (
-                                        <Link to="" onClick={() => dispatch(setFalse())} key={c?.id} className='category-item'>
-                                            <div className="left">
-                                                <div className="icon-wrapper">
-                                                    <img src={c?.icon} alt={c?.title} />
+                            <IoSearch onClick={() => setSearchModalMobile((prev) => !prev)} className='search-icon' />
+                        )
+                    )}
+                    <div ref={divRef} className={`search-wrapper ${searchModalMobile ? "active" : ""}`}>
+                        <input type="text" placeholder='Axtarışe et' />
+                    </div>
+                    <Right />
+                    <div className={`toggle-menu ${toggle ? "active" : ""}`}>
+                        <div ref={menuRef} className={`menu ${toggle ? "active" : ""}`}>
+                            {dataLoading ? (
+                                <Loader />
+                            ) : (
+                                <div className="categories">
+                                    <p>Kateqoriyalar</p>
+                                    <div className="category-items">
+                                        {hasCategories?.map((c: HomeCategoriesInterface) => (
+                                            <Link
+                                                to={`/imtahanlar/${lang}/${c.slug[lang as keyof typeof c.slug]}`}
+                                                onClick={() => dispatch(setFalse())}
+                                                key={c?.id}
+                                                className='category-item'
+                                            >
+                                                <div className="left">
+                                                    <div className="icon-wrapper">
+                                                        <img src={c?.icon} alt={c?.title} />
+                                                    </div>
+                                                    <h2>{c?.title}</h2>
                                                 </div>
-                                                <h2>{c?.title}</h2>
+                                                <FaArrowRightLong className='right' />
+                                            </Link>
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
+                            <div className="others">
+                                <p>Vacib keçidlər</p>
+                                <div className="menu-items">
+                                    {Navbar?.menu?.map((m: Menu) => (
+                                        <Link onClick={() => dispatch(setFalse())} to={m?.to || ""} key={m?.id} className='menu-item'>
+                                            <div className="left">
+                                                <h2>{m?.title}</h2>
                                             </div>
                                             <FaArrowRightLong className='right' />
                                         </Link>
                                     ))}
                                 </div>
                             </div>
-                        )}
-                        <div className="others">
-                            <p>Vacib keçidlər</p>
-                            <div className="menu-items">
-                                {Navbar?.menu?.map((m: Menu) => (
-                                    <Link onClick={() => dispatch(setFalse())} to={m?.to || ""} key={m?.id} className='menu-item'>
-                                        <div className="left">
-                                            <h2>{m?.title}</h2>
-                                        </div>
-                                        <FaArrowRightLong className='right' />
-                                    </Link>
-                                ))}
-                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
+            )}
         </header>
     )
 }

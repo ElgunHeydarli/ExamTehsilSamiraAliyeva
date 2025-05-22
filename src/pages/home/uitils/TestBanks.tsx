@@ -10,7 +10,6 @@ import { useDispatch } from 'react-redux'
 import { setWpNumber } from '../../../store/wpNumberSlice'
 
 const TestBanks: React.FC = () => {
-
     // get all text books for homepage
     const {
         innerData,

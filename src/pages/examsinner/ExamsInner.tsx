@@ -1,36 +1,42 @@
-import React, { useMemo } from 'react'
+import React from 'react'
 import "../../styles/page/exams.scss"
 import HeroInner from './uitils/HeroInner'
 import { useNavigate, useParams } from 'react-router-dom'
 import { LangType } from '../testbanksinner/TestBanksInner'
-import { ExamData, Slug } from '../../config/ExamsTypes'
 import { useSelector } from 'react-redux'
 import ExamCategories from './uitils/ExamCategories'
+import { useExams } from '../../hooks/requests/useExams'
+import Loader from '../../ui/Loader'
+import { useQueryClient } from '@tanstack/react-query'
 
 const ExamsInner: React.FC = () => {
+    const queryClient = useQueryClient();
 
     const { lang, slug } = useParams<{ lang: LangType, slug: string }>()
+
+    const { SubCatLoading, ExamSubCategories } = useExams(slug);
+    const hasData = ExamSubCategories && ExamSubCategories?.data && ExamSubCategories?.data?.subcategories ? ExamSubCategories.data : null;
 
     const navigate = useNavigate();
 
     const newLang = useSelector((state: any) => state.selectedLanguage.selectedLanguage);
 
-    const finded = useMemo(() => {
-        return ExamData?.find(
-            (item: { slug: Slug }) => {
-                return item.slug[lang as keyof typeof item.slug] === slug;
-            }
-        )
-    }, [lang, slug, ExamData]);
+    const finded = hasData?.slug[lang as keyof typeof hasData.slug] === slug ? hasData : null;
 
     React.useEffect(() => {
         if (finded) {
             navigate(`/imtahanlar/${newLang}/${finded.slug[newLang as keyof typeof finded.slug]}`, { replace: true });
         }
     }, [newLang, navigate, finded, slug]);
-    
 
-    if (!finded) return null;
+    // if component re-render invalidate query and refetch
+    React.useEffect(() => {
+        queryClient.invalidateQueries({ queryKey: ["exam_sub_categories_key"] })
+    }, []);
+
+    if (SubCatLoading) return <Loader />
+
+    if (!finded) return <></>;
 
     return (
         <main className='exams-inner-page-wrapper'>

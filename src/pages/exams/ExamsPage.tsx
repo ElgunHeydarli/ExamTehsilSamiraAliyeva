@@ -3,15 +3,27 @@ import "../../styles/page/exams.scss"
 import HeroExams from './uitils/HeroExams'
 import Exams from './uitils/Exams'
 import ExamBottomSection from './uitils/ExamBottomSection'
+import { useExams } from '../../hooks/requests/useExams'
+import Loader from '../../ui/Loader'
 
-const ExamsPage:React.FC = () => {
+const ExamsPage: React.FC = () => {
+
+  const {
+    ExamCategoriesLoading,
+    hasExamBanner,
+    ExamBannerLoading,
+    hasExamCategories
+  } = useExams();
+
+  if (ExamCategoriesLoading || ExamBannerLoading) return <Loader />
+
   return (
     <div className="exams-page-wrapper">
-        <div className="exams-page">
-            <HeroExams />
-            <Exams />
-            <ExamBottomSection />
-        </div>
+      <div className="exams-page">
+        <HeroExams hasExamBanner={hasExamBanner} />
+        <Exams hasExamCategories={hasExamCategories} />
+        <ExamBottomSection hasExamBanner={hasExamBanner} />
+      </div>
     </div>
   )
 }

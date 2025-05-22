@@ -1,17 +1,30 @@
-import React from 'react'
+import React, { ChangeEvent } from 'react'
 import "../../../styles/page/login.scss"
 import { Link } from 'react-router-dom'
 import { LuEye } from "react-icons/lu";
 import ButtonComponent from '../../../ui/ButtonComponent';
 import { RiEyeCloseFill } from "react-icons/ri";
+import { LoginDataType, useLoginFunctions } from './useLoginFunctions';
+import Loader from '../../../ui/Loader';
 
 const Login: React.FC = () => {
 
+  const { handleLogin, loading } = useLoginFunctions();
+
   const [show, setShow] = React.useState<boolean>(false);
+
+  const [data, setData] = React.useState<LoginDataType>({ email: "", password: "" });
 
   return (
     <div className='login'>
-      <form acceptCharset='UTF-8' className="left">
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          handleLogin(data);
+        }}
+        acceptCharset='UTF-8'
+        className="left"
+      >
         <div className="button-get-back">
           <Link to="/" className='btn'>
             <img src="/ArrowLeft.svg" alt="arrow-left" />
@@ -25,7 +38,14 @@ const Login: React.FC = () => {
           <div className="content">
             <div className="input-container">
               <div className="input-field">
-                <input type="email" placeholder='Email' />
+                <input
+                  type="email"
+                  placeholder='Email'
+                  name='email'
+                  value={data?.email}
+                  required
+                  onChange={(e: ChangeEvent<HTMLInputElement>) => setData((prev) => ({ ...prev, email: e.target.value }))}
+                />
               </div>
               <div className="input-field">
                 {show ? (
@@ -33,12 +53,23 @@ const Login: React.FC = () => {
                 ) : (
                   <LuEye className='eye' onClick={() => setShow(true)} />
                 )}
-                <input type={show ? "text" : "password"} placeholder='Şifrə' />
+                <input
+                  type={show ? "text" : "password"}
+                  placeholder='Şifrə'
+                  name='password'
+                  value={data?.password}
+                  required
+                  onChange={(e: ChangeEvent<HTMLInputElement>) => setData((prev) => ({ ...prev, password: e.target.value }))}
+                />
               </div>
               <div className="check-area">
-                <Link className='link' to="">Şifrəni unutdum</Link>
+                <Link className='link' to="/sifremi-unuttum">Şifrəni unutdum</Link>
               </div>
-              <ButtonComponent title='Qeydiyyatdan keç' isButton style={{ width: "100%" }} />
+              {loading[2] ? (
+                <Loader style={{ height: "30px" }} styleLoader={{ height: "30px" }} />
+              ) : (
+                <ButtonComponent buttonType='submit' title='Daxil ol' isButton style={{ width: "100%" }} disabled={loading[2]} />
+              )}
             </div>
             <div className="message">
               <p>Hesabın yoxdur? <Link to="/qeydiyyat" className='linked'>Qeydiyyatdan keç</Link></p>

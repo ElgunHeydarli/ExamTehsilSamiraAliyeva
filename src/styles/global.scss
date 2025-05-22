@@ -49,6 +49,14 @@
   @include ModalComponentUI();
   @include DelayedModalUI();
   @include Loader();
+  .no-data-text {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: rgb(107, 107, 107);
+  }
 }
 
 ::selection {
