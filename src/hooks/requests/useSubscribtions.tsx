@@ -35,6 +35,7 @@ export const useSubscribtions = () => {
 
             if (res.data) {
                 showServerSuccessMsg(res.data?.message);
+                window.location.href = res.data?.data?.url;
             } else {
                 console.log(res.status);
             }

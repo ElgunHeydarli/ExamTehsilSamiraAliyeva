@@ -8,7 +8,6 @@ import "../../../../styles/components/auth.scss"
 const ForgotPassword: React.FC = () => {
 
     const { loading, handleForgotPassword } = useLoginFunctions();
-
     const [data, setData] = React.useState<ForgotPasswordType>({ email: "" });
 
     return (

@@ -13,7 +13,7 @@ const StartTestPage: React.FC = () => {
             <img src="/handraw.svg" className='image-vector' alt="vector" />
             <article className="text-content">
               <h2>Məktəbəqədər təhsil üzrə işə qəbul test imtahanı!</h2>
-              <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
+              <p>Lorem Ipsumis simply dummy text of the printing and typesetting industry.</p>
             </article>
             <ButtonComponent title='Testə başla' href='/suallar' class_name='button-start-test' />
           </div>

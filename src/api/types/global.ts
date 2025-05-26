@@ -1,3 +1,6 @@
+/**
+ * BaseInterface - id əlavə edir 
+ */
 export interface BaseInterface {
   id: number;
 }
