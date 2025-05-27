@@ -30,7 +30,7 @@ const MySubscribtions: React.FC = () => {
                   </div>
                   <p className="date">{data?.date}</p>
                 </div>
-                <p className="name">{data?.package_name}</p>
+                <p className="name">{data?.subCategoryName}</p>
               </div>
               <div className="right-main">
                 {data?.active ? (

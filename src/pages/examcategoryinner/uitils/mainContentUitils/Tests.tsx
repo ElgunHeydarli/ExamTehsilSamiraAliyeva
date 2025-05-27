@@ -5,6 +5,7 @@ import { useTests } from '../../../../hooks/requests/helpers/examInners/useTests
 import { useSelector } from 'react-redux';
 import { TestsCategories, TestsCategoriesItems, TestsDataInterface } from '../../../../api/types/examinners/tests';
 import ButtonComponent from '../../../../ui/ButtonComponent';
+import { formatSecondsToReadableTime } from '../../../start_test/testinner/ConvertDuration';
 
 interface Props {
     finded: ExamSubCategories;
@@ -101,16 +102,19 @@ const Tests: React.FC<Props> = ({ finded }) => {
                                 <div className="question-count-and-time">
                                     <div className="item-tag">
                                         <img src="/ggg.svg" alt="question" />
-                                        <p>Sual sayı: 15</p>
+                                        <p>Sual sayı: {testItem?.questions_count || 0}</p>
                                     </div>
                                     <div className="item-tag">
                                         <img src="/fff.svg" alt="question" />
-                                        <p>Müddətli vaxt: 50 dəqiqə / müddətsiz</p>
+                                        {formatSecondsToReadableTime(testItem?.duration)}
                                     </div>
                                 </div>
                                 <ButtonComponent
                                     title='İndi başla'
                                     icon='/doble.svg'
+                                    href={
+                                        `/imtahanlar/kateqoriyalar/${lang}/${finded?.slug[lang as keyof typeof finded.slug]}/teste-basla/${testItem?.slug[lang as keyof typeof testItem.slug]}`
+                                    }
                                     style={{ width: "100%" }}
                                 />
                             </div>

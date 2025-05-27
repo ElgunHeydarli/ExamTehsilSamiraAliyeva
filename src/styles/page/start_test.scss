@@ -1,5 +1,90 @@
 @use '../mix.scss' as *;
 
+.start-test-modal-overlay {
+  position: fixed;
+  width: 100%;
+  inset: 0;
+  min-height: 100vh;
+  @include flex();
+  background-color: rgba(0, 0, 0, 0.348);
+  z-index: 10000;
+  .start-test-modal {
+    animation: modalOpenAnimation 150ms ease forwards normal;
+    max-width: 424px;
+    border-radius: 16px;
+    width: 100%;
+    height: auto;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    background-color: white;
+    @include flexCol();
+    align-items: center;
+    gap: 28px;
+    position: relative;
+    .close-icon {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      transition: 200ms ease;
+      cursor: pointer;
+      color: #000000cc;
+      font-size: 24px;
+      &:hover {
+        color: red;
+      }
+      @include click();
+    }
+    .title-content {
+      max-width: 327px;
+      width: 100%;
+      padding-top: 32px;
+      @include flexCol();
+      align-items: center;
+      gap: 8px;
+      h3 {
+        color: #000000;
+        font-weight: 600;
+        font-size: 20px;
+        line-height: normal;
+        text-align: center;
+        width: 100%;
+      }
+      p {
+        width: 100%;
+        text-align: center;
+        color: #000000cc;
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 26px;
+        text-align: center;
+      }
+    }
+    .buttons {
+      width: 100%;
+      @include flexCol();
+      gap: 16px;
+      .no-duration {
+        background-color: transparent;
+        border: 2px solid #407df266;
+        p {
+          color: #407DF2;
+        }
+      }
+    }
+    @keyframes modalOpenAnimation {
+      0% {
+        opacity: 0;
+        transform: scale(0.7);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+  }
+}
+
 .start-test-page-wrapper {
   width: 100%;
   margin-top: 28px;

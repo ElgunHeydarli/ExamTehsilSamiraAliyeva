@@ -15,15 +15,38 @@ type Props = {
     onClickFunc?: (params?: any) => void;
 }
 
-const ButtonComponent: React.FC<Props> = ({ style, isButton = false, href, title, icon, pStyle, class_name, target, onClickFunc, buttonType, disabled = false }) => {
+const ButtonComponent: React.FC<Props> = ({
+    style,
+    isButton = false,
+    href,
+    title,
+    icon,
+    pStyle,
+    class_name,
+    target,
+    onClickFunc,
+    buttonType,
+    disabled = false,
+}) => {
     return (
         isButton ? (
-            <button disabled={disabled} onClick={onClickFunc && onClickFunc} className={`button-component-ui ${class_name ? class_name : ""}`} style={style} type={buttonType || "button"}>
+            <button
+                disabled={disabled}
+                onClick={onClickFunc && onClickFunc}
+                className={`button-component-ui ${class_name ? class_name : ""}`}
+                style={style}
+                type={buttonType || "button"}
+            >
                 <p style={pStyle}>{title}</p>
                 {icon && <img src={icon} />}
             </button>
         ) : (
-            <Link target={target} className={`button-component-ui ${class_name ? class_name : ""}`} style={style} to={href ? href : ""}>
+            <Link
+                target={target}
+                className={`button-component-ui ${class_name ? class_name : ""}`}
+                style={style}
+                to={href ? href : ""}
+            >
                 <p style={pStyle}>{title}</p>
                 {icon && <img src={icon} />}
             </Link>

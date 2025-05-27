@@ -5,7 +5,7 @@ export interface TestsCategoriesItems extends BaseInterface {
   subtitle: string;
   megasubtitle: string;
   slug: Slug;
-  duration: number;
+  duration: any;
   questions_count: number;
 }
 

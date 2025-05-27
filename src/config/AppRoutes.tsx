@@ -86,13 +86,13 @@ export const AppRoutes: AppRoutes[] = [
     },
     {
         id: 8,
-        route: "/teste-basla",
+        route: "/imtahanlar/kateqoriyalar/:lang/:slug/teste-basla/:testSlug",
         title: "Testə Başla",
         component: WithBreadcrumb("Test imtahanı", StartTestPage)
     },
     {
         id: 9,
-        route: "/suallar",
+        route: "/imtahanlar/kateqoriyalar/:lang/:slug/teste-basla/:testSlug/suallar",
         title: "Suallar",
         component: WithBreadcrumb("Suallar", TestInner)
     },
