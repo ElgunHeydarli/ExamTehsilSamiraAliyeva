@@ -1,10 +1,16 @@
 import React, { ChangeEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useMatch } from 'react-router-dom'
 import { NavbarFlags, useNavbar } from '../../../hooks/useNavbar'
 import { useDispatch, useSelector } from 'react-redux';
 import { setSelectedLanguage } from '../../../store/languageSlice';
 
 const Right: React.FC = () => {
+
+    const match1 = useMatch("/imtahanlar/kateqoriyalar/:lang/:slug/teste-basla/:testSlug/suallar");
+    const match2 = useMatch("/imtahanlar/kateqoriyalar/:lang/:slug/teste-basla/:testSlug");
+
+    const matchedRoute = match1 || match2;
+
     const { NavbarFlags } = useNavbar();
 
     const dispatch = useDispatch();
@@ -26,11 +32,18 @@ const Right: React.FC = () => {
                     </div>
                 ))}
             </div>
-            <select value={lang} className='language-select' onChange={(e: ChangeEvent<HTMLSelectElement>) => dispatch(setSelectedLanguage(e.target.value))}>
-                <option value="az">Az</option>
-                <option value="en">En</option>
-                <option value="ru">Ru</option>
-            </select>
+
+            {!matchedRoute && (
+                <select
+                    value={lang}
+                    className='language-select'
+                    onChange={(e: ChangeEvent<HTMLSelectElement>) => dispatch(setSelectedLanguage(e.target.value))}
+                >
+                    <option value="az">Az</option>
+                    <option value="en">En</option>
+                    <option value="ru">Ru</option>
+                </select>
+            )}
             <Link to='/kabinet/melumatlarim' className="profile-button">
                 <div className="profile-icon">
                     <img src="/profile.svg" alt="" />

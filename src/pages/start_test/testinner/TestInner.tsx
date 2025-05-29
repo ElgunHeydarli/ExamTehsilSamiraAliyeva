@@ -229,8 +229,14 @@ const TestInner: React.FC = () => {
     return (
         <main className='test-inner-wrapper'>
             <div className="test-inner">
-                <HeroTestInner data={hasTestInner as TestInnerInterface} />
-                <Questions data={hasTestInner as TestInnerInterface} />
+                <HeroTestInner
+                    data={hasTestInner as TestInnerInterface}
+                />
+                <Questions
+                    data={hasTestInner as TestInnerInterface}
+                    slug={slug || ""}
+                    testSlug={testSlug || ""}
+                />
             </div>
         </main>
     )

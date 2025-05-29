@@ -10,6 +10,12 @@ import { useSelector } from "react-redux";
 
 export type LoadingTestType = "start" | "end" | "";
 
+export interface EndTestData {
+    question_id: number;
+    answer_id?: number;
+    answer_text?: string;
+}
+
 export const useTests = (slug: string, testSlug?: string) => {
 
     const navigate = useNavigate();
@@ -23,7 +29,7 @@ export const useTests = (slug: string, testSlug?: string) => {
     const hasTestsData = TestsData && TestsData?.length > 0 ? TestsData : [];
 
     // test inner data (questions, answers, titles and more)
-    const { innerData: TestInnerData, dataLoading: TestInnerLoading } =
+    const { innerData: TestInnerData, dataLoading: TestInnerLoading, hasInvalidateQuery: InvalidateTestsInner } =
         useGetRequest<TestInnerInterface>(`subcategory/${slug}/exams/${testSlug}`, 'tests_inner_key', true);
 
     const hasTestInner = TestInnerData && Object.keys(TestInnerData)?.length > 0 ? TestInnerData : null;
@@ -59,13 +65,45 @@ export const useTests = (slug: string, testSlug?: string) => {
         }
     }
 
+    // end test 
+    const EndTest = async (altSlug: string, testSlug: string, endTestData: EndTestData[]) => {
+        setLoadingTest("end");
+        try {
+            const url = `subcategory/${altSlug}/exams/${testSlug}`;
+            const res = await instance.post(url, { questions: endTestData });
+
+            if (res.data) {
+                showServerSuccessMsg(res.data?.message);
+                navigate(`/imtahanlar/kateqoriyalar/${lang}/${altSlug}/teste-basla/${testSlug}/suallar/neticeler`);
+            } else {
+                console.log(res.status);
+            }
+        } catch (error) {
+            if (axios.isAxiosError(error)) {
+                const err = error?.response?.data;
+                if (err.message) {
+                    showServerErrorMsg(err.message);
+                } else {
+                    showError();
+                }
+            } else {
+                showError();
+                console.log(error);
+            }
+        } finally {
+            setLoadingTest("");
+        }
+    }
+
     return {
         hasTestsData,
         TestsLoading,
         InvalidateTests,
+        InvalidateTestsInner,
         hasTestInner,
         TestInnerLoading,
         StartTest,
+        EndTest,
         loadingTest,
     }
 }

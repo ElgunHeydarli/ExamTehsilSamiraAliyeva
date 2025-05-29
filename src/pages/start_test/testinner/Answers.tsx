@@ -1,5 +1,16 @@
 import React from 'react'
 import ButtonComponent from '../../../ui/ButtonComponent';
+import { TestsCategoriesItems } from '../../../api/types/examinners/tests';
+import { useNavigate, useParams } from 'react-router-dom';
+import { useSelector } from 'react-redux';
+import { useTests } from '../../../hooks/requests/helpers/examInners/useTests';
+import { useExams } from '../../../hooks/requests/useExams';
+import Loader from '../../../ui/Loader';
+import { LangType } from '../../testbanksinner/TestBanksInner';
+import { useTestResults } from '../../../hooks/requests/helpers/examInners/useTestResults';
+import { AnswersMain, BaseAnswers, CorrectAnswers, ResultsInterface, ResultUser } from '../../../api/types/examinners/test_results';
+import { isDurationType } from '../StartTestModal';
+import { useDurationExam } from '../../../hooks/requests/helpers/useDurationExam';
 
 interface ResultInformation {
     id: number;
@@ -70,31 +81,97 @@ const ResultInformationData: ResultInformation[] = [
 ]
 
 const Answers: React.FC = () => {
+
+    const { lang, slug, testSlug } = useParams<{ lang: LangType; slug: string; testSlug: string }>();
+    const newLang = useSelector((state: any) => state.selectedLanguage.selectedLanguage);
+    const navigate = useNavigate();
+
+    const { getAltCategories, altCategoryData } = useExams(slug);
+    const { TestInnerLoading, hasTestsData } = useTests(slug || "", testSlug || "");
+
+    React.useEffect(() => {
+        if (slug) getAltCategories(slug);
+    }, [slug]);
+
+    const firstSlug = altCategoryData &&
+        altCategoryData?.slug?.[lang as keyof typeof altCategoryData.slug] === slug
+        ? altCategoryData
+        : null;
+
+    let secondSlug: TestsCategoriesItems | null = null;
+
+    if (hasTestsData && hasTestsData.length > 0) {
+        const allItems = hasTestsData
+            .flatMap(item => item.categories || [])
+            .flatMap(cat => cat.items || []);
+        secondSlug = allItems.find(item =>
+            item?.slug?.[lang as keyof typeof item.slug] === testSlug
+        ) || null;
+    }
+
+    React.useEffect(() => {
+        if (firstSlug && secondSlug) {
+            const correctFirstSlug = firstSlug?.slug?.[newLang as keyof typeof firstSlug.slug];
+            const correctSecondSlug = secondSlug?.slug?.[newLang as keyof typeof secondSlug.slug];
+
+            if (slug !== correctFirstSlug || testSlug !== correctSecondSlug || lang !== newLang) {
+                const fullPath = `/imtahanlar/kateqoriyalar/${newLang}/${correctFirstSlug}/teste-basla/${correctSecondSlug}/suallar`;
+                navigate(fullPath, { replace: true });
+            }
+        }
+    }, [firstSlug, secondSlug, newLang, slug, testSlug, lang, navigate]);
+
+    // render results 
+    const { handleGetExamResults, resultData } = useTestResults(slug || "", testSlug || "")
+
+    React.useEffect(() => {
+        handleGetExamResults();
+    }, []);
+
+    const hasData: ResultsInterface | null = resultData && Object.keys(resultData)?.length > 0 ? resultData : null;
+    const user: ResultUser | null = hasData?.user && Object.keys(hasData?.user)?.length > 0 ? hasData?.user : null;
+    const answers: AnswersMain | null = hasData?.answers && Object.keys(hasData?.answers)?.length > 0 ? hasData?.answers : null;
+    const userAns: BaseAnswers[] = answers?.user_answers && answers?.user_answers?.length > 0 ? answers?.user_answers : [];
+    const systemAns: BaseAnswers[] = answers?.system && answers?.system?.length > 0 ? answers?.system : [];
+    const correctAns: CorrectAnswers[] = answers?.correct_answers && answers?.correct_answers?.length > 0 ? answers?.correct_answers : [];
+
+    const { WritingDuration, isDuration } = useDurationExam();
+
+    if (TestInnerLoading) return <Loader />;
+
     return (
         <div className='answers-wrapper'>
             <div className="answers">
-                <h1 className='title-main'>Test nəticəsi - <span>85%</span></h1>
+                <h1 className='title-main'>Test nəticəsi - <span style={{ color: hasData?.results?.resultPercentage === "0%" ? "red" : "" }}>{hasData?.results?.resultPercentage}</span></h1>
                 <div className="information-box">
                     <div className="item-field">
                         <span>Adı:</span>
-                        <p>İlahə</p>
+                        <p>{user?.name}</p>
                     </div>
-                    <div className="item-field">
-                        <span>Soyadı:</span>
-                        <p>Nəzərova</p>
-                    </div>
+                    {user?.surname !== null && (
+                        <div className="item-field">
+                            <span>Soyadı:</span>
+                            <p>{user?.surname}</p>
+                        </div>
+                    )}
                     <div className="item-field">
                         <span>Mövzu:</span>
-                        <p>Test mövzusunun adı</p>
+                        <p>{user?.topic}</p>
                     </div>
                     <div className="item-field">
-                        <span>Tarix:</span>
-                        <p>12 sentyabr 2024</p>
+                        <span>Başlama Tarix:</span>
+                        <p>{user?.start_date}</p>
                     </div>
                     <div className="item-field">
-                        <span>Bitirmə vaxtı:</span>
-                        <p>Müddətsiz</p>
+                        <span>Başlama Tarix:</span>
+                        <p>{user?.end_date}</p>
                     </div>
+                    {isDuration?.length !== 0 && (
+                        <div className="item-field">
+                            <span>Bitirmə vaxtı:</span>
+                            <p>{WritingDuration(isDuration as isDurationType)}</p>
+                        </div>
+                    )}
                 </div>
                 <div className="answer-card">
                     <span>Cavab kartı</span>
@@ -103,57 +180,26 @@ const Answers: React.FC = () => {
                             <table>
                                 <thead>
                                     <tr>
-                                        <th>1</th>
-                                        <th>2</th>
-                                        <th>3</th>
-                                        <th>4</th>
-                                        <th>5</th>
-                                        <th>6</th>
-                                        <th>7</th>
-                                        <th>8</th>
-                                        <th>9</th>
-                                        <th>10</th>
-                                        <th>11</th>
-                                        <th>12</th>
-                                        <th>13</th>
-                                        <th>14</th>
-                                        <th>15</th>
+                                        {systemAns?.map((item: BaseAnswers, index: number) => (
+                                            <th key={item?.id}>{index + 1}</th>
+                                        ))}
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr>
-                                        <td>A</td>
-                                        <td>A</td>
-                                        <td>A</td>
-                                        <td>A</td>
-                                        <td>A</td>
-                                        <td>A</td>
-                                        <td>A</td>
-                                        <td>A</td>
-                                        <td>A</td>
-                                        <td>A</td>
-                                        <td>A</td>
-                                        <td>A</td>
-                                        <td>A</td>
-                                        <td>A</td>
-                                        <td>A</td>
+                                        {userAns?.map((data: BaseAnswers) => (
+                                            <td key={data?.id}>{data?.variant}</td>
+                                        ))}
                                     </tr>
                                     <tr>
-                                        <td>A</td>
-                                        <td>A</td>
-                                        <td>A</td>
-                                        <td>A</td>
-                                        <td>A</td>
-                                        <td>A</td>
-                                        <td>A</td>
-                                        <td>A</td>
-                                        <td>A</td>
-                                        <td>A</td>
-                                        <td>A</td>
-                                        <td>A</td>
-                                        <td>A</td>
-                                        <td>A</td>
-                                        <td>A</td>
+                                        {systemAns?.map((data: BaseAnswers) => (
+                                            <td key={data?.id}>{data?.variant}</td>
+                                        ))}
+                                    </tr>
+                                    <tr>
+                                        {correctAns?.map((data: CorrectAnswers) => (
+                                            <td key={data?.id}>{data?.value}</td>
+                                        ))}
                                     </tr>
                                 </tbody>
                             </table>
@@ -166,8 +212,18 @@ const Answers: React.FC = () => {
                                 ))}
                             </div>
                             <div className="other-buttons">
-                                <ButtonComponent href='/suallar/suallara-bax' title='Suallara bax' class_name='show_questions' />
-                                <ButtonComponent icon='/Refresh.svg' title='Yenidən başla' class_name='start_new' />
+                                <ButtonComponent
+                                    href={
+                                        `/imtahanlar/kateqoriyalar/${lang}/${slug || ""}/teste-basla/${testSlug || ""}/suallar/neticeler/suallara-bax`
+                                    }
+                                    title='Suallara bax'
+                                    class_name='show_questions'
+                                />
+                                <ButtonComponent
+                                    icon='/Refresh.svg'
+                                    title='Yenidən başla'
+                                    class_name='start_new'
+                                />
                             </div>
                         </div>
                         <div className="right-item">

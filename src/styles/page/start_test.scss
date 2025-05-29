@@ -669,6 +669,32 @@
           line-height: 40px;
         }
       }
+      .right-content-inner-show-questions {
+        max-width: 200px;
+        width: 100%;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        flex-direction: column;
+        h3 {
+          text-transform: uppercase;
+          color: #55FF95;
+          font-weight: 500;
+          font-size: 28px;
+          line-height: normal;
+          text-align: end;
+          letter-spacing:1px;
+        }
+        p {
+          color: #FFFFFF99;
+          font-weight: 400;
+          font-size: 14px;
+          line-height: 26px;
+          text-align: end;
+        }
+
+        
+      }
     }
     .questions-container {
       width: 100%;

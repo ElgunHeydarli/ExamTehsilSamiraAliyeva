@@ -15,6 +15,8 @@ interface Props {
 
 export const temporary: string = "temporary"; // Müddətli
 export const indefinitely: string = "indefinitely"; // Müddətsiz
+export type isDurationType = "temporary" | "indefinitely";
+
 
 const StartTestModal: React.FC<Props> = ({
     duration,

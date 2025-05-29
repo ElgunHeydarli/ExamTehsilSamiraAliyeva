@@ -98,15 +98,15 @@ export const AppRoutes: AppRoutes[] = [
     },
     {
         id: 10,
-        route: "/suallar/neticeler",
+        route: "/imtahanlar/kateqoriyalar/:lang/:slug/teste-basla/:testSlug/suallar/neticeler",
         title: "Nəticələr",
         component: WithBreadcrumb("İmtahan nəticələri", Answers)
     },
     {
         id: 11,
-        route: "/suallar/suallara-bax",
+        route: "/imtahanlar/kateqoriyalar/:lang/:slug/teste-basla/:testSlug/suallar/neticeler/suallara-bax",
         title: "Suallara bax",
-        component: WithBreadcrumb("Suallara baxış", ShowQuestions)
+        component: WithBreadcrumb("Suallara bax", ShowQuestions)
     },
     {
         id: 12,

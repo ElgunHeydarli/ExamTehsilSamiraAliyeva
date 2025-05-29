@@ -1,15 +1,24 @@
 import React from 'react'
 import ButtonComponent from '../../../ui/ButtonComponent';
 import { ExamQuestions, ExamQuestionsVariants, TestInnerInterface } from '../../../api/types/examinners/testInner';
+import { EndTestData, useTests } from '../../../hooks/requests/helpers/examInners/useTests';
+import Loader from '../../../ui/Loader';
+import { toast } from 'react-toastify';
 
 type Props = {
   data: TestInnerInterface;
+  testSlug: string;
+  slug: string;
 }
 
-const Questions: React.FC<Props> = ({ data }) => {
+const Questions: React.FC<Props> = ({ data, slug, testSlug }) => {
+
+  const { EndTest, loadingTest, InvalidateTests, InvalidateTestsInner } = useTests(slug, testSlug);
 
   // selected option 
   const [selectedOption, setSelectedOption] = React.useState<{ [key: number]: number | null }>({});
+  const [openAnswers, setOpenAnswers] = React.useState<{ [key: number]: string }>({});
+
   const handleSelectedOption = (questionId: number, optionId: number) => {
     setSelectedOption((prev) => ({
       ...prev,
@@ -19,6 +28,47 @@ const Questions: React.FC<Props> = ({ data }) => {
 
   const questions = data?.questions && data?.questions?.length > 0
     ? data?.questions : [];
+
+  // end exam
+  const handleEndExam = () => {
+    // Validation
+    const hasEmptyAnswer = data.questions.some((question: ExamQuestions) => {
+      if (question.type === 2) {
+        return !openAnswers[question.id] || openAnswers[question.id].trim() === "";
+      } else {
+        return selectedOption[question.id] == null;
+      }
+    });
+
+    if (hasEmptyAnswer) {
+      toast.info("Zəhmət olmasa bütün sualları cavabladığınızdan əmin olun.", {
+        position: "bottom-right",
+      });
+      return;
+    }
+
+    // if is Valid send SendedData
+    const sendedData: EndTestData[] = data.questions.map((question: ExamQuestions) => {
+      if (question.type === 2) {
+        return {
+          question_id: question.id,
+          answer_text: openAnswers[question.id],
+        };
+      } else {
+        return {
+          question_id: question.id,
+          answer_id: selectedOption[question.id]!,
+        };
+      }
+    });
+
+    EndTest(slug, testSlug, sendedData);
+  };
+
+  React.useEffect(() => {
+    InvalidateTests("tests_maincontent_key");
+    InvalidateTestsInner("tests_inner_key");
+  }, []);
 
   return (
     <div className='questions-container'>
@@ -36,6 +86,13 @@ const Questions: React.FC<Props> = ({ data }) => {
                   name={`open_question_${question.id}`}
                   required
                   placeholder="Cavabınızı yazın..."
+                  value={openAnswers[question.id] || ""}
+                  onChange={(e) => {
+                    setOpenAnswers((prev) => ({
+                      ...prev,
+                      [question.id]: e.target.value,
+                    }));
+                  }}
                 />
               </div>
             ) : (
@@ -65,7 +122,16 @@ const Questions: React.FC<Props> = ({ data }) => {
       ))}
 
       <div className="stop-exam">
-        <ButtonComponent href='/suallar/neticeler' title='İmtahanı bitir' class_name='stop-exam-btn' />
+        {loadingTest === "end" ? (
+          <Loader style={{ transform: "scale(0.6)", willChange: "contents" }} />
+        ) : (
+          <ButtonComponent
+            isButton
+            title='İmtahanı bitir'
+            class_name='stop-exam-btn'
+            onClickFunc={() => handleEndExam()}
+          />
+        )}
       </div>
     </div>
   )
