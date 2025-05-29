@@ -1,9 +1,10 @@
 import React from 'react'
-import ButtonComponent from '../../../ui/ButtonComponent';
-import { ExamQuestions, ExamQuestionsVariants, TestInnerInterface } from '../../../api/types/examinners/testInner';
-import { EndTestData, useTests } from '../../../hooks/requests/helpers/examInners/useTests';
+import { TestInnerInterface } from '../../../api/types/examinners/testInner';
+import { useTests } from '../../../hooks/requests/helpers/examInners/useTests';
+import "../../../styles/page/start_test.scss"
+import { useTestResults } from '../../../hooks/requests/helpers/examInners/useTestResults';
 import Loader from '../../../ui/Loader';
-import { toast } from 'react-toastify';
+import { ResultsForComparisonQuestions, ResultsForComparisonQuestionsVariants } from '../../../api/types/examinners/test_results';
 
 type Props = {
   data: TestInnerInterface;
@@ -11,9 +12,9 @@ type Props = {
   slug: string;
 }
 
-const QuestionsShowPage: React.FC<Props> = ({ data, slug, testSlug }) => {
+const QuestionsShowPage: React.FC<Props> = ({ slug, testSlug }) => {
 
-  const { EndTest, loadingTest, InvalidateTests, InvalidateTestsInner } = useTests(slug, testSlug);
+  const { InvalidateTests, InvalidateTestsInner } = useTests(slug, testSlug);
 
   // selected option 
   const [selectedOption, setSelectedOption] = React.useState<{ [key: number]: number | null }>({});
@@ -26,53 +27,32 @@ const QuestionsShowPage: React.FC<Props> = ({ data, slug, testSlug }) => {
     }));
   }
 
-  const questions = data?.questions && data?.questions?.length > 0
-    ? data?.questions : [];
+  // const questions = data?.questions && data?.questions?.length > 0
+  //   ? data?.questions : [];
 
-  // end exam
-  const handleEndExam = () => {
-    // Validation
-    const hasEmptyAnswer = data.questions.some((question: ExamQuestions) => {
-      if (question.type === 2) {
-        return !openAnswers[question.id] || openAnswers[question.id].trim() === "";
-      } else {
-        return selectedOption[question.id] == null;
-      }
-    });
-
-    if (hasEmptyAnswer) {
-      toast.info("Zəhmət olmasa bütün sualları cavabladığınızdan əmin olun.", {
-        position: "bottom-right",
-      });
-      return;
-    }
-
-    // if is Valid send SendedData
-    const sendedData: EndTestData[] = data.questions.map((question: ExamQuestions) => {
-      if (question.type === 2) {
-        return {
-          question_id: question.id,
-          answer_text: openAnswers[question.id],
-        };
-      } else {
-        return {
-          question_id: question.id,
-          answer_id: selectedOption[question.id]!,
-        };
-      }
-    });
-
-    EndTest(slug, testSlug, sendedData);
+  const getAnswerClassName = (isCorrect: boolean, userSelected: boolean): string => {
+    console.log(isCorrect, userSelected)
+    if (isCorrect && userSelected) return "green_ans"; // True and True
+    if (isCorrect && !userSelected) return "green_ans"; // True but not selected
+    if (!isCorrect && userSelected) return "red_ans"; // True and False 
+    return "not_selecteds";
   };
+
+  const { showingData, ShowingResultsLoading, ShowingResultsInvalidate } = useTestResults(slug, testSlug);
+
+  const questions = showingData?.questions || [];
 
   React.useEffect(() => {
     InvalidateTests("tests_maincontent_key");
     InvalidateTestsInner("tests_inner_key");
+    ShowingResultsInvalidate("showing_results_key");
   }, []);
+
+  if (ShowingResultsLoading) return <Loader />
 
   return (
     <div className='questions-container'>
-      {questions?.map((question: ExamQuestions, index: number) => (
+      {questions?.map((question: ResultsForComparisonQuestions, index: number) => (
         <div key={question?.id} className='question-item'>
           <div className="top-title-question">
             <span className="title-question-counter">Sual {index + 1}.</span>
@@ -81,12 +61,13 @@ const QuestionsShowPage: React.FC<Props> = ({ data, slug, testSlug }) => {
 
           <div className={`options-questions ${question?.type === 2 ? "opentype" : ""}`}>
             {question?.type === 2 ? (
-              <div className="item-option-opentype">
+              <div className="item-option-opentype-for-show-questions">
                 <textarea
                   name={`open_question_${question.id}`}
                   required
-                  placeholder="Cavabınızı yazın..."
-                  value={openAnswers[question.id] || ""}
+                  id='show-question-textarea'
+                  // @ts-expect-error question is include answer for defination
+                  value={openAnswers[question.id] || question?.answer}
                   onChange={(e) => {
                     setOpenAnswers((prev) => ({
                       ...prev,
@@ -96,10 +77,10 @@ const QuestionsShowPage: React.FC<Props> = ({ data, slug, testSlug }) => {
                 />
               </div>
             ) : (
-              question?.variants?.map((option: ExamQuestionsVariants, index: number) => (
+              question?.variants?.map((option: ResultsForComparisonQuestionsVariants, index: number) => (
                 <div
                   key={option?.id}
-                  className={`item-option ${selectedOption[question?.id] === option?.id ? "selected" : ""}`}
+                  className={`item-option-for-show-questions ${getAnswerClassName(option?.isCorrect, option?.userSelected)}`}
                   onClick={() => handleSelectedOption(question?.id, option?.id)}
                 >
                   <div className="left-texts">
@@ -120,19 +101,6 @@ const QuestionsShowPage: React.FC<Props> = ({ data, slug, testSlug }) => {
           </div>
         </div>
       ))}
-
-      <div className="stop-exam">
-        {loadingTest === "end" ? (
-          <Loader style={{ transform: "scale(0.6)", willChange: "contents" }} />
-        ) : (
-          <ButtonComponent
-            isButton
-            title='İmtahanı bitir'
-            class_name='stop-exam-btn'
-            onClickFunc={() => handleEndExam()}
-          />
-        )}
-      </div>
     </div>
   )
 }

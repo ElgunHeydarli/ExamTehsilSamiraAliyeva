@@ -4,7 +4,7 @@ import { NavLink } from 'react-router-dom';
 import MyInformations from './components/myInformations/MyInformations';
 import MySubscribtions from './components/myInformations/MySubscribtions';
 import MyTestResults from './components/myInformations/MyTestResults';
-import MyNotifications from './components/myInformations/MyNotifications';
+import MyNotifications from './components/myInformations/Notifications';
 import { useAuth } from '../../../hooks/useAuth';
 
 export interface NavDashboardInterface {

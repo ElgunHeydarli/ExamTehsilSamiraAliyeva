@@ -4,13 +4,14 @@ import "../../styles/page/start_test.scss";
 import ButtonComponent from '../../ui/ButtonComponent';
 import { useNavigate, useParams } from 'react-router-dom';
 import { LangType } from '../testbanksinner/TestBanksInner';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useExams } from '../../hooks/requests/useExams';
 import { useTests } from '../../hooks/requests/helpers/examInners/useTests';
 import Loader from '../../ui/Loader';
 import { TestsCategoriesItems } from '../../api/types/examinners/tests';
 import StartTestModal from './StartTestModal';
 import { formatSecondsToReadableTime } from './testinner/ConvertDuration';
+import { setModal } from '../../store/startTestModal';
 
 const StartTestPage: React.FC = () => {
   const { lang, slug, testSlug } = useParams<{ lang: LangType; slug: string; testSlug: string }>();
@@ -53,9 +54,10 @@ const StartTestPage: React.FC = () => {
   }, [firstSlug, secondSlug, newLang, slug, testSlug, navigate, lang]);
 
   // navigate `START TEST`
-  const [modal, setModal] = React.useState<boolean>(false);
+  const dispatch = useDispatch();
+  const modal = useSelector((state: any) => state.startTestModalState.modal);
   const handleStartTest = () => {
-    setModal(true);
+    dispatch(setModal(true));
   }
 
   if (TestsLoading || TestInnerLoading) return <Loader />;
@@ -65,7 +67,6 @@ const StartTestPage: React.FC = () => {
       {modal && (
         <StartTestModal
           duration={secondSlug?.duration || 0}
-          setModal={setModal}
           altSlug={slug || ""}
           testSlug={testSlug || ""}
         />

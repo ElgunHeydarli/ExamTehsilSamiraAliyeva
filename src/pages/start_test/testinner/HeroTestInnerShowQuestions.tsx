@@ -3,6 +3,7 @@ import { TestInnerInterface } from '../../../api/types/examinners/testInner';
 import { useDurationExam } from '../../../hooks/requests/helpers/useDurationExam';
 import { isDurationType } from '../StartTestModal';
 import { useTestResults } from '../../../hooks/requests/helpers/examInners/useTestResults';
+import Loader from '../../../ui/Loader';
 
 type Props = {
     data: TestInnerInterface;
@@ -14,13 +15,15 @@ const HeroTestInnerShowQuestions: React.FC<Props> = ({ data, slug, testSlug }) =
 
     const { WritingDuration, isDuration } = useDurationExam();
 
-    const { handleGetExamResults, resultData } = useTestResults(slug, testSlug);
+    const { ResultsLoading, resultData, InvalidateResult } = useTestResults(slug, testSlug);
     const hasPercentage = resultData && Object.keys(resultData)?.length > 0 &&
         resultData?.results?.resultPercentage?.length > 0 ? resultData?.results?.resultPercentage : "";
 
     React.useEffect(() => {
-        handleGetExamResults();
+        InvalidateResult("results_key");
     }, []);
+
+    if (ResultsLoading) return <Loader />
 
     return (
         <section className='hero-test-inner'>

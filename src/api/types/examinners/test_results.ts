@@ -1,3 +1,14 @@
+import { Slug } from "../global";
+
+/** ResultsInterface - Nəticələr Səhifəsi Üçün Hazırlanmış Dataların Tip Tanımlaması İmtahanı bitir düyməsi sıxıldıqdan sonra atılan səhifə Əlavə Olaraq Tətbiq Kartı Daxilindəki Dataların Tip Tanımlamaları
+ * @author azadev
+ */
+export interface ResultsInterface {
+  user: ResultUser;
+  answers: AnswersMain;
+  results: Results;
+}
+
 export interface ResultUser {
   name: string;
   surname: string | null;
@@ -31,19 +42,8 @@ export interface Results {
   resultPercentage: string;
 }
 
-/**
- * ResultsInterface - Nəticələr Səhifəsi Üçün Hazırlanmış Dataların Tip Tanımlaması
- * İmtahanı bitir düyməsi sıxıldıqdan sonra atılan səhifə
- * Əlavə Olaraq Tətbiq Kartı Daxilindəki Dataların Tip Tanımlamaları
- */
-export interface ResultsInterface {
-  user: ResultUser;
-  answers: AnswersMain;
-  results: Results;
-}
-
-/**
- * ResultsForComparison - Suallara Baxış Səhifəsi Üçün Hazırlanmış Dataların Tip Tanımlaması
+/** ResultsForComparison - Suallara Baxış Səhifəsi Üçün Hazırlanmış Dataların Tip Tanımlaması
+ * @author azadev
  */
 export interface ResultsForComparison {
   exam: ResultsForComparisonQuestionsExam;
@@ -76,4 +76,19 @@ export interface ResultsForComparisonQuestionsVariants {
   title: string;
   isCorrect: boolean;
   userSelected: boolean;
+}
+
+/** **Dashboard** (Şəxsi kabinet) Üzərindəki "**Test Nəticələrim**" Bölməsi Üçün Nəzərdə Tutulub
+ * @author **azadev**
+ */
+export interface ResultsForDashboard {
+  id: number;
+  topic: string;
+  questionCount: number;
+  questionCorrect: number;
+  unQuestionCorrect: number;
+  unAnswers: number;
+  percentage: string;
+  examSlug: Slug;
+  active: boolean;
 }

@@ -91,7 +91,7 @@ const Register: React.FC = () => {
                 <ButtonComponent
                   buttonType='submit'
                   title='Qeydiyyatdan keç'
-                  isButton
+                  href='/qeydiyyat'
                   disabled={loading[1]}
                   style={{ width: "100%" }}
                 />

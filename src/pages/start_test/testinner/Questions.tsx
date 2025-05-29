@@ -3,7 +3,6 @@ import ButtonComponent from '../../../ui/ButtonComponent';
 import { ExamQuestions, ExamQuestionsVariants, TestInnerInterface } from '../../../api/types/examinners/testInner';
 import { EndTestData, useTests } from '../../../hooks/requests/helpers/examInners/useTests';
 import Loader from '../../../ui/Loader';
-import { toast } from 'react-toastify';
 
 type Props = {
   data: TestInnerInterface;
@@ -31,28 +30,28 @@ const Questions: React.FC<Props> = ({ data, slug, testSlug }) => {
 
   // end exam
   const handleEndExam = () => {
-    // Validation
-    const hasEmptyAnswer = data.questions.some((question: ExamQuestions) => {
-      if (question.type === 2) {
-        return !openAnswers[question.id] || openAnswers[question.id].trim() === "";
-      } else {
-        return selectedOption[question.id] == null;
-      }
-    });
+    // // Validation
+    // const hasEmptyAnswer = data.questions.some((question: ExamQuestions) => {
+    //   if (question.type === 2) {
+    //     return !openAnswers[question.id] || openAnswers[question.id].trim() === "";
+    //   } else {
+    //     return selectedOption[question.id] == null;
+    //   }
+    // });
 
-    if (hasEmptyAnswer) {
-      toast.info("Zəhmət olmasa bütün sualları cavabladığınızdan əmin olun.", {
-        position: "bottom-right",
-      });
-      return;
-    }
+    // if (hasEmptyAnswer) {
+    //   toast.info("Zəhmət olmasa bütün sualları cavabladığınızdan əmin olun.", {
+    //     position: "bottom-right",
+    //   });
+    //   return;
+    // }
 
     // if is Valid send SendedData
     const sendedData: EndTestData[] = data.questions.map((question: ExamQuestions) => {
       if (question.type === 2) {
         return {
           question_id: question.id,
-          answer_text: openAnswers[question.id],
+          answer: openAnswers[question.id],
         };
       } else {
         return {

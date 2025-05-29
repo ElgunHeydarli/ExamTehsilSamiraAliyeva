@@ -5,12 +5,16 @@ import { toast } from 'react-toastify';
 export const base = "https://tehsil.avtoicare.az/api/v1/";
 
 export const useApi = () => {
-
     const lang = useSelector((state: any) => state.selectedLanguage.selectedLanguage);
 
-    const instance = axios.create({ baseURL: base, headers: { "Accept-Language": lang } });
+    const instance = axios.create({
+        baseURL: base,
+        headers: {
+            "Accept-Language": lang,
+            "Authorization": `Bearer ${localStorage.getItem("tkn_education")}`
+        }
+    });
 
-    // Response Interceptor for token refresh
     instance.interceptors.response.use(response => response, async error => {
         const originalRequest = error.config;
 
@@ -20,22 +24,28 @@ export const useApi = () => {
 
         if (error.response?.status === 401 && !originalRequest._retry && !isAuthRoute) {
             originalRequest._retry = true;
+
             try {
                 const refreshToken = localStorage.getItem("rft_education");
                 if (!refreshToken) throw new Error("Refresh token not found");
 
-                const response = await axios.post(`${base}refresh-token`, {
-                    token: refreshToken
-                });
+                const response = await axios.post(`${base}refresh-token`, { token: refreshToken });
 
                 const newAccessToken = response.data?.data?.token;
                 const newRefreshToken = response.data?.data?.refresh_token;
 
+                if (!newAccessToken) throw new Error("New access token missing");
+
                 localStorage.setItem("tkn_education", newAccessToken);
                 localStorage.setItem("rft_education", newRefreshToken);
 
+                // Set token to original request and instance
+                originalRequest.headers = originalRequest.headers || {};
                 originalRequest.headers['Authorization'] = `Bearer ${newAccessToken}`;
+                instance.defaults.headers.common['Authorization'] = `Bearer ${newAccessToken}`;
+
                 return instance(originalRequest);
+
             } catch (err) {
                 localStorage.removeItem("tkn_education");
                 localStorage.removeItem("rft_education");
@@ -48,7 +58,7 @@ export const useApi = () => {
 
                 setTimeout(() => {
                     window.location.href = "/daxil-ol";
-                }, 5000);
+                }, 3000);
 
                 return Promise.reject(err);
             }
@@ -57,5 +67,5 @@ export const useApi = () => {
         return Promise.reject(error);
     });
 
-    return { instance, base }
-}
+    return { instance, base };
+};

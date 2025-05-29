@@ -1,75 +1,69 @@
 import React from 'react'
 import TitleComponent from '../../../../../ui/TitleComponent'
-import ButtonComponent from '../../../../../ui/ButtonComponent';
-
-export interface TestResultInterface {
-  id: number;
-  subject: string;
-  trueAns: number;
-  falseAns: number;
-  noAns: number;
-  result: number;
-}
-
-export const TestResultData: TestResultInterface[] = [
-  {
-    id: 1,
-    trueAns: 23,
-    falseAns: 3,
-    noAns: 0,
-    result: 85,
-    subject: "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
-  },
-  {
-    id: 2,
-    trueAns: 23,
-    falseAns: 3,
-    noAns: 0,
-    result: 85,
-    subject: "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
-  },
-  {
-    id: 3,
-    trueAns: 23,
-    falseAns: 3,
-    noAns: 0,
-    result: 85,
-    subject: "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
-  },
-]
+// import ButtonComponent from '../../../../../ui/ButtonComponent';
+import { useTestForDashboard } from '../../../../../hooks/requests/helpers/examInners/useTestForDashboard';
+import Loader from '../../../../../ui/Loader';
+import { ResultsForDashboard } from '../../../../../api/types/examinners/test_results';
+// import { useDispatch } from 'react-redux';
+// import { setModal } from '../../../../../store/startTestModal';
 
 const MyTestResults: React.FC = () => {
+
+  // const dispatch = useDispatch();
+
+  const { DTResultInvalidate, DTResultLoading, hasResults } = useTestForDashboard();
+
+  React.useEffect(() => {
+    DTResultInvalidate("dt_test_results_key");
+  }, []);
+
+  if (DTResultLoading) return <Loader />
+
   return (
     <div className='my-test-results'>
       <TitleComponent title='Test nəticələrim' customStyle={{ fontSize: "20px" }} />
       <div className="grid-tests">
-        {TestResultData?.map((data: TestResultInterface) => (
+        {hasResults?.map((data: ResultsForDashboard) => (
           <div key={data?.id} className='test-item'>
             <div className="left">
               <div className="text-and-results">
-                <p className="result">
-                  Nəticə: {data?.result}%
-                </p>
+                {data.percentage && (
+                  data?.percentage?.endsWith("%") ? (
+                    <p className="result">
+                      Nəticə: {data?.percentage}
+                    </p>
+                  ) : (
+                    <p className="result">
+                      Nəticə: {data?.percentage}%
+                    </p>
+                  )
+                )}
                 <div className="true">
                   <img src="/ss.svg" alt="Success and true answers" />
-                  <p>{data?.trueAns} düz</p>
+                  <p>{data?.questionCorrect} düz</p>
                 </div>
                 <div className="false">
                   <img src="/false.svg" alt="False answers" />
-                  <p>{data?.falseAns} səhv</p>
+                  <p>{data?.unQuestionCorrect} səhv</p>
                 </div>
                 <div className="no_ans">
                   <img src="/noans.svg" alt="Without answer" />
-                  <p>{data?.noAns} cavabsız</p>
+                  <p>{data?.unAnswers} cavabsız</p>
                 </div>
               </div>
-              <p className='desc'><span>Mövzu:</span>{data?.subject}</p>
+              <p className='desc'><span>Mövzu:</span>{data?.topic}</p>
             </div>
-            <ButtonComponent title='Yenidən başla'
+            {/* <ButtonComponent
+              title='Yenidən başla'
               icon='/reload.svg'
               pStyle={{ color: "#407DF2" }}
               style={{ border: "2px solid #407DF266", backgroundColor: "transparent" }}
-            />
+              onClickFunc={() => {
+                const lsKey = `test-timer-`
+                dispatch(setModal(true));
+                localStorage.removeItem(lsKey);
+              }}
+            /> */}
           </div>
         ))}
       </div>

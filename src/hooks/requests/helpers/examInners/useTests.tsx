@@ -13,7 +13,7 @@ export type LoadingTestType = "start" | "end" | "";
 export interface EndTestData {
     question_id: number;
     answer_id?: number;
-    answer_text?: string;
+    answer?: string;
 }
 
 export const useTests = (slug: string, testSlug?: string) => {

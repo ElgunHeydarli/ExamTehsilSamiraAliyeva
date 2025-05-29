@@ -68,7 +68,12 @@ const Login: React.FC = () => {
               {loading[2] ? (
                 <Loader style={{ height: "30px" }} styleLoader={{ height: "30px" }} />
               ) : (
-                <ButtonComponent buttonType='submit' title='Daxil ol' isButton style={{ width: "100%" }} disabled={loading[2]} />
+                <ButtonComponent
+                  buttonType='submit'
+                  title='Daxil ol'
+                  href='/daxil-ol'
+                  style={{ width: "100%" }} disabled={loading[2]}
+                />
               )}
             </div>
             <div className="message">

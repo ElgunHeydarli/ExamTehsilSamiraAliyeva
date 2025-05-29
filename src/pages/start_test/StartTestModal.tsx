@@ -1,14 +1,15 @@
-import React, { SetStateAction } from 'react'
+import React from 'react'
 import { IoCloseSharp } from "react-icons/io5";
 import "../../styles/page/start_test.scss"
 import ButtonComponent from '../../ui/ButtonComponent';
 import { useTests } from '../../hooks/requests/helpers/examInners/useTests';
 import Loader from '../../ui/Loader';
 import { formatSecondsToReadableTime } from './testinner/ConvertDuration';
+import { useDispatch } from 'react-redux';
+import { setModal } from '../../store/startTestModal';
 
 interface Props {
     duration: number;
-    setModal: React.Dispatch<SetStateAction<boolean>>;
     altSlug: string;
     testSlug: string;
 }
@@ -18,12 +19,8 @@ export const indefinitely: string = "indefinitely"; // Müddətsiz
 export type isDurationType = "temporary" | "indefinitely";
 
 
-const StartTestModal: React.FC<Props> = ({
-    duration,
-    setModal,
-    testSlug,
-    altSlug
-}) => {
+const StartTestModal: React.FC<Props> = ({ duration, testSlug, altSlug }) => {
+    const dispatch = useDispatch();
 
     const { StartTest, loadingTest } = useTests(altSlug, testSlug);
 
@@ -32,7 +29,7 @@ const StartTestModal: React.FC<Props> = ({
 
     const handleOutsideClick = (event: MouseEvent) => {
         if (ref.current && !ref.current.contains(event.target as Node)) {
-            setModal(false);
+            dispatch(setModal(false));
         }
     }
 
