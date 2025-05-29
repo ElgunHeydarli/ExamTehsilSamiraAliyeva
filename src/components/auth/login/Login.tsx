@@ -72,6 +72,7 @@ const Login: React.FC = () => {
                   buttonType='submit'
                   title='Daxil ol'
                   href='/daxil-ol'
+                  isButton
                   style={{ width: "100%" }} disabled={loading[2]}
                 />
               )}
