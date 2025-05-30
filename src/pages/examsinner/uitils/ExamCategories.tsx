@@ -26,7 +26,6 @@ const ExamCategories: React.FC<Props> = ({ finded }) => {
         <section className='exam-categories'>
             {finded?.subcategories?.map((alt: ExamSubCategories) => {
                 const icons = getAvailableIcons(alt);
-
                 return (
                     <div
                         key={alt?.id} className='category' id={alt?.title}>

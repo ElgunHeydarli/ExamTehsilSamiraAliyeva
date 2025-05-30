@@ -15,38 +15,33 @@ type Props = {
 }
 
 const MainContents: React.FC<Props> = ({ finded }) => {
-    return (
-        finded?.hasActiveSubscription ? (
-            <section className='main-contents-wrapper'>
-                <div className="content">
-                    <Topic finded={finded} />
-                </div>
-                <div className="content">
-                    <VideoLessons finded={finded} />
-                </div>
-                <div className="content">
-                    <VideoRolics finded={finded} />
-                </div>
-                <div className="content">
-                    <Tests finded={finded} />
-                </div>
-                <div className="content">
-                    <InterviewPreparations finded={finded} />
-                </div>
-                <div className="content">
-                    <EsseExample finded={finded} />
-                </div>
-                <div className="content">
-                    <CriticalReadings finded={finded} />
-                </div>
-                <div className="content">
-                    <QuestionsExam finded={finded} />
-                </div>
-            </section>
-        ) : (
-            <SubscribtionCard />
-        )
-    )
+
+    const contentComponents = [
+        { key: 'hasTopic', component: Topic },
+        { key: 'hasVideo', component: VideoLessons },
+        { key: 'hasExam', component: Tests },
+        { key: 'hasEssayExample', component: EsseExample },
+        { key: 'hasInterviewPreparation', component: InterviewPreparations },
+        { key: 'hasCriticalReading', component: CriticalReadings },
+        { key: 'hasVideo', component: VideoRolics },
+        { key: 'hasExam', component: QuestionsExam } 
+    ];
+
+    return finded?.hasActiveSubscription ? (
+        <section className="main-contents-wrapper">
+            {contentComponents.map(({ key, component: Component }, index) => {
+                const show = finded[key as keyof ExamSubCategories];
+                return show ? (
+                    <div key={index} className="content">
+                        <Component finded={finded} />
+                    </div>
+                ) : null;
+            })}
+        </section>
+    ) : (
+        <SubscribtionCard />
+    );
+
 }
 
 export default MainContents;

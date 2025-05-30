@@ -43,9 +43,9 @@ const HeroInnerCategory: React.FC<Props> = ({ finded }) => {
                 {icons?.map((icon: any, i: number) => (
                     <div key={i} className='item-subject'>
                         <div className="icon-subject">
-                            <img src={icon?.toString()} alt={icon?.toString()} />
+                            <img src={icon?.icon?.toString()} alt={icon?.icon?.toString()} />
                         </div>
-                        {/* <p>{inner?.name}</p> */}
+                        <p>{icon?.title}</p>
                     </div>
                 ))}
             </div>
