@@ -30,13 +30,16 @@ const QuestionsShowPage: React.FC<Props> = ({ slug, testSlug }) => {
   // const questions = data?.questions && data?.questions?.length > 0
   //   ? data?.questions : [];
 
-  const getAnswerClassName = (isCorrect: boolean, userSelected: boolean): string => {
-    console.log(isCorrect, userSelected)
-    if (isCorrect && userSelected) return "green_ans"; // True and True
-    if (isCorrect && !userSelected) return "green_ans"; // True but not selected
-    if (!isCorrect && userSelected) return "red_ans"; // True and False 
+  const getAnswerClassName = (isCorrect: boolean, userSelected: boolean, checkUserAnswer: boolean): string => {
+    if (checkUserAnswer) {
+      if (isCorrect && userSelected) return "green_ans"; // True and True
+      if (isCorrect && !userSelected) return "green_ans"; // True but not selected
+      if (!isCorrect && userSelected) return "red_ans"; // True and False 
+    }
     return "not_selecteds";
   };
+
+
 
   const { showingData, ShowingResultsLoading, ShowingResultsInvalidate } = useTestResults(slug, testSlug);
 
@@ -80,7 +83,7 @@ const QuestionsShowPage: React.FC<Props> = ({ slug, testSlug }) => {
               question?.variants?.map((option: ResultsForComparisonQuestionsVariants, index: number) => (
                 <div
                   key={option?.id}
-                  className={`item-option-for-show-questions ${getAnswerClassName(option?.isCorrect, option?.userSelected)}`}
+                  className={`item-option-for-show-questions ${getAnswerClassName(option?.isCorrect, option?.userSelected, question?.checkUserAnswer)}`}
                   onClick={() => handleSelectedOption(question?.id, option?.id)}
                 >
                   <div className="left-texts">

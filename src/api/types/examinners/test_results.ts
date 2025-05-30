@@ -55,6 +55,7 @@ export interface ResultsForComparisonQuestions {
   title: string;
   type: number;
   variants: ResultsForComparisonQuestionsVariants[];
+  checkUserAnswer: boolean;
 }
 
 export interface ResultsForComparisonQuestionsExam {
