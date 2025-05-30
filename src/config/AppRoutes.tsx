@@ -26,6 +26,7 @@ import ProtectedRoute from "../components/auth/ProtectedRoute";
 import SubscribtionPage from "../pages/subscribtionpage/SubscribtionPage";
 import SubscribeSuccess from "../pages/subscribtionpage/SubscribeSuccess";
 import SubscribeErr from "../pages/subscribtionpage/SubscribeErr";
+import PasswordReset from "../components/auth/login/uitils/PasswordReset";
 
 export interface AppRoutes {
     id: number;
@@ -195,5 +196,11 @@ export const AppRoutes: AppRoutes[] = [
         route: "/cancel-order",
         title: "Ödəniş uğursuzdur!",
         component: WithBreadcrumb("Ödəniş uğursuzdur!", SubscribeErr)
+    },
+    {
+        id: 25,
+        route: "/password-reset",
+        title: "Şifrəni yenilə",
+        component: WithBreadcrumb("Şifrəni yenilə", PasswordReset)
     },
 ]
