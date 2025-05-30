@@ -39,8 +39,6 @@ const QuestionsShowPage: React.FC<Props> = ({ slug, testSlug }) => {
     return "not_selecteds";
   };
 
-
-
   const { showingData, ShowingResultsLoading, ShowingResultsInvalidate } = useTestResults(slug, testSlug);
 
   const questions = showingData?.questions || [];

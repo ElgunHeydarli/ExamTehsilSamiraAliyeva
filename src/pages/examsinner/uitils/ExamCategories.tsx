@@ -26,20 +26,20 @@ const ExamCategories: React.FC<Props> = ({ finded }) => {
         <section className='exam-categories'>
             {finded?.subcategories?.map((alt: ExamSubCategories) => {
                 const icons = getAvailableIcons(alt);
-                
+
                 return (
                     <div
                         key={alt?.id} className='category' id={alt?.title}>
                         <h2 className='category-main-title'>{alt?.title}</h2>
                         <div className="category-inner-content-subject">
-                            <div className='item-subject'>
-                                {icons?.map((icon: any, i: number) => (
+                            {icons?.map((icon: any, i: number) => (
+                                <div className='item-subject'>
                                     <div className="icon-subject" key={i}>
-                                        <img src={icon?.toString()} />
+                                        <img src={icon?.icon?.toString() || ""} />
                                     </div>
-                                ))}
-                                {/* <p>{inner?.name}</p> */}
-                            </div>
+                                    <p>{icon?.title || ""}</p>
+                                </div>
+                            ))}
                             <ExamCountInformation
                                 customStyle={{ color: "#000000CC" }}
                                 title={
