@@ -3,9 +3,11 @@ import { Link, useMatch } from 'react-router-dom'
 import { NavbarFlags, useNavbar } from '../../../hooks/useNavbar'
 import { useDispatch, useSelector } from 'react-redux';
 import { setSelectedLanguage } from '../../../store/languageSlice';
+import { useAuth } from '../../../hooks/useAuth';
 
 const Right: React.FC = () => {
 
+    const { isAuth, user } = useAuth();
     const match1 = useMatch("/imtahanlar/kateqoriyalar/:lang/:slug/teste-basla/:testSlug/suallar");
     const match2 = useMatch("/imtahanlar/kateqoriyalar/:lang/:slug/teste-basla/:testSlug");
 
@@ -46,9 +48,11 @@ const Right: React.FC = () => {
             )}
             <Link to='/kabinet/melumatlarim' className="profile-button">
                 <div className="profile-icon">
-                    <img src="/profile.svg" alt="" />
+                    <img style={{ transform: "scale(0.8)" }} src="/profile.svg" alt="" />
                 </div>
-                <h3>Şəxsi kabinet</h3>
+                <h3>
+                    {isAuth ? user?.name : "Şəxsi Kabinet"}
+                </h3>
             </Link>
         </section>
     )

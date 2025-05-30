@@ -18,7 +18,7 @@ const Announcements: React.FC = () => {
             <div className="announcements">
                 <div className="top-title-ann">
                     <TitleComponent title='Elanlar' />
-                    <ShowMoreButton title='Hamısına bax' href='/' />
+                    <ShowMoreButton title='Hamısına bax' href='/elanlar' />
                 </div>
                 <div className="content-contain">
                     {annData?.map((data: AnnouncementsInterface) => (

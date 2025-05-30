@@ -40,7 +40,7 @@ const Statistics: React.FC<Props> = ({ certificates_count, published_books_count
                         <h3>
                             <CountUp
                                 end={stat.count}
-                                duration={12}
+                                duration={48}
                                 suffix="+"
                             />
                         </h3>

@@ -172,13 +172,13 @@ export const useNavbar = () => {
             {
                 id: 3,
                 title: "Dərsliklər",
-                to: "/derslikler",
+                to: "/derslikler-ve-test-banklari",
             },
-            {
-                id: 4,
-                title: "Onlayn imtahanlar",
-                to: "/onlayn-imtahanlar",
-            },
+            // {
+            //     id: 4,
+            //     title: "Onlayn imtahanlar",
+            //     to: "/onlayn-imtahanlar",
+            // },
             {
                 id: 5,
                 title: "Xəbərlər",

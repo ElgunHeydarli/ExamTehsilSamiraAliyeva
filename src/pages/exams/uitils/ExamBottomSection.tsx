@@ -8,7 +8,6 @@ interface Props {
 }
 
 const ExamBottomSection: React.FC<Props> = ({ hasExamBanner }) => {
-
     if (!hasExamBanner) return <Loader />
 
     return (

@@ -1,59 +1,12 @@
 import React from 'react'
 import "../../../styles/components/auth.scss"
 import { NavLink } from 'react-router-dom';
-import MyInformations from './components/myInformations/MyInformations';
-import MySubscribtions from './components/myInformations/MySubscribtions';
-import MyTestResults from './components/myInformations/MyTestResults';
-import MyNotifications from './components/myInformations/Notifications';
-import { useAuth } from '../../../hooks/useAuth';
-
-export interface NavDashboardInterface {
-    id: number;
-    icon: string;
-    iconActive: string;
-    title: string;
-    route: string;
-    returnedComponent: React.JSX.Element;
-}
-
-export const NavDashboardLinks: NavDashboardInterface[] = [
-    {
-        id: 1,
-        title: "Məlumatlarım",
-        route: "/kabinet/melumatlarim",
-        icon: "/iconactive.svg",
-        iconActive: "/iconactive1.svg",
-        returnedComponent: <MyInformations />
-    },
-    {
-        id: 2,
-        title: "Abunəliklər",
-        route: "/kabinet/abunelikler",
-        icon: "/icon22.svg",
-        iconActive: "/iconactive2.svg",
-        returnedComponent: <MySubscribtions />
-    },
-    {
-        id: 3,
-        title: "Test nəticələrim",
-        route: "/kabinet/test-neticelerim",
-        icon: "/testnormal.svg",
-        iconActive: "/test.svg",
-        returnedComponent: <MyTestResults />
-    },
-    {
-        id: 4,
-        title: "Bildirişlər",
-        route: "/kabinet/bildirisler",
-        icon: "/notif.svg",
-        iconActive: "/notifactive.svg",
-        returnedComponent: <MyNotifications />
-    },
-]
+import { useAuth } from '../../../hooks/useAuth'; import { NavDashboardInterface, useNavDashboardLinks } from '../../../hooks/userprofile/useNavDashboardLinks';
 
 const Dashboard: React.FC = () => {
 
-    const { logout, load } = useAuth();
+    const { NavDashboardLinks } = useNavDashboardLinks();
+    const { logout, load, user } = useAuth();
 
     const currentNavItem = NavDashboardLinks.find((n) => n.route === location.pathname);
     const [active, setActive] = React.useState<number>(currentNavItem?.id || 1);
@@ -71,9 +24,9 @@ const Dashboard: React.FC = () => {
                 <div className="left-aside">
                     <div className="top-username">
                         <div className="profile">
-                            <span>İN</span>
+                            <span>{user?.name?.slice(0, 1)}</span>
                         </div>
-                        <p>İlaha Nazarova</p>
+                        <p>{user?.name}</p>
                     </div>
                     <nav className="nav-content">
                         {NavDashboardLinks?.map((data: NavDashboardInterface) => (
