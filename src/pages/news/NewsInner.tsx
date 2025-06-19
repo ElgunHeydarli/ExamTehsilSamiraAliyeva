@@ -11,11 +11,8 @@ import Loader from '../../ui/Loader';
 const NewsInner: React.FC = () => {
 
     const { slug } = useParams<{ slug: string }>();
-
     const { instance } = useApi();
-
     const navigate = useNavigate();
-
     const selectedLang = useSelector((state: any) => state.selectedLanguage.selectedLanguage);
 
     const [data, setData] = React.useState<NewsDataInterface | null>(null);

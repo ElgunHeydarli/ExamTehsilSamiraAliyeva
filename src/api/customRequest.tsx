@@ -3,6 +3,11 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useApi } from './useApi';
 import { useSelector } from 'react-redux';
 
+/**
+ * @author **Azadev**
+ * This code provided by me
+ */
+
 export default function useGetRequest<T>
     (endpoint: string, key: string, auth?: boolean, options?: { enabled: boolean }) {
 
@@ -15,7 +20,6 @@ export default function useGetRequest<T>
 
     const fetchData = async () => {
         try {
-
             const res = await instance.get(`${endpoint}`, {
                 headers: {
                     "Accept-Language": language,

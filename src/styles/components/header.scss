@@ -224,7 +224,8 @@
       }
     }
     .logo-wrapper {
-      height: 52px;
+      min-width: 130px;
+      width: 130px;
       height: auto;
       @include flex();
       overflow: hidden;

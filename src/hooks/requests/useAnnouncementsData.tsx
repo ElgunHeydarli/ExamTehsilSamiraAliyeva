@@ -18,7 +18,6 @@ export const useAnnouncementsData = () => {
         } else {
             setIsLoadingMore(true);
         }
-
         try {
             const res = await instance.get(`advertisements?page=${page}`);
             if (res.data) {

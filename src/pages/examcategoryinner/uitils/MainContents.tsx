@@ -15,7 +15,6 @@ type Props = {
 }
 
 const MainContents: React.FC<Props> = ({ finded }) => {
-
     const contentComponents = [
         { key: 'hasTopic', component: Topic },
         { key: 'hasVideo', component: VideoLessons },
