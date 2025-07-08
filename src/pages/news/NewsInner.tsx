@@ -7,6 +7,7 @@ import OtherNews from './uitils/OtherNews';
 import { useApi } from '../../api/useApi';
 import { NewsDataInterface } from '../../api/types/news';
 import Loader from '../../ui/Loader';
+import { Helmet } from 'react-helmet-async';
 
 const NewsInner: React.FC = () => {
 
@@ -52,6 +53,10 @@ const NewsInner: React.FC = () => {
 
     return (
         <main className='news-inner-page-wrapper'>
+            <Helmet>
+                <title>{data?.title ?? ""}</title>
+                <meta name='description' content={data?.seo_description || data?.description || ""} />
+            </Helmet>
             <div className="news-inner-page">
                 <HeroNews data={data as NewsDataInterface | null} />
                 <div className="description-news">

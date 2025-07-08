@@ -6,6 +6,7 @@ import { BsPlayCircleFill } from 'react-icons/bs'
 import { useApi } from '../../api/useApi'
 import { GalleryImagesInterface, GalleryImagesMedia } from '../../api/types/gallery'
 import Loader from '../../ui/Loader'
+import { Helmet } from 'react-helmet-async'
 
 const VideoInner: React.FC = () => {
 
@@ -67,6 +68,10 @@ const VideoInner: React.FC = () => {
 
     return (
         <main className='gallery-inner-page-wrapper'>
+            <Helmet>
+                <title>{data?.title || slug || "Videolar"}</title>
+                <meta name='description' content={data?.seo_description ?? ""} />
+            </Helmet>
             <div className="gallery-inner-page">
                 <article className="title-main">
                     <h1>{data?.title}</h1>

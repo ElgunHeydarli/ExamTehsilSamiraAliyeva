@@ -10,6 +10,7 @@ import Loader from '../../../ui/Loader'
 import { TestInnerInterface } from '../../../api/types/examinners/testInner'
 import HeroTestInnerShowQuestions from './HeroTestInnerShowQuestions'
 import QuestionsShowPage from './QuestionsShowPage'
+import { Helmet } from 'react-helmet-async'
 
 const ShowQuestions: React.FC = () => {
 
@@ -56,6 +57,10 @@ const ShowQuestions: React.FC = () => {
 
   return (
     <div className='show-questions-wrapper'>
+      <Helmet>
+        <title>{testSlug ?? ""}</title>
+        <meta name='description' content={testSlug ?? ""} />
+      </Helmet>
       <div className="show-questions">
         <HeroTestInnerShowQuestions
           data={hasTestInner as TestInnerInterface}

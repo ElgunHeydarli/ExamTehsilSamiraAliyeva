@@ -6,6 +6,7 @@ import ButtonComponent from '../../../ui/ButtonComponent';
 import { RiEyeCloseFill } from "react-icons/ri";
 import { RegisterDataType, useLoginFunctions } from './useLoginFunctions';
 import Loader from '../../../ui/Loader';
+import { Helmet } from 'react-helmet-async';
 
 const Register: React.FC = () => {
   const [show, setShow] = React.useState<boolean>(false);
@@ -16,6 +17,12 @@ const Register: React.FC = () => {
 
   return (
     <div className='register'>
+      <Helmet>
+        <title>Qeydiyyatdan keç - Təhsil</title>
+        <meta name="description" content="Tehsil platformasına qeydiyyatdan keç" />
+        <meta property="og:title" content="Qeydiyyatdan keç - Təhsil" />
+        <meta property="og:description" content="Tehsil platformasına qeydiyyatdan keç" />
+      </Helmet>
       <form
         onSubmit={(e) => {
           e.preventDefault();

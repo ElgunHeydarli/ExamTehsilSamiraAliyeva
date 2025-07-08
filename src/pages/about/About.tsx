@@ -7,6 +7,7 @@ import OnlineLessonsCard from './uitils/OnlineLessonsCard'
 import useGetRequest from '../../api/customRequest'
 import { AboutDataResponseInterface } from '../../api/types/about'
 import Loader from '../../ui/Loader'
+import { Helmet } from 'react-helmet-async'
 
 const About: React.FC = () => {
     const { innerData, dataLoading } = useGetRequest<AboutDataResponseInterface>('about', 'about_data_key');
@@ -26,6 +27,11 @@ const About: React.FC = () => {
 
     return (
         <main className='about-page-wrapper'>
+            <Helmet>
+                <title>{hasData?.title ?? ""}</title>
+                <meta name="description" content={hasData?.seo_description ?? ""} />
+                <meta property="og:title" content={hasData?.title ?? ""} />
+            </Helmet>
             {hasData ? (
                 <div className="about-page">
                     <TitleComponent title={hasData?.title} customStyle={{ width: "100%", textAlign: "center" }} />

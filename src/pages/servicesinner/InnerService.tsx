@@ -6,6 +6,7 @@ import { FaAnglesRight } from "react-icons/fa6";
 import { ServicesInterface } from '../../api/types/services';
 import Loader from '../../ui/Loader';
 import { useApi } from '../../api/useApi';
+import { Helmet } from 'react-helmet-async';
 
 const InnerService: React.FC = () => {
     const { slug } = useParams<{ slug: string }>();
@@ -74,6 +75,10 @@ const InnerService: React.FC = () => {
 
     return (
         <div className='inner-service-page-wrapper'>
+            <Helmet>
+                <title>{data?.title ?? ""}</title>
+                <meta name='description' content={data?.seo_description || data?.description || ""} />
+            </Helmet>
             <div className="inner-service-page">
                 <TitleComponent customStyle={{ textAlign: "start", width: "100%" }} mutation title={data?.title || ""} />
                 <div className="bottom-content">

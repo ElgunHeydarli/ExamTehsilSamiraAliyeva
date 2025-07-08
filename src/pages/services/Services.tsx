@@ -8,6 +8,7 @@ import { useServicesData } from '../../hooks/requests/useServicesData';
 import Loader from '../../ui/Loader';
 import ShowMorePagination from '../../ui/ShowMorePagination';
 import { ServicesInterface } from '../../api/types/services';
+import { Helmet } from 'react-helmet-async';
 
 const Services: React.FC = () => {
 
@@ -31,6 +32,9 @@ const Services: React.FC = () => {
 
     return (
         <main className='services-page-wrapper'>
+            <Helmet>
+                <title>Xidmətlər</title>
+            </Helmet>
             <div className="services-page">
                 <ServicesHero />
                 <div className="grid-services">

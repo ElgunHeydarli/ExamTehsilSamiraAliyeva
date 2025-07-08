@@ -6,6 +6,7 @@ import Loader from '../../ui/Loader'
 import { NewsDataInterface } from '../../api/types/news'
 import ShowMorePagination from '../../ui/ShowMorePagination'
 import { useNewsData } from '../../hooks/requests/useNewsData'
+import { Helmet } from 'react-helmet-async'
 
 const News: React.FC = () => {
 
@@ -26,6 +27,9 @@ const News: React.FC = () => {
 
     return (
         <main className='news-page-wrapper'>
+            <Helmet>
+                <title>Yeniliklər</title>
+            </Helmet>
             <div className="news-page">
                 <TitleComponent title='Ən son yeniliklər və xəbərlər' mutation />
                 {/* <div className="top-last">

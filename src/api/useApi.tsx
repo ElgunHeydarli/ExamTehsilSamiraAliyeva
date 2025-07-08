@@ -2,7 +2,7 @@ import axios from 'axios';
 import { useSelector } from 'react-redux';
 import { toast } from 'react-toastify';
 
-export const base = "https://tehsil.avtoicare.az/api/v1/";
+export const base = "https://admin.samireeliyeva.az/api/v1/";
 
 export const useApi = () => {
     const lang = useSelector((state: any) => state.selectedLanguage.selectedLanguage);

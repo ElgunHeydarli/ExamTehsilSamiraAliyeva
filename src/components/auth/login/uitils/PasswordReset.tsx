@@ -6,6 +6,7 @@ import { useApi } from '../../../../api/useApi';
 import Loader from '../../../../ui/Loader';
 import { useToastMessage } from '../../../../hooks/useToastMessages';
 import "../../../../styles/components/auth.scss"
+import { Helmet } from 'react-helmet-async';
 
 const PasswordReset: React.FC = () => {
     const { base } = useApi();
@@ -60,6 +61,9 @@ const PasswordReset: React.FC = () => {
 
     return (
         <div className='login'>
+            <Helmet>
+                <title>Təhsil / Şifrənin bərpa edilməsi prosesi</title>
+            </Helmet>
             <form
                 onSubmit={(e: FormEvent<HTMLFormElement>) => {
                     e.preventDefault();

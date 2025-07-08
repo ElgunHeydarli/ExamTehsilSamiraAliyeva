@@ -7,6 +7,7 @@ import MainContents from './uitils/MainContents';
 import { useExams } from '../../hooks/requests/useExams';
 import Loader from '../../ui/Loader';
 import { ExamSubCategories } from '../../api/types/exams';
+import { Helmet } from 'react-helmet-async';
 
 const ExamCategoryInner: React.FC = () => {
     const { lang, slug } = useParams<{ lang: LangType, slug: string }>();
@@ -41,6 +42,10 @@ const ExamCategoryInner: React.FC = () => {
 
     return (
         <main className='exam-category-inner-page-wrapper'>
+            <Helmet>
+                <title>{finded?.title ?? ""}</title>
+                <meta name='description' content={finded?.title ?? ""} /> 
+            </Helmet>
             <div className="exam-category-inner-page">
                 <HeroInnerCategory finded={finded as ExamSubCategories} />
                 <MainContents finded={finded as ExamSubCategories} />

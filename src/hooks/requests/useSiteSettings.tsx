@@ -15,7 +15,6 @@ export interface SiteSettings extends BaseInterface {
 }
 
 export const useSiteSettings = () => {
-
     const { innerData: SiteSettingsData, dataLoading: SiteSettingsLoading } = useGetRequest<{ data: SiteSettings }>('site-settings', 'site_settings');
 
     return { SiteSettingsData, SiteSettingsLoading }

@@ -8,6 +8,7 @@ import ShareArea from './uitils/ShareArea';
 import Loader from '../../ui/Loader';
 import { LessonsAllInterface } from '../../api/types/lessons_all';
 import { useApi } from '../../api/useApi';
+import { Helmet } from 'react-helmet-async';
 
 export type LangType = "az" | "en" | "ru";
 
@@ -58,6 +59,9 @@ const TestBanksInner: React.FC = () => {
 
   return (
     <main className='test-banks-inner-wrapper'>
+      <Helmet>
+        <title>{slug ?? "Test bankları"}</title>
+      </Helmet>
       <div className="test-banks-inner">
         <HeroInner finded={data as LessonsAllInterface} />
         <AboutForBook finded={data as LessonsAllInterface} />

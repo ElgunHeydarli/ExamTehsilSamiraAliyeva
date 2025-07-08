@@ -2,6 +2,7 @@ import React from 'react'
 import "../../../styles/components/auth.scss"
 import { NavLink } from 'react-router-dom';
 import { useAuth } from '../../../hooks/useAuth'; import { NavDashboardInterface, useNavDashboardLinks } from '../../../hooks/userprofile/useNavDashboardLinks';
+import { Helmet } from 'react-helmet-async';
 
 const Dashboard: React.FC = () => {
 
@@ -20,6 +21,9 @@ const Dashboard: React.FC = () => {
 
     return (
         <main className='dashboard-page-wrapper'>
+            <Helmet>
+                <title>Şəxsi kabinet</title>
+            </Helmet>
             <div className="dashboard">
                 <div className="left-aside">
                     <div className="top-username">

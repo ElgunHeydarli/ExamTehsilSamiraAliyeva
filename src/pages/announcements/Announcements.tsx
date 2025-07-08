@@ -6,6 +6,7 @@ import ShowMorePagination from '../../ui/ShowMorePagination'
 import { AnnouncementsInterface } from '../../api/types/announcements'
 import { useAnnouncementsData } from '../../hooks/requests/useAnnouncementsData'
 import Loader from '../../ui/Loader'
+import { Helmet } from 'react-helmet-async'
 
 const Announcements: React.FC = () => {
 
@@ -26,6 +27,9 @@ const Announcements: React.FC = () => {
 
     return (
         <main className='announcement-page-wrapper'>
+            <Helmet>
+                <title>Elanlar</title>
+            </Helmet>
             <div className="announcement-page">
                 <TitleComponent mutation title='Elanlar' />
                 <div className="grid-announcements">

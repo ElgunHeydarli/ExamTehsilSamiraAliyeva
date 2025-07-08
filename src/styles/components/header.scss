@@ -278,7 +278,7 @@
       width: 100%;
       background: rgba(0, 0, 0, 0.16);
       backdrop-filter: blur(4px);
-      top: 88px;
+      top: 165px;
       min-height: 0;
       padding: 0;
       pointer-events: none;
@@ -376,13 +376,13 @@
           }
         }
         &.active {
-          height: calc(100vh - 116px);
+          height: calc(100vh - 165px);
           pointer-events: all;
         }
       }
       &.active {
         pointer-events: all;
-        min-height: calc(100vh - 88px);
+        min-height: calc(100vh - 165px);
         transform: translateY(0);
       }
     }

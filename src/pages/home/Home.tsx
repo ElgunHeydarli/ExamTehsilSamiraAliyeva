@@ -7,10 +7,14 @@ import News from './uitils/News'
 import TestBanks from './uitils/TestBanks'
 import Form from './uitils/Form'
 import HomeCards from './uitils/HomeCards'
+import { Helmet } from 'react-helmet-async'
 
 const Home: React.FC = () => {
   return (
     <div className='home'>
+      <Helmet>
+        <title>Təhsil - Ana səhifə</title>
+      </Helmet>
       <Hero />
       <OnlineLessons />
       <Announcements />

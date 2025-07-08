@@ -6,17 +6,21 @@ import ButtonComponent from '../../../ui/ButtonComponent';
 import { RiEyeCloseFill } from "react-icons/ri";
 import { LoginDataType, useLoginFunctions } from './useLoginFunctions';
 import Loader from '../../../ui/Loader';
+import { Helmet } from 'react-helmet-async';
 
 const Login: React.FC = () => {
-
   const { handleLogin, loading } = useLoginFunctions();
-
   const [show, setShow] = React.useState<boolean>(false);
-
   const [data, setData] = React.useState<LoginDataType>({ email: "", password: "" });
 
   return (
     <div className='login'>
+      <Helmet>
+        <title>Daxil ol - Təhsil</title>
+        <meta name="description" content="Tehsil platformasına daxil ol" />
+        <meta property="og:title" content="Daxil ol - Təhsil" />
+        <meta property="og:description" content="Tehsil platformasına daxil ol" />
+      </Helmet>
       <form
         onSubmit={(e) => {
           e.preventDefault();

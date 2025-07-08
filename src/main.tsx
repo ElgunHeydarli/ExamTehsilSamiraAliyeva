@@ -18,6 +18,7 @@ import { AuthProvider } from './hooks/useAuth.tsx';
 import ForgotPassword from './components/auth/login/uitils/ForgotPassword.tsx';
 import ChangePassword from './components/auth/login/uitils/ChangePassword.tsx';
 import ScrollToTop from './global/ScrollToTop.tsx';
+import { HelmetProvider } from "react-helmet-async"
 
 const client = new QueryClient({
   defaultOptions: {
@@ -32,24 +33,26 @@ createRoot(document.getElementById('root')!).render(
   <Provider store={store}>
     <QueryClientProvider client={client}>
       <BrowserRouter>
-        <AuthProvider>
-          <ScrollToTop>
-            <Header />
-            <DelayedModal />
-            <ToastContainer style={{ zIndex: 10000000 }} autoClose={1500} />
-            <Routes>
-              <Route path='/daxil-ol' element={<Login />} />
-              <Route path='/sifremi-unuttum' element={<ForgotPassword />} />
-              <Route path='/custom-password-reset' element={<ChangePassword />} />
-              <Route path='/qeydiyyat' element={<Register />} />
-              <Route path='/qeydiyyat/otp-verification' element={<OtpVerification />} />
-              {DefinedRoutes.map((route) => (
-                <Route path={route.route} key={route.id} element={route.component} />
-              ))}
-            </Routes>
-            <Footer />
-          </ScrollToTop>
-        </AuthProvider>
+          <HelmetProvider>
+            <AuthProvider>
+              <ScrollToTop>
+                <Header />
+                <DelayedModal />
+                <ToastContainer style={{ zIndex: 10000000 }} autoClose={1500} />
+                <Routes>
+                  <Route path='/daxil-ol' element={<Login />} />
+                  <Route path='/sifremi-unuttum' element={<ForgotPassword />} />
+                  <Route path='/custom-password-reset' element={<ChangePassword />} />
+                  <Route path='/qeydiyyat' element={<Register />} />
+                  <Route path='/qeydiyyat/otp-verification' element={<OtpVerification />} />
+                  {DefinedRoutes.map((route) => (
+                    <Route path={route.route} key={route.id} element={route.component} />
+                  ))}
+                </Routes>
+                <Footer />
+              </ScrollToTop>
+            </AuthProvider>
+          </HelmetProvider>
       </BrowserRouter>
     </QueryClientProvider>
   </Provider>

@@ -12,6 +12,7 @@ import { AnswersMain, BaseAnswers, CorrectAnswers, ResultsInterface, ResultUser 
 import StartTestModal, { isDurationType } from '../StartTestModal';
 import { useDurationExam } from '../../../hooks/requests/helpers/useDurationExam';
 import { setModal } from '../../../store/startTestModal';
+import { Helmet } from 'react-helmet-async';
 
 interface ResultInformation {
     id: number;
@@ -151,6 +152,10 @@ const Answers: React.FC = () => {
 
     return (
         <div className='answers-wrapper'>
+            <Helmet>
+                <title>{secondSlug?.title ?? ""}</title>
+                <meta name='description' content={secondSlug?.subtitle ?? ""} /> 
+            </Helmet>
             {modal && (
                 <StartTestModal
                     duration={secondSlug?.duration || 0}

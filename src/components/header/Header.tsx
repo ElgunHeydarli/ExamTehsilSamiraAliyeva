@@ -20,7 +20,7 @@ const Header: React.FC = () => {
 
     const location = useLocation();
 
-    const { SiteSettingsLoading } = useSiteSettings();
+    const { SiteSettingsLoading, SiteSettingsData } = useSiteSettings();
 
     // if routes this
     const isOtpRoute = location.pathname === "/qeydiyyat/otp-verification";
@@ -70,6 +70,26 @@ const Header: React.FC = () => {
     }, []);
 
     const showFooter = location.pathname !== "/daxil-ol" && location.pathname !== "/qeydiyyat";
+
+    // Favicon dynamic
+    const changeFavicon = (faviconURL: string) => {
+        let link: HTMLLinkElement | null = document.querySelector("link[rel*='icon']");
+
+        if (!link) {
+            link = document.createElement("link");
+            link.rel = "icon";
+            document.head.appendChild(link);
+        }
+
+        link.href = faviconURL;
+    };
+
+    const hasFavicon = SiteSettingsData?.data && SiteSettingsData?.data?.favicon ? SiteSettingsData?.data?.favicon : "/logo.svg";
+
+    React.useEffect(() => {
+        changeFavicon(hasFavicon);
+    }, [hasFavicon]);
+
 
     return (
         <header className='header-wrapper' style={{ display: !showFooter ? "none" : isOtpRoute || isForgotPasswordRoute || isChangePasswordRoute ? "none" : "flex" }}>
