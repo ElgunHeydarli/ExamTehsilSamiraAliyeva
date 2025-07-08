@@ -12,7 +12,6 @@ import { TestsCategoriesItems } from '../../api/types/examinners/tests';
 import StartTestModal from './StartTestModal';
 import { formatSecondsToReadableTime } from './testinner/ConvertDuration';
 import { setModal } from '../../store/startTestModal';
-import { Helmet } from 'react-helmet-async';
 
 const StartTestPage: React.FC = () => {
   const { lang, slug, testSlug } = useParams<{ lang: LangType; slug: string; testSlug: string }>();
@@ -65,10 +64,8 @@ const StartTestPage: React.FC = () => {
 
   return (
     <main className='start-test-page-wrapper'>
-      <Helmet>
         <title>{secondSlug?.title ?? ""}</title>
         <meta name='description' content={secondSlug?.subtitle ?? ""} />
-      </Helmet>
       {modal && (
         <StartTestModal
           duration={secondSlug?.duration || 0}

@@ -5,7 +5,6 @@ import Exams from './uitils/Exams'
 import ExamBottomSection from './uitils/ExamBottomSection'
 import { useExams } from '../../hooks/requests/useExams'
 import Loader from '../../ui/Loader'
-import { Helmet } from 'react-helmet-async'
 
 const ExamsPage: React.FC = () => {
 
@@ -20,10 +19,8 @@ const ExamsPage: React.FC = () => {
 
   return (
     <div className="exams-page-wrapper">
-      <Helmet>
         <title>{hasExamBanner?.title ?? ""}</title>
         <meta name='description' content={hasExamBanner?.seo_description ?? ""} />
-      </Helmet>
       <div className="exams-page">
         <HeroExams hasExamBanner={hasExamBanner} />
         <Exams hasExamCategories={hasExamCategories} />

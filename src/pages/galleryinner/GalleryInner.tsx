@@ -7,7 +7,6 @@ import { GalleryImagesInterface, GalleryImagesMedia } from '../../api/types/gall
 import Loader from '../../ui/Loader'
 import { Fancybox } from "@fancyapps/ui";
 import "@fancyapps/ui/dist/fancybox/fancybox.css";
-import { Helmet } from 'react-helmet-async'
 
 
 const GalleryInner: React.FC = () => {
@@ -63,10 +62,8 @@ const GalleryInner: React.FC = () => {
 
     return (
         <main className='gallery-inner-page-wrapper'>
-            <Helmet>
                 <title>{data?.title || slug || "Qalereya"}</title>
                 <meta name='description' content={data?.seo_description ?? ""} />
-            </Helmet>
             <div className="gallery-inner-page">
                 <article className="title-main">
                     <p>{data?.date}</p>

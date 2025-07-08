@@ -3,7 +3,6 @@ import '../../styles/page/about.scss'
 import ButtonComponent from '../../ui/ButtonComponent'
 import Confetti from 'react-confetti'
 import { useWindowSize } from '../../hooks/useWindowSize'
-import { Helmet } from 'react-helmet-async'
 
 const SubscribeSuccess: React.FC = () => {
 
@@ -11,9 +10,7 @@ const SubscribeSuccess: React.FC = () => {
 
     return (
         <div className='subscribtion-success-page'>
-            <Helmet>
-                <title>Təbriklər! Uğurla ödəniş edildi!</title>
-            </Helmet>
+            <title>Təbriklər! Uğurla ödəniş edildi!</title>
             <Confetti
                 width={width}
                 height={height}

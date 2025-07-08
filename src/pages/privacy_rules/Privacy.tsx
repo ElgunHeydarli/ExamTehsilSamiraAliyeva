@@ -4,7 +4,6 @@ import TitleComponent from '../../ui/TitleComponent'
 import useGetRequest from '../../api/customRequest';
 import { PrivacyResponseInterface } from '../../api/types/privacy';
 import Loader from '../../ui/Loader';
-import { Helmet } from 'react-helmet-async';
 
 const Privacy: React.FC = () => {
 
@@ -19,10 +18,8 @@ const Privacy: React.FC = () => {
 
     return (
         <main className='privacy-container-wrapper'>
-            <Helmet>
                 <title>{innerData?.data?.title}</title>
                 <meta name='description' content={innerData?.data?.seo_description ?? ""} />
-            </Helmet>
             {hasPrivacy ? (
                 <div className="privacy">
                     <TitleComponent

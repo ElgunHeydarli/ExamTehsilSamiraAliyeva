@@ -6,7 +6,6 @@ import { AnnouncementsInterface } from '../../api/types/announcements';
 import Loader from '../../ui/Loader';
 import { useApi } from '../../api/useApi';
 import HeroAnnouncement from './uitils/HeroAnnouncement';
-import { Helmet } from 'react-helmet-async';
 
 const AnnounceInner: React.FC = () => {
 
@@ -54,10 +53,8 @@ const AnnounceInner: React.FC = () => {
 
     return (
         <main className='announcement-inner-page-wrapper'>
-            <Helmet>
                 <title>{data?.title || slug || "Elanlar"}</title>
                 <meta name='description' content={data?.seo_description ?? ""} />
-            </Helmet>
             <div className="announcement-inner-page">
                 <HeroAnnouncement data={data as AnnouncementsInterface | null} />
                 <ContentInner data={data as AnnouncementsInterface | null} />

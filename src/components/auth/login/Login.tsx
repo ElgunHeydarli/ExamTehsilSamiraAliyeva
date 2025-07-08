@@ -6,7 +6,6 @@ import ButtonComponent from '../../../ui/ButtonComponent';
 import { RiEyeCloseFill } from "react-icons/ri";
 import { LoginDataType, useLoginFunctions } from './useLoginFunctions';
 import Loader from '../../../ui/Loader';
-import { Helmet } from 'react-helmet-async';
 
 const Login: React.FC = () => {
   const { handleLogin, loading } = useLoginFunctions();
@@ -15,12 +14,10 @@ const Login: React.FC = () => {
 
   return (
     <div className='login'>
-      <Helmet>
-        <title>Daxil ol - Təhsil</title>
-        <meta name="description" content="Tehsil platformasına daxil ol" />
-        <meta property="og:title" content="Daxil ol - Təhsil" />
-        <meta property="og:description" content="Tehsil platformasına daxil ol" />
-      </Helmet>
+      <title>Daxil ol - Təhsil</title>
+      <meta name="description" content="Tehsil platformasına daxil ol" />
+      <meta property="og:title" content="Daxil ol - Təhsil" />
+      <meta property="og:description" content="Tehsil platformasına daxil ol" />
       <form
         onSubmit={(e) => {
           e.preventDefault();

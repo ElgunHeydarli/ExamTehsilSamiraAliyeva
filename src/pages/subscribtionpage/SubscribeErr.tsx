@@ -1,15 +1,12 @@
 import React from 'react'
 import '../../styles/page/about.scss'
 import ButtonComponent from '../../ui/ButtonComponent'
-import { Helmet } from 'react-helmet-async'
 
 const SubscribeErr: React.FC = () => {
 
     return (
         <div className='subscribtion-error-page'>
-            <Helmet>
                 <title>Xəta baş verdi!</title>
-            </Helmet>
             <img src="/sssss.svg" alt="Error order" />
             <div className="texts">
                 <div className="top-texts">

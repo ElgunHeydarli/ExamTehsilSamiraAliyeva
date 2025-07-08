@@ -8,7 +8,6 @@ import ExamCategories from './uitils/ExamCategories'
 import { useExams } from '../../hooks/requests/useExams'
 import Loader from '../../ui/Loader'
 import { useQueryClient } from '@tanstack/react-query'
-import { Helmet } from 'react-helmet-async'
 
 const ExamsInner: React.FC = () => {
     const queryClient = useQueryClient();
@@ -41,10 +40,8 @@ const ExamsInner: React.FC = () => {
 
     return (
         <main className='exams-inner-page-wrapper'>
-            <Helmet>
                 <title>{finded?.title ?? ""}</title>
                 <meta name='description' content={finded?.seo_description ?? ""} />
-            </Helmet>
             <div className="exams-inner-page">
                 <HeroInner finded={finded} />
                 <ExamCategories finded={finded} />

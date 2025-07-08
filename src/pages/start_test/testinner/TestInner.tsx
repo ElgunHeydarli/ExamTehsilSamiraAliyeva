@@ -10,7 +10,6 @@ import { TestsCategoriesItems } from '../../../api/types/examinners/tests';
 import { LangType } from '../../testbanksinner/TestBanksInner';
 import Loader from '../../../ui/Loader';
 import { TestInnerInterface } from '../../../api/types/examinners/testInner';
-import { Helmet } from 'react-helmet-async';
 
 export type QuestionTypes = "aciq_tipli" | "normal";
 
@@ -229,10 +228,8 @@ const TestInner: React.FC = () => {
 
     return (
         <main className='test-inner-wrapper'>
-            <Helmet>
                 <title>{testSlug ?? ""}</title>
                 <meta name='description' content={firstSlug?.title ?? ""} /> 
-            </Helmet>
             <div className="test-inner">
                 <HeroTestInner
                     data={hasTestInner as TestInnerInterface}

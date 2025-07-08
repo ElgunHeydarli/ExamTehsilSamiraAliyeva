@@ -18,7 +18,6 @@ import { AuthProvider } from './hooks/useAuth.tsx';
 import ForgotPassword from './components/auth/login/uitils/ForgotPassword.tsx';
 import ChangePassword from './components/auth/login/uitils/ChangePassword.tsx';
 import ScrollToTop from './global/ScrollToTop.tsx';
-import { HelmetProvider } from "react-helmet-async"
 
 const client = new QueryClient({
   defaultOptions: {
@@ -33,7 +32,6 @@ createRoot(document.getElementById('root')!).render(
   <Provider store={store}>
     <QueryClientProvider client={client}>
       <BrowserRouter>
-          <HelmetProvider>
             <AuthProvider>
               <ScrollToTop>
                 <Header />
@@ -52,7 +50,6 @@ createRoot(document.getElementById('root')!).render(
                 <Footer />
               </ScrollToTop>
             </AuthProvider>
-          </HelmetProvider>
       </BrowserRouter>
     </QueryClientProvider>
   </Provider>

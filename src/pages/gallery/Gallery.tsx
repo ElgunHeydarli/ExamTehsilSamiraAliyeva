@@ -3,7 +3,6 @@ import "../../styles/page/gallery.scss"
 import TitleComponent from '../../ui/TitleComponent'
 import Videos from './uitils/Videos';
 import Images from './uitils/Images';
-import { Helmet } from 'react-helmet-async';
 
 interface RightNav {
     id: number;
@@ -40,9 +39,7 @@ const Gallery: React.FC = () => {
 
     return (
         <main className='gallery-page-wrapper'>
-            <Helmet>
                 <title>Qalereya</title>
-            </Helmet>
             <div className="gallery-page">
                 <div className="top-title-component">
                     <TitleComponent title='Qalereya' />

@@ -5,7 +5,6 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { useSelector } from 'react-redux'
 import { useExams } from '../../hooks/requests/useExams'
 import { LangType } from '../testbanksinner/TestBanksInner'
-import { Helmet } from 'react-helmet-async'
 
 const SubscribtionPage: React.FC = () => {
 
@@ -36,9 +35,7 @@ const SubscribtionPage: React.FC = () => {
 
     return (
         <main className='subs-page-wrapper'>
-            <Helmet>
                 <title>Abunəlik paketləri - {finded?.title ?? ""}</title>
-            </Helmet>
             <div className="subs-page">
                 <SubscribtionCard forPacketsSlug={slug ? slug : ""} />
             </div>
