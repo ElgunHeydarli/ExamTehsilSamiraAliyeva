@@ -7,16 +7,17 @@ import { useDispatch, useSelector } from 'react-redux'
 import { Menu, useNavbar } from '../../hooks/useNavbar'
 import { FaArrowRightLong } from "react-icons/fa6";
 import { Link, useLocation } from 'react-router-dom'
-import { setFalse } from '../../store/headerMenuSlice'
+import { setFalse, setToggle } from '../../store/headerMenuSlice'
 import { useMobile } from '../../hooks/useMobile'
-import { IoSearch, IoClose } from "react-icons/io5";
 import useGetRequest from '../../api/customRequest'
 import { HomeCategoriesInterface } from '../../api/types/home_categories'
 import Loader from '../../ui/Loader'
 import { useSiteSettings } from '../../hooks/requests/useSiteSettings'
+import { useAuth } from '../../hooks/useAuth'
 
 const Header: React.FC = () => {
     const lang = useSelector((state: any) => state.selectedLanguage.selectedLanguage) || "az";
+    const { isAuth, user } = useAuth();
 
     const location = useLocation();
 
@@ -99,19 +100,40 @@ const Header: React.FC = () => {
                 <div className="header">
                     <Left buttonRef={buttonRef} />
                     <Logo />
-                    {mobile && (
-                        searchModalMobile ? (
-                            <IoClose onClick={() => setSearchModalMobile(false)} className='search-icon' />
-                        ) : (
-                            <IoSearch onClick={() => setSearchModalMobile((prev) => !prev)} className='search-icon' />
-                        )
-                    )}
-                    <div ref={divRef} className={`search-wrapper ${searchModalMobile ? "active" : ""}`}>
+                    <div
+                        ref={divRef}
+                        className={`search-wrapper ${searchModalMobile ? "active" : ""}`}
+                        style={{
+                            transform: mobile ? "translateY(50px)" : ""
+                        }}
+                    >
                         <input type="text" placeholder='Axtarışe et' />
                     </div>
                     <Right />
-                    <div className={`toggle-menu ${toggle ? "active" : ""}`}>
-                        <div ref={menuRef} className={`menu ${toggle ? "active" : ""}`}>
+                    <div
+                        className={`toggle-menu ${toggle ? "active" : ""}`}
+                        style={{
+                            transform: mobile ? "translateY(50px)" : ""
+                        }}
+                    >
+                        <div
+                            ref={menuRef}
+                            className={`menu ${toggle ? "active" : ""}`}
+                        >
+                            <div className="our-cabinet">
+                                <Link
+                                    to='/kabinet/melumatlarim'
+                                    className="profile-button"
+                                    onClick={() => dispatch(setToggle())}
+                                >
+                                    <div className="profile-icon">
+                                        <img style={{ transform: "scale(0.8)" }} src="/profile.svg" alt="" />
+                                    </div>
+                                    <h3>
+                                        {isAuth ? user?.name : "Şəxsi Kabinet"}
+                                    </h3>
+                                </Link>
+                            </div>
                             {dataLoading ? (
                                 <Loader />
                             ) : (

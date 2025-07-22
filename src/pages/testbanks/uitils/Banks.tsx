@@ -41,7 +41,7 @@ const Banks: React.FC = () => {
 
   return (
     <section className='banks-grid'>
-      <p>{lastPage * 12} Kitab</p>
+      <p>{lessons?.length} Kitab</p>
       <div className="grid">
         {lessons?.map((data: LessonsAllInterface) => (
           <TestBankCard data={data} key={data?.id} />

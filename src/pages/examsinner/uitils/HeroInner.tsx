@@ -76,7 +76,7 @@ const HeroInner: React.FC<Props> = ({ finded }) => {
                                     // get packets
                                     navigate('/abunelik-paketleri')
                                 } else {
-                                    // console.log("bas bayra get qeydiyyatdan kec sora gelersen!");
+                                    // console.log("get qeydiyyatdan kec sora gelersen!");
                                     // qeydiyyat
                                     navigate('/daxil-ol');
                                 }

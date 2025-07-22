@@ -246,7 +246,7 @@
       background-color: white;
       border-radius: 4px;
       padding: 12px;
-      box-shadow: 0px 0px 5px 0px rgba(0, 0, 0, 0.10);
+      box-shadow: 0px 0px 5px 0px rgba(0, 0, 0, 0.1);
       pointer-events: none;
       transition: 200ms ease;
       transform: translateY(-20px);
@@ -258,7 +258,7 @@
         border-radius: 100px;
         border: 2px solid #cecece50;
         padding: 18px 24px;
-        font-family: "Inter", sans-serif;
+        font-family: 'Inter', sans-serif;
         font-size: 16px;
         font-weight: 500;
         &:focus {
@@ -280,6 +280,7 @@
       backdrop-filter: blur(4px);
       top: 165px;
       min-height: 0;
+      height: 0;
       padding: 0;
       pointer-events: none;
       transition: 0.4s ease;
@@ -375,6 +376,43 @@
             }
           }
         }
+        .our-cabinet {
+          width: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          .profile-button {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 12px;
+            .profile-icon {
+              border-radius: 100px;
+              background-color: $colorBlue;
+              min-width: 36px;
+              width: 36px;
+              height: 36px;
+              min-height: 36px;
+              @include flex();
+              overflow: hidden;
+              img {
+                width: 100%;
+                height: 100%;
+                object-fit: scale-down;
+              }
+            }
+            h3 {
+              color: #407df2;
+              font-weight: 600;
+              font-size: 12px;
+            }
+            &:hover {
+              h3 {
+                color: $colorBlueHover;
+              }
+            }
+          }
+        }
         &.active {
           height: calc(100vh - 165px);
           pointer-events: all;
@@ -383,6 +421,7 @@
       &.active {
         pointer-events: all;
         min-height: calc(100vh - 165px);
+        height: calc(100vh - 165px);
         transform: translateY(0);
       }
     }

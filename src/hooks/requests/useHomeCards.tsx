@@ -1,5 +1,7 @@
+import { Swiper, SwiperSlide } from "swiper/react";
 import useGetRequest from "../../api/customRequest";
 import { HomeCardsInterface } from "../../api/types/home_cards";
+import { Autoplay } from "swiper/modules";
 
 export interface CardsType {
     id: number;
@@ -36,35 +38,107 @@ export const useHomeCards = () => {
         {
             id: 1,
             title: "Mühüm keçidlər",
-            component: <div className='card-one'>
-                {hasDataCardOne?.map((data: HomeCardsInterface) => (
-                    <div key={data?.id} className='wrapper-icon'>
-                        <img src={data?.image} alt={data?.image} />
-                    </div>
-                ))}
-            </div>
+            component:
+                <div className='card-one'>
+                    <Swiper
+                        speed={2000}
+                        autoplay={{
+                            delay: 1000,
+                        }}
+                        modules={[Autoplay]}
+                        spaceBetween={24}
+                        breakpoints={{
+                            968: {
+                                slidesPerView: 4,
+                            },
+                            568: {
+                                slidesPerView: 3,
+                            },
+                            368: {
+                                slidesPerView: 2,
+                            },
+                            268: {
+                                slidesPerView: 1,
+                            },
+                        }}
+                    >
+                        {hasDataCardOne?.map((data: HomeCardsInterface) => (
+                            <SwiperSlide style={{ cursor: "pointer" }} key={data?.id} onClick={() => window.location.href = data.url}>
+                                <img src={data?.image} alt={data?.image} />
+                            </SwiperSlide>
+                        ))}
+                    </Swiper>
+                </div>
         },
         {
             id: 2,
             title: "Təhsil regionları",
-            component: <div className='card-two'>
-                {hasDataCardTwo?.map((data: HomeCardsInterface) => (
-                    <div key={data?.id} className='wrapper-icon'>
-                        <img src={data?.image} alt={data?.image} />
-                    </div>
-                ))}
-            </div>
+            component:
+                <div className='card-two'>
+                    <Swiper
+                        speed={2000}
+                        autoplay={{
+                            delay: 1000,
+                        }}
+                        modules={[Autoplay]}
+                        spaceBetween={24}
+                        breakpoints={{
+                            968: {
+                                slidesPerView: 4,
+                            },
+                            568: {
+                                slidesPerView: 3,
+                            },
+                            368: {
+                                slidesPerView: 2,
+                            },
+                            268: {
+                                slidesPerView: 1,
+                            },
+                        }}
+                    >
+                        {hasDataCardTwo?.map((data: HomeCardsInterface) => (
+                            <SwiperSlide style={{ cursor: "pointer" }} key={data?.id} onClick={() => window.location.href = data.url}>
+                                <img src={data?.image} alt={data?.image} />
+                            </SwiperSlide>
+                        ))}
+                    </Swiper>
+                </div>
         },
         {
             id: 3,
             title: "Partnyorlar",
-            component: <div className="partners">
-                {hasDataCardThree?.map((data: HomeCardsInterface) => (
-                    <div key={data?.id} className='wrapper-icon'>
-                        <img src={data?.image} alt={data?.image} />
-                    </div>
-                ))}
-            </div>
+            component:
+                <div className="partners">
+                    <Swiper
+                        speed={2000}
+                        autoplay={{
+                            delay: 1000,
+                        }}
+                        modules={[Autoplay]}
+                        spaceBetween={24}
+                        breakpoints={{
+                            968: {
+                                slidesPerView: 4,
+                            },
+                            568: {
+                                slidesPerView: 3,
+                            },
+                            368: {
+                                slidesPerView: 2,
+                            },
+                            268: {
+                                slidesPerView: 1,
+                            },
+                        }}
+                    >
+                        {hasDataCardThree?.map((data: HomeCardsInterface) => (
+                            <SwiperSlide style={{ cursor: "pointer" }} key={data?.id} onClick={() => window.location.href = data.url}>
+                                <img src={data?.image} alt={data?.image} />
+                            </SwiperSlide>
+                        ))}
+                    </Swiper>
+                </div>
         },
     ]
 

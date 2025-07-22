@@ -25,9 +25,12 @@ const Announcements: React.FC = () => {
 
     return (
         <main className='announcement-page-wrapper'>
-                <title>Elanlar</title>
+            <title>Elanlar</title>
             <div className="announcement-page">
-                <TitleComponent mutation title='Elanlar' />
+                <TitleComponent
+                    mutation
+                    title='Elanlar'
+                />
                 <div className="grid-announcements">
                     {ann?.map((an: AnnouncementsInterface) => (
                         <AnnouncementCard customStyle={{ backgroundColor: "#F5F5F5" }} key={an?.id} data={an} />

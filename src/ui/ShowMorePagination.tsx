@@ -18,7 +18,6 @@ const ShowMorePagination: React.FC<Props> = ({
     setNext,
     next
 }) => {
-
     const handleMore = () => {
         setNext((prev) => prev + counterValue);
     }

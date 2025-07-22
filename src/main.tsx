@@ -18,6 +18,7 @@ import { AuthProvider } from './hooks/useAuth.tsx';
 import ForgotPassword from './components/auth/login/uitils/ForgotPassword.tsx';
 import ChangePassword from './components/auth/login/uitils/ChangePassword.tsx';
 import ScrollToTop from './global/ScrollToTop.tsx';
+import Whatsapp from './pages/start_test/ui/Whatsapp.tsx';
 
 const client = new QueryClient({
   defaultOptions: {
@@ -34,6 +35,7 @@ createRoot(document.getElementById('root')!).render(
       <BrowserRouter>
             <AuthProvider>
               <ScrollToTop>
+                <Whatsapp />
                 <Header />
                 <DelayedModal />
                 <ToastContainer style={{ zIndex: 10000000 }} autoClose={1500} />

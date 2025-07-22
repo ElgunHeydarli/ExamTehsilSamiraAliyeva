@@ -45,7 +45,7 @@ const StartTestModal: React.FC<Props> = ({ duration, testSlug, altSlug }) => {
                     <Loader />
                 ) : (
                     <React.Fragment>
-                        <IoCloseSharp className='close-icon' onClick={() => setModal(false)} />
+                        <IoCloseSharp className='close-icon' onClick={() => dispatch(setModal(false))} />
                         <div className="title-content">
                             <h3>Müddət növünü seçin</h3>
                             <p>Lorem Ipsumis simply dummy text of the printing and typesetting industry.</p>

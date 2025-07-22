@@ -313,6 +313,33 @@ $paragraph: 14px;
 }
 
 @media only screen and (max-width: 968px) {
+  .gallery-inner-page-wrapper .gallery-inner-page .inner-images .image, .gallery-inner-page-wrapper .gallery-inner-page .inner-images .video, .gallery-inner-page-wrapper .gallery-inner-page .inner-videos .image, .gallery-inner-page-wrapper .gallery-inner-page .inner-videos .video {
+    height: auto !important;
+  }
+  .gallery-inner-page-wrapper .gallery-inner-page .inner-images, .gallery-inner-page-wrapper .gallery-inner-page .inner-videos {
+    padding: 12px !important;
+  }
+  .test-banks-inner-wrapper .test-banks-inner .about-for-book .description-testbankinner p {
+    margin: unset !important;
+  }
+  .exam-category-inner-page-wrapper .exam-category-inner-page .main-contents-wrapper .content .topic .container-for-content_video, .exam-category-inner-page-wrapper .exam-category-inner-page .main-contents-wrapper .content .videolessons .container-for-content_video, .exam-category-inner-page-wrapper .exam-category-inner-page .main-contents-wrapper .content .tests .container-for-content_video, .exam-category-inner-page-wrapper .exam-category-inner-page .main-contents-wrapper .content .QuestionsExam .container-for-content_video, .exam-category-inner-page-wrapper .exam-category-inner-page .main-contents-wrapper .content .interview-preparations .container-for-content_video {
+    flex-direction: column;
+  }
+  .exam-category-inner-page-wrapper .exam-category-inner-page .main-contents-wrapper .content .tests .right-test-content {
+    grid-template-columns: repeat(1, 1fr);
+  }
+  .exam-category-inner-page-wrapper .exam-category-inner-page .main-contents-wrapper .content .topic, .exam-category-inner-page-wrapper .exam-category-inner-page .main-contents-wrapper .content .videolessons, .exam-category-inner-page-wrapper .exam-category-inner-page .main-contents-wrapper .content .tests, .exam-category-inner-page-wrapper .exam-category-inner-page .main-contents-wrapper .content .QuestionsExam, .exam-category-inner-page-wrapper .exam-category-inner-page .main-contents-wrapper .content .interview-preparations {
+    padding: 24px;
+  }
+  .exam-category-inner-page-wrapper .exam-category-inner-page .main-contents-wrapper .content .QuestionsExam h2 {
+    font-size: 18px;
+  }
+  .exam-category-inner-page-wrapper .exam-category-inner-page .main-contents-wrapper .content .topic .top-title-main .content-name, .exam-category-inner-page-wrapper .exam-category-inner-page .main-contents-wrapper .content .videolessons .top-title-main .content-name, .exam-category-inner-page-wrapper .exam-category-inner-page .main-contents-wrapper .content .tests .top-title-main .content-name, .exam-category-inner-page-wrapper .exam-category-inner-page .main-contents-wrapper .content .QuestionsExam .top-title-main .content-name, .exam-category-inner-page-wrapper .exam-category-inner-page .main-contents-wrapper .content .interview-preparations .top-title-main .content-name {
+    font-size: 18px;
+  }
+  .exams-page-wrapper .exams-page .exam-bottom-section .left-title-content .buttons-content {
+    flex-direction: column;
+  }
   .test-banks-wrapper .test-banks .banks-grid .grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 12px;
@@ -325,14 +352,12 @@ $paragraph: 14px;
     width: 100%;
   }
   :root .announcement-card .image-announcement {
-    width: 100%;
+    display: none !important;
   }
   .home .announcements-wrapper::after {
     display: none;
   }
-  :root .announcement-card .image-announcement img {
-    width: 100%;
-  }
+  
   .dashboard-page-wrapper .dashboard .right-content .my-test-results .grid-tests .test-item {
     flex-direction: column;
     gap: 28px;
