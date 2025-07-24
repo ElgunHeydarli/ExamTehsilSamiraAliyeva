@@ -6,7 +6,6 @@ import useGetRequest from '../../api/customRequest';
 import { SocialLinksInterface, SocialLinksResponse } from '../../api/types/socialLinks';
 
 const Footer: React.FC = () => {
-
     const { innerData } = useGetRequest<SocialLinksResponse>('social-links', 'social_links_key');
     const hasData = innerData && innerData?.data && innerData?.data?.length > 0 ? innerData?.data : []; 
     

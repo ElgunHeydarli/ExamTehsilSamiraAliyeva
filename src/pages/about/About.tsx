@@ -7,8 +7,10 @@ import OnlineLessonsCard from './uitils/OnlineLessonsCard'
 import useGetRequest from '../../api/customRequest'
 import { AboutDataResponseInterface } from '../../api/types/about'
 import Loader from '../../ui/Loader'
+import { useTranslate } from '../../hooks/useTranslationContext'
 
 const About: React.FC = () => {
+    const { t } = useTranslate();
     const { innerData, dataLoading } = useGetRequest<AboutDataResponseInterface>('about', 'about_data_key');
     const hasData = innerData && innerData?.data ? innerData?.data : null;
 
@@ -45,7 +47,7 @@ const About: React.FC = () => {
                                 </div>
                                 <ButtonComponent
                                     style={{ flexDirection: "row-reverse" }}
-                                    title='Yüklə'
+                                    title={t("yukle")}
                                     icon='/doün.svg'
                                     isButton
                                     onClickFunc={handleDownloadPdf}

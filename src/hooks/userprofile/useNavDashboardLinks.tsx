@@ -2,6 +2,7 @@ import MyInformations from "../../components/auth/dashboard/components/myInforma
 import MySubscribtions from "../../components/auth/dashboard/components/myInformations/MySubscribtions";
 import MyTestResults from "../../components/auth/dashboard/components/myInformations/MyTestResults";
 import Notifications from "../../components/auth/dashboard/components/myInformations/Notifications";
+import { useTranslate } from "../useTranslationContext";
 
 export interface NavDashboardInterface {
     id: number;
@@ -13,10 +14,11 @@ export interface NavDashboardInterface {
 }
 
 export const useNavDashboardLinks = () => {
+    const { t } = useTranslate();
     const NavDashboardLinks: NavDashboardInterface[] = [
         {
             id: 1,
-            title: "Məlumatlarım",
+            title: t("melumatlarim"),
             route: "/kabinet/melumatlarim",
             icon: "/iconactive.svg",
             iconActive: "/iconactive1.svg",
@@ -24,7 +26,7 @@ export const useNavDashboardLinks = () => {
         },
         {
             id: 2,
-            title: "Abunəliklər",
+            title: t("abuneliklerim"),
             route: "/kabinet/abunelikler",
             icon: "/icon22.svg",
             iconActive: "/iconactive2.svg",
@@ -32,7 +34,7 @@ export const useNavDashboardLinks = () => {
         },
         {
             id: 3,
-            title: "Test nəticələrim",
+            title: t("test_neticelerim"),
             route: "/kabinet/test-neticelerim",
             icon: "/testnormal.svg",
             iconActive: "/test.svg",
@@ -40,7 +42,7 @@ export const useNavDashboardLinks = () => {
         },
         {
             id: 4,
-            title: "Bildirişlər",
+            title: t("bildirisler"),
             route: "/kabinet/bildirisler",
             icon: "/notif.svg",
             iconActive: "/notifactive.svg",

@@ -8,8 +8,10 @@ import Loader from '../../../ui/Loader'
 import { LessonsAllInterface } from '../../../api/types/lessons_all'
 import { useDispatch } from 'react-redux'
 import { setWpNumber } from '../../../store/wpNumberSlice'
+import { useTranslate } from '../../../hooks/useTranslationContext'
 
 const TestBanks: React.FC = () => {
+    const { t } = useTranslate();
     // get all text books for homepage
     const {
         innerData,
@@ -37,10 +39,10 @@ const TestBanks: React.FC = () => {
             <div className="test-banks-home">
                 <div className="left-title">
                     <div className="top-title">
-                        <TitleComponent title='Dərsliklər və test bankları' />
-                        <p>Lorem Ipsumis simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text</p>
+                        <TitleComponent title={t("derslik_ve_test_banklari")} />
+                        <p>{t("derslik_ve_test_banklari_text")}</p>
                     </div>
-                    <ButtonComponent title='Hamısına bax' href='/derslikler-ve-test-banklari' />
+                    <ButtonComponent title={t("hamisina_bax")} href='/derslikler-ve-test-banklari' />
                 </div>
                 <div className="right-grid">
                     {hasData?.map((data: LessonsAllInterface, i: number) => (

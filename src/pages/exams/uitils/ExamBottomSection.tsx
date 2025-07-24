@@ -2,13 +2,16 @@ import React from 'react'
 import ButtonComponent from '../../../ui/ButtonComponent'
 import { ExamBannerInterface } from '../../../api/types/exams'
 import Loader from '../../../ui/Loader';
+import { useTranslate } from '../../../hooks/useTranslationContext';
 
 interface Props {
     hasExamBanner: ExamBannerInterface | null;
 }
 
 const ExamBottomSection: React.FC<Props> = ({ hasExamBanner }) => {
-    if (!hasExamBanner) return <Loader />
+    const { t, loading } = useTranslate();
+
+    if (!hasExamBanner || loading) return <Loader />
 
     return (
         <section className='exam-bottom-section'>
@@ -19,13 +22,13 @@ const ExamBottomSection: React.FC<Props> = ({ hasExamBanner }) => {
                         style={{ backgroundColor: "#FFFFFF" }}
                         pStyle={{ color: "#407DF2" }}
                         href='/qeydiyyat'
-                        title='Qeydiyyat'
+                        title={t("qeydiyyat")}
                     />
                     <ButtonComponent
                         style={{ border: "1px solid #FFFFFF" }}
                         pStyle={{ color: "#FFFFFF" }}
                         href='/daxil-ol'
-                        title='Daxil ol'
+                        title={t("daxil_ol")}
                     />
                 </div>
             </div>

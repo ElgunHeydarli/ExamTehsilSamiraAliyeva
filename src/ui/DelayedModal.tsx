@@ -1,7 +1,11 @@
-import React, { ChangeEvent, FormEvent } from 'react'
-import "../styles/global.scss"
+import React, { ChangeEvent, FormEvent } from "react";
+import "../styles/global.scss";
 import { MdClose } from "react-icons/md";
-import { DelayedModalData, useSendDelayedModal } from '../hooks/postRequests/useSendDelayedModal';
+import {
+  DelayedModalData,
+  useSendDelayedModal,
+} from "../hooks/postRequests/useSendDelayedModal";
+import { useTranslate } from "../hooks/useTranslationContext";
 
 export interface Rate {
   id: number;
@@ -19,10 +23,11 @@ export const RateData: Rate[] = [
 ];
 
 const DelayedModal: React.FC = () => {
-
+  const { t } = useTranslate();
   const { handleSubmit, loadingForm } = useSendDelayedModal();
 
-  const [showDelayedModal, setShowDelayedModal] = React.useState<boolean>(false);
+  const [showDelayedModal, setShowDelayedModal] =
+    React.useState<boolean>(false);
   const [selectedRate, setSelectedRate] = React.useState<number | null>(null);
   const [hoveredRate, setHoveredRate] = React.useState<number | null>(null);
 
@@ -33,7 +38,7 @@ const DelayedModal: React.FC = () => {
       const timeout = setTimeout(() => {
         setShowDelayedModal(true);
         sessionStorage.setItem("delayed", "true");
-      }, 50000)
+      }, 50000);
 
       return () => clearTimeout(timeout);
     }
@@ -44,15 +49,21 @@ const DelayedModal: React.FC = () => {
   };
 
   // send data
-  const [data, setData] = React.useState<DelayedModalData>({ note: "", rating: "" });
+  const [data, setData] = React.useState<DelayedModalData>({
+    note: "",
+    rating: "",
+  });
 
   return (
     <section className={`delayed-modal ${showDelayedModal ? "active" : ""}`}>
       <div className="close-area">
-        <MdClose className='close-icon-mini' onClick={() => setShowDelayedModal(false)} />
+        <MdClose
+          className="close-icon-mini"
+          onClick={() => setShowDelayedModal(false)}
+        />
       </div>
       <form
-        acceptCharset='UTF-8'
+        acceptCharset="UTF-8"
         className="content-modal"
         onSubmit={(e: FormEvent<HTMLFormElement>) => {
           e.preventDefault();
@@ -63,8 +74,8 @@ const DelayedModal: React.FC = () => {
         }}
       >
         <div className="top-title-modal">
-          <h2>Saytı bəyənirsiniz?</h2>
-          <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
+          <h2>{t("sayti_beyenirsiniz")}</h2>
+          <p>{t("sayti_beyenirsiniz_text")}</p>
         </div>
         <div className="rate">
           {RateData.map((rate) => (
@@ -76,25 +87,33 @@ const DelayedModal: React.FC = () => {
               style={{ cursor: "pointer" }}
               onClick={() => {
                 handleRateClick(rate.id);
-                setData((prevData) => ({ ...prevData, rating: String(rate.id) }))
+                setData((prevData) => ({
+                  ...prevData,
+                  rating: String(rate.id),
+                }));
               }}
             >
-              <img src={rate.id <= Math.max(hoveredRate ?? 0, selectedRate ?? 0) ? rate.iconFill : rate.icon} alt="star" />
+              <img
+                src={
+                  rate.id <= Math.max(hoveredRate ?? 0, selectedRate ?? 0)
+                    ? rate.iconFill
+                    : rate.icon
+                }
+                alt="star"
+              />
             </div>
           ))}
         </div>
         <textarea
           name="note"
-          placeholder='Qeyd'
+          placeholder={t("qeyd")}
           value={data.note}
-          onChange={(e: ChangeEvent<HTMLTextAreaElement>) => setData((prevData) => ({ ...prevData, note: e.target.value }))}
+          onChange={(e: ChangeEvent<HTMLTextAreaElement>) =>
+            setData((prevData) => ({ ...prevData, note: e.target.value }))
+          }
         />
-        <button type='submit' className='submit-btn'>
-          {loadingForm ? (
-            "Sorğunuz göndərilir..."
-          ) : (
-            "Göndər"
-          )}
+        <button type="submit" className="submit-btn">
+          {loadingForm ? t("sorgunuz_gonderilir") : t("gonder_button_basligi")}
         </button>
       </form>
     </section>

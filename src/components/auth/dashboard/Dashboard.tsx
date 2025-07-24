@@ -2,9 +2,10 @@ import React from 'react'
 import "../../../styles/components/auth.scss"
 import { NavLink } from 'react-router-dom';
 import { useAuth } from '../../../hooks/useAuth'; import { NavDashboardInterface, useNavDashboardLinks } from '../../../hooks/userprofile/useNavDashboardLinks';
+import { useTranslate } from '../../../hooks/useTranslationContext';
 
 const Dashboard: React.FC = () => {
-
+    const { t } = useTranslate();
     const { NavDashboardLinks } = useNavDashboardLinks();
     const { logout, load, user } = useAuth();
 
@@ -20,7 +21,7 @@ const Dashboard: React.FC = () => {
 
     return (
         <main className='dashboard-page-wrapper'>
-            <title>Şəxsi kabinet</title>
+            <title>{t("sexsi_kabinet")}</title>
             <div className="dashboard">
                 <div className="left-aside">
                     <div className="top-username">
@@ -50,7 +51,7 @@ const Dashboard: React.FC = () => {
                             className='exit-button'
                         >
                             {!load && <img src="/exit.svg" alt="Exit" />}
-                            <p>{load ? "Zəhmət olmasa gözləyin..." : "Çıxış"}</p>
+                            <p>{load ? t("zehmet_olmasa_gozleyin") : t("cixis")}</p>
                         </button>
                     </nav>
                 </div>

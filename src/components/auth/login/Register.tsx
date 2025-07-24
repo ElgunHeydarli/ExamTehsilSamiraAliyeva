@@ -6,12 +6,12 @@ import ButtonComponent from '../../../ui/ButtonComponent';
 import { RiEyeCloseFill } from "react-icons/ri";
 import { RegisterDataType, useLoginFunctions } from './useLoginFunctions';
 import Loader from '../../../ui/Loader';
+import { useTranslate } from '../../../hooks/useTranslationContext';
 
 const Register: React.FC = () => {
+  const { t } = useTranslate();
   const [show, setShow] = React.useState<boolean>(false);
-
   const [data, setData] = React.useState<RegisterDataType>({ email: "", name: "", password: "", phone: "" });
-
   const { handleRegister, loading } = useLoginFunctions();
 
   return (
@@ -35,8 +35,8 @@ const Register: React.FC = () => {
         </div>
         <div className="form-container">
           <div className="title-content">
-            <h1>Xoş gəldiniz!</h1>
-            <p>Hesabınıza daxil olun və qeydiyyatdan keçin.</p>
+            <h1>{t("xos_geldiniz")}</h1>
+            <p>{t("hesabiniza_daxil_olun_veya_qeydiyyatdan_kecin")}</p>
           </div>
           <div className="content">
             <div className="input-container">
@@ -102,7 +102,7 @@ const Register: React.FC = () => {
               )}
             </div>
             <div className="message">
-              <p>Hesabın var? <Link to="/daxil-ol" className='linked'>Daxil ol</Link></p>
+              <p>Hesabın var? <Link to="/daxil-ol" className='linked'>{t("daxil_ol")}</Link></p>
             </div>
           </div>
         </div>

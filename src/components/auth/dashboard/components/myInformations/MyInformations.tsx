@@ -6,6 +6,7 @@ import ChangeEmail from './ChangeEmail';
 import ChangePassword from './ChangePassword';
 import { useInformations } from '../../../../../hooks/userprofile/useInformations';
 import { useFieldUpdate } from '../../../../../hooks/userprofile/useFieldUpdate';
+import { useTranslate } from '../../../../../hooks/useTranslationContext';
 const MyInformations: React.FC = () => {
 
     const { user } = useAuth();
@@ -31,6 +32,7 @@ const MyInformations: React.FC = () => {
         setOtp,
         otp
     } = useInformations();
+    const { t } = useTranslate();
 
     return (
         <div className='my-informations'>
@@ -78,7 +80,7 @@ const MyInformations: React.FC = () => {
                             className='checkedbtn'
                         >
                             {loading[1] ? (
-                                "Zəhmət olmasa gözləyin..."
+                                t("zehmet_olmasa_gozleyin")
                             ) : (
                                 "Məlumatı yenilə"
                             )}
@@ -110,7 +112,7 @@ const MyInformations: React.FC = () => {
                             className='checkedbtn'
                             onClick={() => handleFieldUpdate("phone", data.phone, 3)}
                         >
-                            {loading[3] ? "Zəhmət olmasa gözləyin..." : "Məlumatı yenilə"}
+                            {loading[3] ? t("zehmet_olmasa_gozleyin") : "Məlumatı yenilə"}
                         </button>)}
                 </div>
                 {/* 4 */}

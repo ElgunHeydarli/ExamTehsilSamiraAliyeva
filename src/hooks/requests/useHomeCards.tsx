@@ -2,6 +2,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import useGetRequest from "../../api/customRequest";
 import { HomeCardsInterface } from "../../api/types/home_cards";
 import { Autoplay } from "swiper/modules";
+import { useTranslate } from "../useTranslationContext";
 
 export interface CardsType {
     id: number;
@@ -15,6 +16,7 @@ export type CardOneType = {
 }
 
 export const useHomeCards = () => {
+    const { t } = useTranslate();
 
     const {
         innerData: importantLinks,
@@ -37,7 +39,7 @@ export const useHomeCards = () => {
     const Cards: CardsType[] = [
         {
             id: 1,
-            title: "Mühüm keçidlər",
+            title: t("muhum_kecidler"),
             component:
                 <div className='card-one'>
                     <Swiper
@@ -72,7 +74,7 @@ export const useHomeCards = () => {
         },
         {
             id: 2,
-            title: "Təhsil regionları",
+            title: t("tehsil_regionlari"),
             component:
                 <div className='card-two'>
                     <Swiper
@@ -107,7 +109,7 @@ export const useHomeCards = () => {
         },
         {
             id: 3,
-            title: "Partnyorlar",
+            title: t("partnyorlar"),
             component:
                 <div className="partners">
                     <Swiper

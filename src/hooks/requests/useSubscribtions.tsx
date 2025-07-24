@@ -12,7 +12,6 @@ export interface SendedOrderDataInterface {
 }
 
 export const useSubscribtions = () => {
-
     const { showError, showServerErrorMsg, showServerSuccessMsg } = useToastMessage();
 
     const { innerData: SubscribtionsData, dataLoading: SubscribtionsDataLoading } =

@@ -1,27 +1,35 @@
-import React from 'react'
-import TitleComponent from '../../../../../ui/TitleComponent'
-import ButtonComponent from '../../../../../ui/ButtonComponent';
-import { useSubscribtions } from '../../../../../hooks/requests/useSubscribtions';
-import Loader from '../../../../../ui/Loader';
-import { SubscribeInterface } from '../../../../../api/types/subscribtions';
-import NoDataMessage from '../../../../../ui/NoDataMessage';
-import { useSelector } from 'react-redux';
+import React from "react";
+import TitleComponent from "../../../../../ui/TitleComponent";
+import ButtonComponent from "../../../../../ui/ButtonComponent";
+import { useSubscribtions } from "../../../../../hooks/requests/useSubscribtions";
+import Loader from "../../../../../ui/Loader";
+import { SubscribeInterface } from "../../../../../api/types/subscribtions";
+import NoDataMessage from "../../../../../ui/NoDataMessage";
+import { useSelector } from "react-redux";
+import { useTranslate } from "../../../../../hooks/useTranslationContext";
 
 const MySubscribtions: React.FC = () => {
-
+  const { t } = useTranslate();
   const { SubscribtionsDataLoading, hasSubscribtions } = useSubscribtions();
 
-  const lang = useSelector((state: any) => state.selectedLanguage.selectedLanguage);
+  const lang = useSelector(
+    (state: any) => state.selectedLanguage.selectedLanguage
+  );
 
-  if (SubscribtionsDataLoading) return <Loader />
+  if (SubscribtionsDataLoading) return <Loader />;
 
   return (
-    <div className='my-subscribtions'>
-      <TitleComponent title='Abunəliklərim' customStyle={{ fontSize: "20px" }} />
-      <div className={`subs-grid ${hasSubscribtions?.length === 0 && "no-data"}`}>
+    <div className="my-subscribtions">
+      <TitleComponent
+        title={t("abuneliklerim")}
+        customStyle={{ fontSize: "20px" }}
+      />
+      <div
+        className={`subs-grid ${hasSubscribtions?.length === 0 && "no-data"}`}
+      >
         {hasSubscribtions?.length > 0 ? (
           hasSubscribtions?.map((data: SubscribeInterface) => (
-            <div key={data?.id} className='sub-item'>
+            <div key={data?.id} className="sub-item">
               <div className="left-description">
                 <div className="top-title">
                   <div className="package-name">
@@ -40,12 +48,14 @@ const MySubscribtions: React.FC = () => {
                   </div>
                 ) : (
                   <>
-                    <p>Premium { } aylıq paketinizin istifadə müddəti bitdi</p>
+                    <p>Premium {} aylıq paketinizin istifadə müddəti bitdi</p>
                     <ButtonComponent
-                      title='Yenidən abunə ol'
+                      title="Yenidən abunə ol"
                       pStyle={{ color: "#FFFFFF" }}
-                      icon='/righticoning.svg'
-                      href={`/imtahanlar/${lang}/${data?.slug[lang as keyof typeof data.slug]}/abunelik-paketleri`}
+                      icon="/righticoning.svg"
+                      href={`/imtahanlar/${lang}/${
+                        data?.slug[lang as keyof typeof data.slug]
+                      }/abunelik-paketleri`}
                     />
                   </>
                 )}
@@ -55,9 +65,9 @@ const MySubscribtions: React.FC = () => {
         ) : (
           <NoDataMessage message="Hələ ki, aktiv abunəliyiniz yoxdur." />
         )}
-      </div >
-    </div >
-  )
-}
+      </div>
+    </div>
+  );
+};
 
-export default MySubscribtions
+export default MySubscribtions;

@@ -1,4 +1,4 @@
-@use '../mix.scss' as *;
+@use "../mix.scss" as *;
 
 .exams-page-wrapper {
   width: 100%;
@@ -321,13 +321,13 @@
             display: flex;
             padding: 2px 0;
             align-items: center;
-            justify-content: flex-end;
+            justify-content: space-between;
             gap: 12px;
             cursor: pointer;
             background-color: transparent;
             position: relative;
             &::after {
-              content: '';
+              content: "";
               width: 0;
               position: absolute;
               left: 0;
@@ -342,8 +342,10 @@
               font-weight: 500;
               offset-inline-start: 16px;
               line-height: 24px;
-              text-align: end;
+              text-align: start;
               transition: 300ms ease;
+              max-width: 450px;
+              width: 100%;
             }
             .right-inner-icon-wrapper {
               min-width: 20px;
@@ -702,7 +704,7 @@
                 line-clamp: 1;
                 &::after {
                   transition: 300ms ease;
-                  content: '';
+                  content: "";
                   width: 0;
                   transform: translateX(-5rem);
                   height: 100%;
@@ -717,7 +719,7 @@
                 &.active-category {
                   cursor: default;
                   &::after {
-                    content: '';
+                    content: "";
                     pointer-events: all;
                     transition: 300ms ease;
                     transform: translateX(0);
@@ -1587,7 +1589,7 @@
               z-index: 1;
               font-size: 16px;
               &::after {
-                content: '';
+                content: "";
                 transform: translateX(1rem);
                 will-change: contents;
                 width: 0;

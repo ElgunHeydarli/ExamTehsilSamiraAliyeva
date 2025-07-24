@@ -48,7 +48,7 @@ const Services: React.FC = () => {
                                 </div>
                             </div>
                             <div className="right-area">
-                                <p>{data?.subtitle}</p>
+                                <p>{data?.subtitle}</p>n
                                 <Link to={`/xidmetler/${lang}/${data?.slug[lang as keyof typeof data.slug]}`} className="show-more-button-custom">
                                     <span>Daha ətraflı</span>
                                     <img src="/arr.svg" alt="arrow" />

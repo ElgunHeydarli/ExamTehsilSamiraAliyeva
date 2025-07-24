@@ -4,9 +4,10 @@ import { NavbarFlags, useNavbar } from '../../../hooks/useNavbar'
 import { useDispatch, useSelector } from 'react-redux';
 import { setSelectedLanguage } from '../../../store/languageSlice';
 import { useAuth } from '../../../hooks/useAuth';
+import { useTranslate } from '../../../hooks/useTranslationContext';
 
 const Right: React.FC = () => {
-
+    const { t } = useTranslate();
     const { isAuth, user } = useAuth();
     // const match1 = useMatch("/imtahanlar/kateqoriyalar/:lang/:slug/teste-basla/:testSlug/suallar");
     // const match2 = useMatch("/imtahanlar/kateqoriyalar/:lang/:slug/teste-basla/:testSlug");
@@ -51,7 +52,7 @@ const Right: React.FC = () => {
                     <img style={{ transform: "scale(0.8)" }} src="/profile.svg" alt="" />
                 </div>
                 <h3>
-                    {isAuth ? user?.name : "Şəxsi Kabinet"}
+                    {isAuth ? user?.name : t("sexsi_kabinet")}
                 </h3>
             </Link>
         </section>
