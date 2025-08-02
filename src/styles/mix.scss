@@ -31,7 +31,7 @@ $colorBlueHover: #15397c;
   .title-component-ui {
     color: #000000;
     font-weight: 700;
-    font-size: 40px;
+    font-size: 55px;
   }
 }
 
@@ -51,7 +51,7 @@ $colorBlueHover: #15397c;
     p {
       color: #ffffff;
       font-weight: 500;
-      font-size: 16px;
+      font-size: 18px;
       text-decoration: none;
     }
     img {
@@ -685,7 +685,7 @@ $colorBlueHover: #15397c;
         span {
           color: #000000;
           font-weight: 400;
-          font-size: 12px;
+          font-size: 17px;
           text-align: left;
         }
       }
@@ -733,7 +733,7 @@ $colorBlueHover: #15397c;
       span {
         color: #00000099;
         font-weight: 400;
-        font-size: 13px;
+        font-size: 17px;
         transition: 200ms ease;
         text-align: left;
         @include overflowText();
@@ -743,7 +743,7 @@ $colorBlueHover: #15397c;
       h2 {
         color: #000000;
         font-weight: 500;
-        font-size: 15px;
+        font-size: 21px;
         text-align: left;
         transition: 200ms ease;
         max-width: 260px;

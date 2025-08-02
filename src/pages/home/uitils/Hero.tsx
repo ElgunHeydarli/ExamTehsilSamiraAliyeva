@@ -1,11 +1,11 @@
-import React from "react";
-import { FaAnglesRight } from "react-icons/fa6";
-import useGetRequest from "../../../api/customRequest";
-import { HomeCategoriesInterface } from "../../../api/types/home_categories";
-import Loader from "../../../ui/Loader";
-import { useNavigate } from "react-router-dom";
-import { useSelector } from "react-redux";
-import { useTranslate } from "../../../hooks/useTranslationContext";
+import React from 'react';
+import { FaAnglesRight } from 'react-icons/fa6';
+import useGetRequest from '../../../api/customRequest';
+import { HomeCategoriesInterface } from '../../../api/types/home_categories';
+import Loader from '../../../ui/Loader';
+import { useNavigate } from 'react-router-dom';
+import { useSelector } from 'react-redux';
+import { useTranslate } from '../../../hooks/useTranslationContext';
 
 const Hero: React.FC = () => {
   const navigate = useNavigate();
@@ -13,11 +13,11 @@ const Hero: React.FC = () => {
 
   const lang =
     useSelector((state: any) => state.selectedLanguage.selectedLanguage) ||
-    "az";
+    'az';
 
   const { innerData, dataLoading } = useGetRequest<HomeCategoriesInterface[]>(
-    "home-categories",
-    "home_categories_key"
+    'home-categories',
+    'home_categories_key'
   );
   const hasCategories = innerData && innerData?.length > 0 ? innerData : [];
 
@@ -67,12 +67,12 @@ const Hero: React.FC = () => {
       </svg>
       <div className="hero">
         <div className="top-title-hero">
-          <h1>{t("kateqoriyalar")}</h1>
-          <p>{t("text_hero_kateqoriyalar")}</p>
+          <h1>{t('kateqoriyalar')}</h1>
+          <p>{t('text_hero_kateqoriyalar')}</p>
         </div>
         <div
           className="categories"
-          style={{ gridTemplateColumns: dataLoading ? `repeat(1, 1fr)` : "" }}
+          style={{ gridTemplateColumns: dataLoading ? `repeat(1, 1fr)` : '' }}
         >
           {dataLoading ? (
             <Loader />

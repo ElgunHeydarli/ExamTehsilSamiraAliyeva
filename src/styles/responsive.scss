@@ -137,11 +137,14 @@ $paragraph: 14px;
     gap: 8px;
   }
   .footer-wrapper .footer .top-links .socials .social-item {
-    min-width: 36px;
-    width: 36px;
-    height: 36px;
-    min-height: 36px;
-    padding: 8px;
+    min-width: 60px;
+    width: 60px;
+    height: 60px;
+    min-height: 60px;
+    padding: 12px;
+    img {
+      object-fit: fill;
+    }
   }
 }
 
@@ -313,6 +316,9 @@ $paragraph: 14px;
 }
 
 @media only screen and (max-width: 968px) {
+  .header-wrapper .header .logo-wrapper {
+    min-width: auto;
+  }
   .gallery-inner-page-wrapper .gallery-inner-page .inner-images .image, .gallery-inner-page-wrapper .gallery-inner-page .inner-images .video, .gallery-inner-page-wrapper .gallery-inner-page .inner-videos .image, .gallery-inner-page-wrapper .gallery-inner-page .inner-videos .video {
     height: auto !important;
   }
@@ -332,7 +338,7 @@ $paragraph: 14px;
     padding: 24px;
   }
   .exam-category-inner-page-wrapper .exam-category-inner-page .main-contents-wrapper .content .QuestionsExam h2 {
-    font-size: 18px;
+    font-size: 18px; 
   }
   .exam-category-inner-page-wrapper .exam-category-inner-page .main-contents-wrapper .content .topic .top-title-main .content-name, .exam-category-inner-page-wrapper .exam-category-inner-page .main-contents-wrapper .content .videolessons .top-title-main .content-name, .exam-category-inner-page-wrapper .exam-category-inner-page .main-contents-wrapper .content .tests .top-title-main .content-name, .exam-category-inner-page-wrapper .exam-category-inner-page .main-contents-wrapper .content .QuestionsExam .top-title-main .content-name, .exam-category-inner-page-wrapper .exam-category-inner-page .main-contents-wrapper .content .interview-preparations .top-title-main .content-name {
     font-size: 18px;
@@ -351,9 +357,12 @@ $paragraph: 14px;
     max-width: 100%;
     width: 100%;
   }
-  :root .announcement-card .image-announcement {
-    display: none !important;
-  }
+:root .announcement-card .image-announcement {
+  min-width: auto !important;
+  width: 100% !important;
+  min-height: unset !important;
+  height: auto !important;
+}
   .home .announcements-wrapper::after {
     display: none;
   }

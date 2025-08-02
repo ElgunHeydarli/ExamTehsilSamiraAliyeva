@@ -519,3 +519,177 @@
     }
   }
 }
+
+@media only screen and (min-width: 968px) {
+  .exams-inner-page-wrapper .exams-inner-page .hero-inner-exam .left-title-content h1 {
+    font-size: 48px !important;
+    line-height: normal !important;
+  }
+  .exams-inner-page-wrapper .exams-inner-page .hero-inner-exam .left-title-content p {
+    font-size: 18px !important;
+    line-height: normal !important;
+  }
+  .exams-inner-page-wrapper .exams-inner-page .hero-inner-exam .right-categories-content .categories .category-item p {
+    font-size: 21px !important;
+    line-height: normal !important;
+  }
+  .header-wrapper
+    .header
+    .toggle-menu
+    .menu
+    .categories
+    .category-items
+    .category-item
+    .left
+    h2,
+  .header-wrapper
+    .header
+    .toggle-menu
+    .menu
+    .categories
+    .category-items
+    .menu-item
+    .left
+    h2,
+  .header-wrapper
+    .header
+    .toggle-menu
+    .menu
+    .categories
+    .menu-items
+    .category-item
+    .left
+    h2,
+  .header-wrapper
+    .header
+    .toggle-menu
+    .menu
+    .categories
+    .menu-items
+    .menu-item
+    .left
+    h2,
+  .header-wrapper
+    .header
+    .toggle-menu
+    .menu
+    .others
+    .category-items
+    .category-item
+    .left
+    h2,
+  .header-wrapper
+    .header
+    .toggle-menu
+    .menu
+    .others
+    .category-items
+    .menu-item
+    .left
+    h2,
+  .header-wrapper
+    .header
+    .toggle-menu
+    .menu
+    .others
+    .menu-items
+    .category-item
+    .left
+    h2,
+  .header-wrapper
+    .header
+    .toggle-menu
+    .menu
+    .others
+    .menu-items
+    .menu-item
+    .left
+    h2 {
+    font-size: 24px !important;
+  }
+  .header-wrapper .header .toggle-menu .menu .our-cabinet .profile-button h3 {
+    font-size: 24px !important;
+  }
+  .header-wrapper .header .right-section .profile-button h3 {
+    font-size: 18px !important;
+  }
+  .header-wrapper .header .left-section .menu-button .menu-title {
+    font-size: 18px !important;
+  }
+  .footer-wrapper .footer .top-links .socials .social-item {
+    &:nth-child(2) {
+      img {
+        width: 50%;
+        height: 50%;
+      }
+    }
+  }
+
+  .exams-page-wrapper .exams-page .hero-exams {
+    height: auto !important;
+  }
+  .exams-page-wrapper
+    .exams-page
+    .hero-exams
+    .left-hero-exams
+    .title-content
+    p {
+    font-size: 21px !important;
+    line-height: 46px !important;
+  }
+
+  .exams-page-wrapper .exams-page .exams p {
+    font-size: 18px !important;
+  }
+  .about-page-wrapper
+    .about-page
+    .container-hero
+    .left-section
+    .top-description
+    div {
+    width: 100%;
+    padding: 0 12px;
+    * {
+      font-size: 21px !important;
+      line-height: 36px;
+      width: 100%;
+    }
+  }
+  .about-page-wrapper .about-page .biography div {
+    width: 100%;
+    padding: 0 12px;
+    * {
+      font-size: 21px !important;
+      line-height: 36px;
+      width: 100%;
+    }
+  }
+  .about-page-wrapper
+    .about-page
+    .container-hero
+    .right-section
+    .name-surname
+    span {
+    font-size: 21px !important;
+    line-height: normal !important;
+  }
+  .about-page-wrapper
+    .about-page
+    .container-hero
+    .right-section
+    .name-surname
+    p {
+    font-size: 28px !important;
+  }
+  .privacy-container-wrapper .privacy .description-content {
+    gap: 8px !important;
+    * {
+      font-size: 24px !important;
+      line-height: 48px !important;
+    }
+  }
+  .header-wrapper .header .logo-wrapper img {
+    will-change: contents;
+    transform: scale(1.2) !important;
+  }
+}
