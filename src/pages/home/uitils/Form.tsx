@@ -1,21 +1,21 @@
-import React, { ChangeEvent, FormEvent } from "react";
-import { Link } from "react-router-dom";
+import React, { ChangeEvent, FormEvent } from 'react';
+import { Link } from 'react-router-dom';
 import {
   RequestDataUseSendForm,
   useSendForm,
-} from "../../../hooks/postRequests/useSendForm";
-import Loader from "../../../ui/Loader";
-import { useTranslate } from "../../../hooks/useTranslationContext";
+} from '../../../hooks/postRequests/useSendForm';
+import Loader from '../../../ui/Loader';
+import { useTranslate } from '../../../hooks/useTranslationContext';
 
 const Form: React.FC = () => {
   const { t } = useTranslate();
 
   const initialData: RequestDataUseSendForm = {
-    email: "",
-    name: "",
-    note: "",
-    phone: "",
-    surname: "",
+    email: '',
+    name: '',
+    note: '',
+    phone: '',
+    surname: '',
   };
 
   const [data, setData] = React.useState<RequestDataUseSendForm>(initialData);
@@ -25,22 +25,39 @@ const Form: React.FC = () => {
     <section className="form-wrapper">
       <div className="form">
         <div className="left-info-box">
-          <h2>{t("elave_melumatlar_form")}</h2>
+          <h2>{t('elave_melumatlar_form')}</h2>
           <div className="information-content">
             <div className="item-content">
-              <img src="/tel.svg" alt="telephone" />
-              <Link className="link" to={`tel:${t("your_telephone_number")}`}>
-                {t("your_telephone_number")}
+              <img
+                src="/tel.svg"
+                alt="telephone"
+              />
+              <Link
+                className="link"
+                target="_blank"
+                rel="noopener noreferrer"
+                to={`https://wa.me/${t('your_telephone_number')}`}
+              >
+                {t('your_telephone_number')}
               </Link>
             </div>
             <div className="item-content">
-              <img src="/location.svg" alt="location" />
-              <p>{t("your_location")}</p>
+              <img
+                src="/location.svg"
+                alt="location"
+              />
+              <p>{t('your_location')}</p>
             </div>
             <div className="item-content">
-              <img src="/mail.svg" alt="email" />
-              <Link to={`mailto:${t("your_email")}`} className="link">
-                {t("your_email")}
+              <img
+                src="/mail.svg"
+                alt="email"
+              />
+              <Link
+                to={`mailto:${t('your_email')}`}
+                className="link"
+              >
+                {t('your_email')}
               </Link>
             </div>
           </div>
@@ -53,7 +70,7 @@ const Form: React.FC = () => {
             handleSubmitForm(data);
           }}
         >
-          <h2>{t("sualin_var_form_title")}</h2>
+          <h2>{t('sualin_var_form_title')}</h2>
           <div className="inputs">
             <div className="grid-input">
               <div className="input-field">
@@ -63,9 +80,7 @@ const Form: React.FC = () => {
                   placeholder="Ad"
                   name="name"
                   required
-                  onChange={(e) =>
-                    setData((prev) => ({ ...prev, name: e.target.value }))
-                  }
+                  onChange={e => setData(prev => ({ ...prev, name: e.target.value }))}
                 />
               </div>
               <div className="input-field">
@@ -76,7 +91,7 @@ const Form: React.FC = () => {
                   required
                   name="surname"
                   onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                    setData((prev) => ({ ...prev, surname: e.target.value }))
+                    setData(prev => ({ ...prev, surname: e.target.value }))
                   }
                 />
               </div>
@@ -88,7 +103,7 @@ const Form: React.FC = () => {
                   required
                   name="email"
                   onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                    setData((prev) => ({ ...prev, email: e.target.value }))
+                    setData(prev => ({ ...prev, email: e.target.value }))
                   }
                   type="email"
                   placeholder="Email"
@@ -99,23 +114,23 @@ const Form: React.FC = () => {
                   value={data?.phone}
                   name="phone"
                   required
-                  style={{ paddingLeft: "16px" }}
+                  style={{ paddingLeft: '16px' }}
                   type="number"
                   placeholder="+ 994 000 00 00"
                   onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                    setData((prev) => ({ ...prev, phone: e.target.value }))
+                    setData(prev => ({ ...prev, phone: e.target.value }))
                   }
                 />
               </div>
             </div>
             <div className="input-normal">
               <textarea
-                placeholder={t("input_text")}
+                placeholder={t('input_text')}
                 value={data?.note}
                 name="note"
                 required
                 onChange={(e: ChangeEvent<HTMLTextAreaElement>) =>
-                  setData((prev) => ({ ...prev, note: e.target.value }))
+                  setData(prev => ({ ...prev, note: e.target.value }))
                 }
               />
             </div>
@@ -123,14 +138,17 @@ const Form: React.FC = () => {
           {loadForm ? (
             <Loader
               style={{
-                backgroundColor: "white",
-                height: "100px",
-                minHeight: "100px",
+                backgroundColor: 'white',
+                height: '100px',
+                minHeight: '100px',
               }}
             />
           ) : (
-            <button disabled={loadForm} type="submit">
-              {t("gonder_button_basligi")}
+            <button
+              disabled={loadForm}
+              type="submit"
+            >
+              {t('gonder_button_basligi')}
             </button>
           )}
         </form>
