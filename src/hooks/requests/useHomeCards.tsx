@@ -21,20 +21,19 @@ export const useHomeCards = () => {
   const { innerData: importantLinks, dataLoading: importantLinksLoading } =
     useGetRequest<{ data: HomeCardsInterface[] }>(
       'important-links',
-      'important_links_key'
+      'important_links_key',
     );
   const hasDataCardOne =
     importantLinks && importantLinks?.data && importantLinks?.data?.length > 0
       ? importantLinks?.data
       : [];
 
-  const {
-    innerData: educationalRegions,
-    dataLoading: educationalRegionsLoading,
-  } = useGetRequest<{ data: HomeCardsInterface[] }>(
-    'educational-regions',
-    'educational_regions_key'
-  );
+  const { innerData: educationalRegions, dataLoading: educationalRegionsLoading } =
+    useGetRequest<{ data: HomeCardsInterface[] }>(
+      'educational-regions',
+      'educational_regions_key',
+    );
+    
   const hasDataCardTwo =
     educationalRegions &&
     educationalRegions?.data &&
@@ -46,9 +45,7 @@ export const useHomeCards = () => {
     data: HomeCardsInterface[];
   }>('partners', 'partners_key');
   const hasDataCardThree =
-    partners && partners?.data && partners?.data?.length > 0
-      ? partners?.data
-      : [];
+    partners && partners?.data && partners?.data?.length > 0 ? partners?.data : [];
 
   const Cards: CardsType[] = [
     {
@@ -85,7 +82,6 @@ export const useHomeCards = () => {
                 onClick={() => (window.location.href = data.url)}
               >
                 <img src={data?.image} alt={data?.image} />
-                <h3>{data?.title}</h3>
               </SwiperSlide>
             ))}
           </Swiper>
@@ -126,7 +122,6 @@ export const useHomeCards = () => {
                 onClick={() => (window.location.href = data.url)}
               >
                 <img src={data?.image} alt={data?.image} />
-                <h3>{data?.title}</h3>
               </SwiperSlide>
             ))}
           </Swiper>
@@ -167,7 +162,6 @@ export const useHomeCards = () => {
                 onClick={() => (window.location.href = data.url)}
               >
                 <img src={data?.image} alt={data?.image} />
-                <h3>{data?.title}</h3>
               </SwiperSlide>
             ))}
           </Swiper>

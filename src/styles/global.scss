@@ -529,7 +529,13 @@
     font-size: 18px !important;
     line-height: normal !important;
   }
-  .exams-inner-page-wrapper .exams-inner-page .hero-inner-exam .right-categories-content .categories .category-item p {
+  .exams-inner-page-wrapper
+    .exams-inner-page
+    .hero-inner-exam
+    .right-categories-content
+    .categories
+    .category-item
+    p {
     font-size: 21px !important;
     line-height: normal !important;
   }
@@ -596,15 +602,7 @@
     .category-item
     .left
     h2,
-  .header-wrapper
-    .header
-    .toggle-menu
-    .menu
-    .others
-    .menu-items
-    .menu-item
-    .left
-    h2 {
+  .header-wrapper .header .toggle-menu .menu .others .menu-items .menu-item .left h2 {
     font-size: 24px !important;
   }
   .header-wrapper .header .toggle-menu .menu .our-cabinet .profile-button h3 {
@@ -628,12 +626,7 @@
   .exams-page-wrapper .exams-page .hero-exams {
     height: auto !important;
   }
-  .exams-page-wrapper
-    .exams-page
-    .hero-exams
-    .left-hero-exams
-    .title-content
-    p {
+  .exams-page-wrapper .exams-page .hero-exams .left-hero-exams .title-content p {
     font-size: 21px !important;
     line-height: 46px !important;
   }
@@ -641,12 +634,7 @@
   .exams-page-wrapper .exams-page .exams p {
     font-size: 18px !important;
   }
-  .about-page-wrapper
-    .about-page
-    .container-hero
-    .left-section
-    .top-description
-    div {
+  .about-page-wrapper .about-page .container-hero .left-section .top-description div {
     width: 100%;
     padding: 0 12px;
     * {
@@ -664,21 +652,11 @@
       width: 100%;
     }
   }
-  .about-page-wrapper
-    .about-page
-    .container-hero
-    .right-section
-    .name-surname
-    span {
+  .about-page-wrapper .about-page .container-hero .right-section .name-surname span {
     font-size: 21px !important;
     line-height: normal !important;
   }
-  .about-page-wrapper
-    .about-page
-    .container-hero
-    .right-section
-    .name-surname
-    p {
+  .about-page-wrapper .about-page .container-hero .right-section .name-surname p {
     font-size: 28px !important;
   }
   .privacy-container-wrapper .privacy .description-content {
@@ -692,4 +670,63 @@
     will-change: contents;
     transform: scale(1.2) !important;
   }
+}
+
+.home .hero-wrapper .hero .categories .category-item .left h2 {
+  font-size: 24px !important;
+  line-height: 1.5 !important;
+}
+.home .hero-wrapper .hero .categories .category-item {
+  min-height: 114px;
+}
+.home
+  .online-lessons-wrapper
+  .online-lessons
+  .lessons-grid
+  .lesson-item
+  .left
+  .text
+  h2 {
+  font-size: 26px !important;
+  line-height: 1.5;
+}
+.home .online-lessons-wrapper .online-lessons .lessons-grid .lesson-item .left .text p {
+  font-size: 19px !important;
+  line-height: 1.5;
+}
+:root .button-component-ui p {
+  font-size: 21px !important;
+  line-height: 1.5 !important;
+}
+:root .testbankcard-ui .description .buttons .button-component-ui p {
+  font-size: 15px !important;
+}
+.home .hero-wrapper .hero .top-title-hero p {
+  font-size: 24px !important;
+  line-height: 1.5;
+}
+:root .announcement-card .right .top-desc h2 {
+  font-size: 24px;
+  line-height: 1.5;
+}
+:root .announcement-card .right .top-desc p {
+  font-size: 18px;
+  line-height: 1.5;
+}
+:root .announcement-card .image-announcement img {
+  object-fit: fill !important;
+}
+
+:root .announcement-card .right .top-desc .top-viewed .time {
+  font-size: 18px;
+  line-height: 1.5;
+}
+:root .for-more-button-ui p {
+  font-size: 21px;
+  line-height: 1.5;
+}
+
+:root .show-more-button-ui p {
+  font-size: 19px;
+  line-height: 1.5;
 }
