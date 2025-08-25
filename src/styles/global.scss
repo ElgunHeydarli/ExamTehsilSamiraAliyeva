@@ -521,6 +521,12 @@
 }
 
 @media only screen and (min-width: 968px) {
+  .header-wrapper .header .logo-wrapper {
+    height: 130px !important;
+    min-height: 130px !important;
+    width: unset !important;
+    min-width: unset !important;
+  }
   .exams-inner-page-wrapper .exams-inner-page .hero-inner-exam .left-title-content h1 {
     font-size: 48px !important;
     line-height: normal !important;
@@ -667,8 +673,9 @@
     }
   }
   .header-wrapper .header .logo-wrapper img {
-    will-change: contents;
-    transform: scale(1.2) !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: fill !important;
   }
 }
 
