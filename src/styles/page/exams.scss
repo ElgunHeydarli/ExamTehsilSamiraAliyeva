@@ -1036,7 +1036,7 @@
               position: relative;
               @include flex();
               overflow: hidden;
-              video {
+              video, iframe {
                 width: 100%;
                 height: 100%;
                 object-fit: fill;
@@ -1170,7 +1170,7 @@
                   width: 100%;
                   height: 260px;
                   @include flex();
-                  video {
+                  video, iframe {
                     width: 100%;
                     height: 100%;
                     object-fit: fill;
