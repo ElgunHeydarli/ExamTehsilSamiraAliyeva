@@ -1,9 +1,12 @@
 import { BaseInterface } from '../global';
 
+export type VideoType = 'iframe' | 'local';
+
 export interface VideoLessonsItemsInterface extends BaseInterface {
   title: string;
   description: string;
   video_url: string;
+  video_type: VideoType;
   thumbnail: string;
   date: string;
 }
@@ -19,6 +22,7 @@ export interface VideoRolicsInterface extends BaseInterface {
   title: string;
   description: string;
   video_url: string;
+  video_type: VideoType;
   thumbnail: string;
   date: string;
 }

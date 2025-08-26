@@ -63,34 +63,51 @@ const CriticalReadings: React.FC<Props> = ({ finded }) => {
   const RenderVideos = () => (
     <div className="video-grid">
       {videos?.map((video: VideoFileType) => {
-        let embedUrl = video.video_url;
-        if (embedUrl.includes('youtube.com/watch')) {
-          embedUrl = embedUrl.replace('watch?v=', 'embed/');
-        } else if (embedUrl.includes('youtu.be/')) {
-          embedUrl = embedUrl.replace('youtu.be/', 'youtube.com/embed/');
-        }
-        if (embedUrl.includes('vimeo.com/') && !embedUrl.includes('player.vimeo')) {
-          const id = embedUrl.split('/').pop();
-          embedUrl = `https://player.vimeo.com/video/${id}`;
-        }
+        if (video.video_type === 'iframe') {
+          let embedUrl = video.video_url;
+          if (embedUrl.includes('youtube.com/watch')) {
+            embedUrl = embedUrl.replace('watch?v=', 'embed/');
+          } else if (embedUrl.includes('youtu.be/')) {
+            embedUrl = embedUrl.replace('youtu.be/', 'youtube.com/embed/');
+          }
+          if (embedUrl.includes('vimeo.com/') && !embedUrl.includes('player.vimeo')) {
+            const id = embedUrl.split('/').pop();
+            embedUrl = `https://player.vimeo.com/video/${id}`;
+          }
 
-        return (
-          <div className="item-grid" key={video.id}>
-            <div className="top-video">
-              <iframe
-                width="100%"
-                height="315"
-                src={embedUrl}
-                title={video.title}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
+          return (
+            <div className="item-grid" key={video.id}>
+              <div className="top-video">
+                <iframe
+                  width="100%"
+                  height="315"
+                  src={embedUrl}
+                  title={video.title}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              </div>
+              <div className="title-area">
+                <h4>{video.title}</h4>
+              </div>
             </div>
-            <div className="title-area">
-              <h4>{video.title}</h4>
+          );
+        } else {
+          // local video
+          return (
+            <div className="item-grid" key={video.id}>
+              <div className="top-video">
+                <video controls width="100%" height="315">
+                  <source src={video.video_url} type="video/mp4" />
+                  Your browser does not support the video tag.
+                </video>
+              </div>
+              <div className="title-area">
+                <h4>{video.title}</h4>
+              </div>
             </div>
-          </div>
-        );
+          );
+        }
       })}
     </div>
   );
