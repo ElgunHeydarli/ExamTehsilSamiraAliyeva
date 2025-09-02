@@ -304,7 +304,7 @@ $paragraph: 14px;
     gap: 8px;
   }
   .header-wrapper .header .logo-wrapper {
-    width: 80px;
+    width: 300px;
   }
   .header-wrapper .header .right-section .profile-button .profile-icon {
     min-width: 36px;
@@ -318,6 +318,9 @@ $paragraph: 14px;
 @media only screen and (max-width: 968px) {
   .header-wrapper .header .logo-wrapper {
     min-width: auto;
+  }
+  .header-wrapper .header .logo-wrapper {
+    width: 180px;
   }
   .gallery-inner-page-wrapper .gallery-inner-page .inner-images .image, .gallery-inner-page-wrapper .gallery-inner-page .inner-images .video, .gallery-inner-page-wrapper .gallery-inner-page .inner-videos .image, .gallery-inner-page-wrapper .gallery-inner-page .inner-videos .video {
     height: auto !important;
