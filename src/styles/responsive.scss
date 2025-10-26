@@ -976,6 +976,13 @@ $paragraph: 14px;
 }
 
 @media only screen and (max-width: 768px) {
+  .footer-wrapper .footer .footer-bottom{
+    flex-direction: column;
+    gap: 16px;
+    .footer-bottom-item{
+      max-width: 100%;
+    }
+  }
   .test-banks-wrapper .test-banks .banks-grid .grid {
     grid-template-columns: repeat(1, 1fr);
     gap: 12px;

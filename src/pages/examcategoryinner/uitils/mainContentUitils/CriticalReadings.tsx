@@ -65,15 +65,15 @@ const CriticalReadings: React.FC<Props> = ({ finded }) => {
       {videos?.map((video: VideoFileType) => {
         if (video.video_type === 'iframe') {
           let embedUrl = video.video_url;
-          if (embedUrl.includes('youtube.com/watch')) {
-            embedUrl = embedUrl.replace('watch?v=', 'embed/');
-          } else if (embedUrl.includes('youtu.be/')) {
-            embedUrl = embedUrl.replace('youtu.be/', 'youtube.com/embed/');
-          }
-          if (embedUrl.includes('vimeo.com/') && !embedUrl.includes('player.vimeo')) {
-            const id = embedUrl.split('/').pop();
-            embedUrl = `https://player.vimeo.com/video/${id}`;
-          }
+          // if (embedUrl.includes('youtube.com/watch')) {
+          //   embedUrl = embedUrl.replace('watch?v=', 'embed/');
+          // } else if (embedUrl.includes('youtu.be/')) {
+          //   embedUrl = embedUrl.replace('youtu.be/', 'youtube.com/embed/');
+          // }
+          // if (embedUrl.includes('vimeo.com/') && !embedUrl.includes('player.vimeo')) {
+          //   const id = embedUrl.split('/').pop();
+          //   embedUrl = `https://player.vimeo.com/video/${id}`;
+          // }
 
           return (
             <div className="item-grid" key={video.id}>

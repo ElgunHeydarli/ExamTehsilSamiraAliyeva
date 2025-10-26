@@ -63,19 +63,19 @@ const InterviewPreparations: React.FC<Props> = ({ finded }) => {
         if (video.video_type === 'iframe') {
           let embedUrl = video.video_url;
 
-          // YouTube watch?v= → embed/
-          if (embedUrl.includes('youtube.com/watch')) {
-            embedUrl = embedUrl.replace('watch?v=', 'embed/');
-          }
-          // youtu.be → youtube.com/embed
-          else if (embedUrl.includes('youtu.be/')) {
-            embedUrl = embedUrl.replace('youtu.be/', 'youtube.com/embed/');
-          }
-          // Vimeo linklerini player.vimeo embed formatına çevir
-          if (embedUrl.includes('vimeo.com/') && !embedUrl.includes('player.vimeo')) {
-            const id = embedUrl.split('/').pop();
-            embedUrl = `https://player.vimeo.com/video/${id}`;
-          }
+          // // YouTube watch?v= → embed/
+          // if (embedUrl.includes('youtube.com/watch')) {
+          //   embedUrl = embedUrl.replace('watch?v=', 'embed/');
+          // }
+          // // youtu.be → youtube.com/embed
+          // else if (embedUrl.includes('youtu.be/')) {
+          //   embedUrl = embedUrl.replace('youtu.be/', 'youtube.com/embed/');
+          // }
+          // // Vimeo linklerini player.vimeo embed formatına çevir
+          // if (embedUrl.includes('vimeo.com/') && !embedUrl.includes('player.vimeo')) {
+          //   const id = embedUrl.split('/').pop();
+          //   embedUrl = `https://player.vimeo.com/video/${id}`;
+          // }
 
           return (
             <div className="item-grid" key={video.id}>

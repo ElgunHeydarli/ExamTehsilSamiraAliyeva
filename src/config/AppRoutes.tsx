@@ -27,6 +27,8 @@ import SubscribtionPage from "../pages/subscribtionpage/SubscribtionPage";
 import SubscribeSuccess from "../pages/subscribtionpage/SubscribeSuccess";
 import SubscribeErr from "../pages/subscribtionpage/SubscribeErr";
 import PasswordReset from "../components/auth/login/uitils/PasswordReset";
+import PaymentSuccess from "../pages/PaymentSuccess";
+import PaymentCancel from "../pages/PaymentCancel";
 
 export interface AppRoutes {
     id: number;
@@ -116,55 +118,55 @@ export const AppRoutes: AppRoutes[] = [
         component: WithBreadcrumb("Qalereya", Gallery)
     },
     {
-        id: 12,
+        id: 13,
         route: "/qalereya/sekiller/:lang/:slug",
         title: "Qalereya",
         component: WithBreadcrumb("Qalereya / Şəkillər", GalleryInner)
     },
     {
-        id: 13,
+        id: 14,
         route: "/qalereya/videolar/:lang/:slug",
         title: "Qalereya",
         component: WithBreadcrumb("Qalereya / Videolar", VideoInner)
     },
     {
-        id: 14,
+        id: 15,
         route: "/elanlar",
         title: "Elanlar",
         component: WithBreadcrumb("Elanlar", Announcements)
     },
     {
-        id: 15,
+        id: 16,
         route: "/elanlar/:lang/:slug",
         title: "Elanlar",
         component: WithBreadcrumb("Elanlar", AnnounceInner)
     },
     {
-        id: 16,
+        id: 17,
         route: "/xeberler",
         title: "Xəbərlər və yeniliklər",
         component: WithBreadcrumb("Xəbərlər və yeniliklər", News)
     },
     {
-        id: 17,
+        id: 18,
         route: "/xeberler/:lang/:slug",
         title: "Xəbərlər və yeniliklər",
         component: WithBreadcrumb("Xəbərlər və yeniliklər", NewsInner)
     },
     {
-        id: 18,
+        id: 19,
         route: "/xidmetler",
         title: "Xidmətlər",
         component: WithBreadcrumb("Xidmətlər", Services)
     },
     {
-        id: 19,
+        id: 20,
         route: "/xidmetler/:lang/:slug",
         title: "Xidmətlər daxili",
         component: WithBreadcrumb("Xidmətlər", InnerService)
     },
     {
-        id: 20,
+        id: 21,
         route: "/kabinet/*",
         title: "Kabinet",
         component: (
@@ -174,33 +176,46 @@ export const AppRoutes: AppRoutes[] = [
         )
     },
     {
-        id: 21,
+        id: 22,
         route: "/qaydalar-ve-sertler",
         title: "Qaydalar və şərtlər",
         component: WithBreadcrumb("Qaydalar və şərtlər", Privacy)
     },
     {
-        id: 22,
+        id: 23,
         route: "/imtahanlar/:lang/:slug/abunelik-paketleri",
         title: "Paketlər",
         component: WithBreadcrumb("Paketlər", SubscribtionPage)
     },
     {
-        id: 23,
+        id: 24,
         route: "/successfully-order",
         title: "Ödəniş uğurludur!",
         component: WithBreadcrumb("Ödəniş uğurludur!", SubscribeSuccess)
     },
     {
-        id: 24,
+        id: 25,
         route: "/cancel-order",
         title: "Ödəniş uğursuzdur!",
         component: WithBreadcrumb("Ödəniş uğursuzdur!", SubscribeErr)
     },
     {
-        id: 25,
+        id: 26,
         route: "/password-reset",
         title: "Şifrəni yenilə",
         component: WithBreadcrumb("Şifrəni yenilə", PasswordReset)
+    },
+    // ✅ Azericard Ödəniş Səhifələri
+    {
+        id: 27,
+        route: "/odenis-ugurlu",
+        title: "Ödəniş Uğurlu",
+        component: <PaymentSuccess />
+    },
+    {
+        id: 28,
+        route: "/odenis-legv-edildi",
+        title: "Ödəniş Ləğv Edildi",
+        component: <PaymentCancel />
     },
 ]
